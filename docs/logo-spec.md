@@ -1,14 +1,18 @@
 # CloakIMG logo assets
 
-A warm white picture frame holds two overlapping coral ridges and a raised sun.
+The Air mark encloses an amber sun and a frosted coral dune in an image frame with two opposing crop handles. The foreground uses CloakIMG sunset coral on Air’s soft gray and graphite surfaces.
 
-| Asset                                | Use                                                                         |
-| ------------------------------------ | --------------------------------------------------------------------------- |
-| `public/cloakimg-mark.svg`           | 64×64 circular mark for page headers, the family directory and social cards |
-| `public/icons/favicon.svg`           | Simplified 16×16 browser-tab drawing                                        |
-| `public/icons/safari-pinned-tab.svg` | Monochrome silhouette for Safari                                            |
-| `public/icons/logo.svg`              | Opaque launcher master for PWA, Apple touch and legacy ICO files            |
+| Asset                                                                | Use                                                                    |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `public/cloakimg-mark.svg`                                           | Adaptive circular web mark for headers, the directory and social cards |
+| `public/cloakimg-mark-light.svg` and `public/cloakimg-mark-dark.svg` | Fixed circular appearances selected by the web header                  |
+| `public/icons/cloakimg-square.svg`                                   | Editable square launcher artwork                                       |
+| `public/icons/favicon.svg`                                           | Circular browser-tab artwork with a 48px ICO fallback                  |
+| `public/icons/safari-pinned-tab.svg`                                 | Monochrome crop frame, sun and dune for Safari                         |
+| `public/icons/logo.svg`                                              | Opaque, mask-safe launcher derived from the square master              |
 
-The web mark has a 60-unit disc on a 64-unit canvas, a raised rim and light from the upper left. Its embedded dark appearance follows the system theme. The dedicated tab drawing uses the same dark coral gradient. Keep the frame, ridges and sun together when placing the mark in headers.
+Run `vp run generate-icons` to regenerate the circular favicon and the full-bleed install artwork, PNGs and Apple touch icon. The platform supplies its own outer mask. The complete drawing fits inside the central 40%-radius safe circle. After a production build, run `vp run generate-og` and `vp run generate-screenshots` against the production preview, then rebuild to include the new previews.
 
-The launcher extends the enamel to all four corners. Its foreground fits inside the 40%-radius maskable safe zone. Run `vp run generate-icons` to rebuild the install assets. After a production build, run `vp run generate-og` and rebuild to include the new social card.
+## Verification
+
+The production landing, editor, batch, privacy and recovery views were checked at 390×844, 820×1180, 1280×800 and 1440×900 in both appearances. Each 36px mark contained the intended coral and Air field colors. The circular mark also switched with the system appearance in WebKit. The Android mask audit found the complete foreground inside the safe circle.

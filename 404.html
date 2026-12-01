@@ -18,7 +18,7 @@
     <meta property="og:site_name" content="CloakIMG" />
     <meta
       property="og:image"
-      content="https://img.cloakyard.com/icons/og-image.png?v=logo-refinements-20261124"
+      content="https://img.cloakyard.com/icons/og-image.png?v=air-icons-20261201"
     />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -32,7 +32,7 @@
     <meta name="twitter:description" content="The requested CloakIMG page does not exist." />
     <meta
       name="twitter:image"
-      content="https://img.cloakyard.com/icons/og-image.png?v=logo-refinements-20261124"
+      content="https://img.cloakyard.com/icons/og-image.png?v=air-icons-20261201"
     />
     <meta
       name="twitter:image:alt"
@@ -41,15 +41,15 @@
   </head>
   <body>
     <div id="app">
-      <link rel="preload" as="image" href="/cloakimg-mark.svg" />
       <div class="air-page img-site img-recovery">
         <a href="#main" class="air-page-skip air-button">Skip to error details</a>
         <header class="air-page-header img-header air-page-width">
           <a href="/" class="air-page-brand img-brand" aria-label="CloakIMG home"
-            ><img src="/cloakimg-mark.svg" alt="CloakIMG" width="36" height="36" /><span
-              translate="no"
-              >CloakIMG</span
-            ></a
+            ><picture style="display: contents"
+              ><source media="(prefers-color-scheme: dark)" srcset="/cloakimg-mark-dark.svg" />
+              <source media="(prefers-color-scheme: light)" srcset="/cloakimg-mark-light.svg" />
+              <img src="/cloakimg-mark.svg" alt="CloakIMG" width="36" height="36" /></picture
+            ><span translate="no">CloakIMG</span></a
           >
           <nav class="air-page-nav img-navigation" aria-label="Primary navigation">
             <a href="/">Home</a

@@ -32,7 +32,13 @@ function Icon({ d, size = 20, stroke = 2, fill = "none", children, style, ...res
 }
 
 export function BrandMark({ size = 28, style }: { size?: number; style?: CSSProperties }) {
-  return <img src="/cloakimg-mark.svg" alt="CloakIMG" width={size} height={size} style={style} />;
+  return (
+    <picture style={{ display: "contents" }}>
+      <source media="(prefers-color-scheme: dark)" srcSet="/cloakimg-mark-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcSet="/cloakimg-mark-light.svg" />
+      <img src="/cloakimg-mark.svg" alt="CloakIMG" width={size} height={size} style={style} />
+    </picture>
+  );
 }
 
 type P = Omit<IconProps, "d" | "children">;

@@ -4,6 +4,7 @@ const fullBleedAppIconPreset: Preset = {
   ...minimal2023Preset,
   transparent: {
     ...minimal2023Preset.transparent,
+    favicons: [],
     padding: 0,
   },
   maskable: {
@@ -11,7 +12,7 @@ const fullBleedAppIconPreset: Preset = {
     padding: 0,
     resizeOptions: {
       fit: "cover",
-      background: "#f4512c",
+      background: "#f0f2f6",
     },
   },
   apple: {
@@ -19,7 +20,7 @@ const fullBleedAppIconPreset: Preset = {
     padding: 0,
     resizeOptions: {
       fit: "cover",
-      background: "#f4512c",
+      background: "#f0f2f6",
     },
   },
 };

@@ -81,12 +81,12 @@ try {
 
     const centre = canvas.width / 2;
     const safeRadius = canvas.width * 0.4;
-    // Isolate the whole foreground against the same enamel field. The frame,
+    // Isolate the whole foreground against the same Air field. The frame,
     // both ridges and the sun have different colours.
     const source = await fetch("/icons/logo.svg", { cache: "no-store" });
     if (!source.ok) throw new Error(`Launcher master returned ${source.status}`);
     const master = new DOMParser().parseFromString(await source.text(), "image/svg+xml");
-    const artwork = master.getElementById("artwork");
+    const artwork = master.getElementById("motif");
     if (!artwork) throw new Error("Launcher master is missing its artwork layer");
     const renderMaster = async () => {
       const image = new Image();

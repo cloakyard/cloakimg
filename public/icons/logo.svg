@@ -1,79 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title description" data-logo-spec="cloakyard-app-icon-v2" data-maskable-safe-zone="circle(32 32 25.6)">
-  <title id="title">CloakIMG</title>
-  <desc id="description">A warm white picture frame holds two overlapping coral ridges beneath a small raised sun.</desc>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128" role="img" aria-labelledby="name description">
+  <title id="name">CloakIMG · Square</title>
+  <desc id="description">A bright amber sun meets a frosted rose-plum dune. A warm-lipped aubergine frame with opposing crop grips encloses the picture.</desc>
   <defs>
-    <linearGradient id="enamel" x1=".19" y1="0" x2=".75" y2="1">
-      <stop offset="0" stop-color="#ffae85"/>
-      <stop offset=".47" stop-color="#f46742"/>
-      <stop offset="1" stop-color="#c64025"/>
-    </linearGradient>
-    <linearGradient id="rim" x1=".24" y1="0" x2=".76" y2="1">
-      <stop stop-color="#fff" stop-opacity=".88"/>
-      <stop offset=".39" stop-color="#fff" stop-opacity=".08"/>
-      <stop offset=".7" stop-color="#0a1540" stop-opacity=".24"/>
-      <stop offset="1" stop-color="#fff" stop-opacity=".46"/>
-    </linearGradient>
-    <radialGradient id="bloom" cx=".24" cy=".16" r=".8">
-      <stop stop-color="#fff" stop-opacity=".27"/>
-      <stop offset=".68" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="contact" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-      <feGaussianBlur stdDeviation="1.05"/>
-    </filter>
-    <rect id="mount" x="15.5" y="17.5" width="33" height="29" rx="4"/>
-    <rect id="window" x="16.7" y="18.7" width="30.6" height="26.6" rx="2.95"/>
-    <clipPath id="inside">
-      <use xlink:href="#window"/>
+    <clipPath id="tile-clip">
+      <path d="M 51.144 2 L 76.856 2 C 97.449 2 107.138 2 116.569 11.431 C 126 20.862 126 30.551 126 51.144 L 126 76.856 C 126 97.449 126 107.138 116.569 116.569 C 107.138 126 97.449 126 76.856 126 L 51.144 126 C 30.551 126 20.862 126 11.431 116.569 C 2 107.138 2 97.449 2 76.856 L 2 51.144 C 2 30.551 2 20.862 11.431 11.431 C 20.862 2 30.551 2 51.144 2 Z" transform="matrix(1.032258065 0 0 1.032258065 -2.06451613 -2.06451613)" />
     </clipPath>
-    <linearGradient id="rim-paper" x2=".74" y2="1">
-      <stop stop-color="#fff8ea"/>
-      <stop offset=".48" stop-color="#fff3df"/>
-      <stop offset="1" stop-color="#f0c6ad"/>
+    <filter id="shade" filterUnits="userSpaceOnUse" x="-50" y="-50" width="228" height="228" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.45" />
+    </filter>
+    <path id="editor-frame" d="M22.5 17.75H35q2.45 0 2.45 2.55h64.05q6.2 0 6.2 6.2v64.05q2.55 0 2.55 2.45v12.5q0 4.75-4.75 4.75H93q-2.45 0-2.45-2.55H26.5q-6.2 0-6.2-6.2V37.45q-2.55 0-2.55-2.45V22.5q0-4.75 4.75-4.75Z" />
+    <rect id="picture-window" x="26.1" y="26.1" width="75.8" height="75.8" rx="3.75" />
+    <clipPath id="picture-clip">
+      <use href="#picture-window" />
+    </clipPath>
+    <path id="ridge" d="M17 76.5C27.7 72.3 34.4 61.5 44.7 57.3 55.5 52.8 65 56.8 74.4 65.6 85.4 75.6 91.8 82.5 109.7 84.8V111H17Z" />
+    <clipPath id="ridge-clip">
+      <use href="#ridge" />
+    </clipPath>
+    <linearGradient id="frame-ink" x1="0" y1="0" x2=".88" y2="1">
+      <stop stop-color="#4f414d" class="air-tone-16" />
+      <stop offset=".54" stop-color="#6f565c" class="air-tone-17" />
+      <stop offset="1" stop-color="#493846" class="air-tone-18" />
     </linearGradient>
-    <linearGradient id="sky" x1=".3" y1="0" x2=".65" y2="1">
-      <stop stop-color="#ee815f"/>
-      <stop offset=".6" stop-color="#ffb78d"/>
-      <stop offset="1" stop-color="#ffdfb3"/>
+    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="30" y1="24" x2="98" y2="104">
+      <stop offset="0" stop-color="#fffdf6" stop-opacity="1" />
+      <stop offset="0.48" stop-color="#fff9eb" stop-opacity="1" />
+      <stop offset="1" stop-color="#efe2cc" stop-opacity="1" />
     </linearGradient>
-    <linearGradient id="range" x1=".25" y1="0" x2=".8" y2="1">
-      <stop stop-color="#f28e69"/>
-      <stop offset="1" stop-color="#c9553c"/>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="42" y1="31" x2="82" y2="101">
+      <stop offset="0" stop-color="#fff8e7" stop-opacity="1" class="air-tone-24" />
+      <stop offset="0.48" stop-color="#ffe5c9" stop-opacity="1" class="air-tone-25" />
+      <stop offset="1" stop-color="#efbfac" stop-opacity="1" class="air-tone-26" />
     </linearGradient>
-    <linearGradient id="near" x2=".9" y2="1">
-      <stop stop-color="#d26446"/>
-      <stop offset=".72" stop-color="#aa4332"/>
-      <stop offset="1" stop-color="#86392e"/>
+    <linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="66.6" y1="34.5" x2="79.6" y2="82.9">
+      <stop offset="0" stop-color="#ffc43c" stop-opacity="1" />
+      <stop offset="0.5" stop-color="#ff9a26" stop-opacity="1" />
+      <stop offset="1" stop-color="#e85d4d" stop-opacity="1" />
     </linearGradient>
-    <radialGradient id="sunlight" cx=".32" cy=".24" r=".85">
-      <stop stop-color="#fffceb"/>
-      <stop offset=".7" stop-color="#ffebbc"/>
-      <stop offset="1" stop-color="#ffc88c"/>
+    <linearGradient id="ridge-body" gradientUnits="userSpaceOnUse" x1="42" y1="56" x2="74" y2="105">
+      <stop stop-color="#D26446" class="air-tone-32" />
+      <stop offset=".32" stop-color="#AA4332" class="air-tone-33" />
+      <stop offset=".64" stop-color="#86392E" class="air-tone-34" />
+      <stop offset=".82" stop-color="#8F5974" class="air-tone-35" />
+      <stop offset="1" stop-color="#BF9AAF" class="air-tone-36" />
+    </linearGradient>
+    <radialGradient id="frost" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(48 -7 3 29 44 57.3)">
+      <stop stop-color="#F46742" class="air-tone-38" />
+      <stop offset=".41" stop-color="#F46742" class="air-tone-39" />
+      <stop offset=".75" stop-color="#D96A58" stop-opacity=".21" class="air-tone-40" />
+      <stop offset="1" stop-color="#D47770" stop-opacity="0" class="air-tone-41" />
     </radialGradient>
+    <radialGradient id="warmth" gradientUnits="userSpaceOnUse" cx="74.6" cy="58.7" r="42.2">
+      <stop stop-color="#ffcc8f" stop-opacity=".77" />
+      <stop offset=".55" stop-color="#ffcb98" stop-opacity=".3" />
+      <stop offset="1" stop-color="#ffcd9a" stop-opacity="0" />
+    </radialGradient>
+    <g id="sun-and-sky">
+      <rect x="8" y="12" width="111" height="104" fill="url(#sky)" />
+      <rect x="8" y="12" width="111" height="104" fill="url(#warmth)" />
+      <circle cx="74.6" cy="58.7" r="24.2" fill="url(#sun)" />
+    </g>
+    <filter id="transmission" filterUnits="userSpaceOnUse" x="3" y="4" width="122" height="123" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.3" />
+    </filter>
+    <radialGradient id="reflected-sky" gradientUnits="userSpaceOnUse" cx="74.6" cy="68.7" r="35.2">
+      <stop stop-color="#ffc7a6" stop-opacity=".23" />
+      <stop offset="1" stop-color="#ffc7a6" stop-opacity="0" />
+    </radialGradient>
+    <style>
+      @media (prefers-color-scheme: dark) {
+        .air-tone-16 { stop-color: #A28B94; }
+        .air-tone-17 { stop-color: #907A87; }
+        .air-tone-18 { stop-color: #9B828D; }
+        .air-tone-24 { stop-color: #FFF2DD; }
+        .air-tone-25 { stop-color: #F8DBBC; }
+        .air-tone-26 { stop-color: #E9B7A3; }
+        .air-tone-32 { stop-color: #AD624F; }
+        .air-tone-33 { stop-color: #923F30; }
+        .air-tone-34 { stop-color: #71392F; }
+        .air-tone-35 { stop-color: #835668; }
+        .air-tone-36 { stop-color: #B38DA3; }
+        .air-tone-38 { stop-color: #933D2C; }
+        .air-tone-39 { stop-color: #933D2C; }
+        .air-tone-40 { stop-color: #AA6957; }
+        .air-tone-41 { stop-color: #BC817A; }
+        .air-tone-57 { fill: #232830; }
+        .air-tone-58 { stroke: #363D48; }
+      }
+    </style>
   </defs>
-  <g id="ground">
-    <rect width="64" height="64" fill="url(#enamel)"/>
-    <circle cx="32" cy="32" r="30" fill="url(#enamel)"/>
-    <circle cx="32" cy="32" r="29.5" fill="url(#bloom)" stroke="url(#rim)" stroke-width="1"/>
-  </g>
-  <g id="artwork" transform="translate(32 32) scale(.94) translate(-32 -32)">
-    <g id="frame">
-      <use transform="translate(.45 1.65)" fill="#852e20" opacity=".56" filter="url(#contact)" xlink:href="#mount"/>
-      <use transform="translate(.28 .75)" fill="#bd7356" stroke="#d29a7c" stroke-width="2.4" xlink:href="#mount"/>
-      <use fill="url(#rim-paper)" stroke="url(#rim-paper)" stroke-width="2.15" xlink:href="#mount"/>
-      <use fill="url(#sky)" stroke="#c77f63" stroke-width=".4" xlink:href="#window"/>
+  <g>
+    <g id="field">
+      <rect width="128" height="128" fill="#F0F2F6" class="air-icon-field air-tone-57" />
     </g>
-    <g id="ridgelines">
-      <g clip-path="url(#inside)" stroke-linejoin="round">
-        <path d="m26.1 47.7 13.1-16.1q.75-.9 1.44.02l9.4 11.4v5Z" fill="url(#range)"/>
-        <path d="m40.05 31.28 2.24 7.2 6.8 7.4V42Z" fill="#b6523e" opacity=".68"/>
-        <path d="m14.8 47 12.76-14.41q.61-.77 1.32-.06l14 13.77v2Z" fill="url(#near)"/>
-        <path d="m28.13 32.47 3.52 7.52 8 6.65h3.44Z" fill="#863b31" opacity=".57"/>
-        <path d="m16.6 45.47 10.96-12.88q.61-.77 1.32-.06l5.45 5.47m.05-.15 4.82-6.25q.75-.9 1.44.02l6.66 8" fill="none" stroke="#ffe3bb" stroke-opacity=".86" stroke-width=".62" stroke-linecap="round"/>
+    <g id="motif" transform="translate(64 64) scale(.74) translate(-64 -64)">
+      <g transform="rotate(0 64 64)">
+        <use href="#editor-frame" transform="translate(.3 1.6)" fill="#604654" opacity=".27" filter="url(#shade)" />
+        <use href="#editor-frame" fill="url(#frame-ink)" />
+        <rect x="23" y="23" width="82" height="82" rx="3.85" fill="url(#paper)" />
+        <g clip-path="url(#picture-clip)">
+          <use href="#sun-and-sky" />
+          <use href="#ridge" fill="url(#ridge-body)" />
+          <g clip-path="url(#ridge-clip)">
+            <g transform="translate(.9 1.55)" filter="url(#transmission)" opacity="0.18">
+              <use href="#sun-and-sky" />
+            </g>
+            <use href="#ridge" fill="url(#reflected-sky)" />
+            <use href="#ridge" fill="url(#frost)" />
+          </g>
+          <use href="#ridge" fill="none" stroke="#fff7e8" stroke-width="1" stroke-opacity=".83" />
+        </g>
+        <use href="#picture-window" fill="none" stroke="#805361" stroke-opacity=".7" stroke-width=".85" />
       </g>
-    </g>
-    <g id="sun">
-      <circle cx="39.72" cy="26.42" r="3.08" fill="#ba654c" opacity=".62"/>
-      <circle cx="39.5" cy="26" r="3.06" fill="url(#sunlight)" stroke="#fff4d7" stroke-width=".55"/>
     </g>
   </g>
 </svg>

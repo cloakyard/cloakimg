@@ -49,7 +49,7 @@
     <!-- PNG first for crawlers that don't render SVG (Twitter, LinkedIn, Slack…) -->
     <meta
       property="og:image"
-      content="https://img.cloakyard.com/icons/og-image.png?v=logo-refinements-20261124"
+      content="https://img.cloakyard.com/icons/og-image.png?v=air-icons-20261201"
     />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -68,7 +68,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://img.cloakyard.com/icons/og-image.png?v=logo-refinements-20261124"
+      content="https://img.cloakyard.com/icons/og-image.png?v=air-icons-20261201"
     />
     <meta
       name="twitter:image:alt"
@@ -88,7 +88,11 @@
         <main class="img-site">
           <div class="air-page-width img-section img-reading">
             <a class="img-brand" href="/" aria-label="CloakIMG home"
-              ><img src="/cloakimg-mark.svg" width="36" height="36" alt="" />CloakIMG</a
+              ><picture style="display: contents"
+                ><source media="(prefers-color-scheme: dark)" srcset="/cloakimg-mark-dark.svg" />
+                <source media="(prefers-color-scheme: light)" srcset="/cloakimg-mark-light.svg" />
+                <img src="/cloakimg-mark.svg" width="36" height="36" alt="" /></picture
+              >CloakIMG</a
             >
             <h1>Your photos. Your way.</h1>
             <p>

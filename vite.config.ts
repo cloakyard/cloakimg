@@ -45,6 +45,8 @@ export default defineConfig({
       registerType: "prompt",
       includeAssets: [
         "cloakimg-mark.svg",
+        "cloakimg-mark-light.svg",
+        "cloakimg-mark-dark.svg",
         "icons/favicon.svg",
         "icons/favicon.ico",
         "icons/apple-touch-icon.png",
