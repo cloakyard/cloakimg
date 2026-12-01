@@ -31,12 +31,18 @@ function Icon({ d, size = 20, stroke = 2, fill = "none", children, style, ...res
   );
 }
 
-export function BrandMark({ size = 28, style }: { size?: number; style?: CSSProperties }) {
+export function BrandMark() {
   return (
-    <picture style={{ display: "contents" }}>
+    <picture>
       <source media="(prefers-color-scheme: dark)" srcSet="/cloakimg-mark-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcSet="/cloakimg-mark-light.svg" />
-      <img src="/cloakimg-mark.svg" alt="CloakIMG" width={size} height={size} style={style} />
+      <img
+        className="air-page-mark"
+        src="/cloakimg-mark.svg"
+        alt="CloakIMG"
+        width={36}
+        height={36}
+      />
     </picture>
   );
 }

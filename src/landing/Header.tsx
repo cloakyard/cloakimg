@@ -31,7 +31,7 @@ export function Header({ reading = false }: { reading?: boolean }) {
         className="air-page-brand img-brand"
         aria-label="CloakIMG home"
       >
-        <BrandMark size={36} />
+        <BrandMark />
         <span translate="no">CloakIMG</span>
       </a>
       <nav className="air-page-nav img-navigation" aria-label="Primary navigation">

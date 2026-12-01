@@ -16,3 +16,9 @@ Run `vp run generate-icons` to regenerate the circular favicon and the full-blee
 ## Verification
 
 The production landing, editor, batch, privacy and recovery views were checked at 390×844, 820×1180, 1280×800 and 1440×900 in both appearances. Each 36px mark contained the intended coral and Air field colors. The circular mark also switched with the system appearance in WebKit. The Android mask audit found the complete foreground inside the safe circle.
+
+### Header geometry
+
+The picture and wordmark are adjacent items in the home control. The source alternatives stay inside one picture so each 12px gap separates visible items. The circular mark uses the shared 36 × 36px Air class and its home control remains at least 44 × 44px.
+
+The 1 December 2026 correction removed a 24px leading offset in the public and editor headers. The corrected production build was checked in Chromium and WebKit at all eleven Air viewport sizes, in light and dark. The measurements covered the landing page, single editor, batch workspace, privacy and recovery pages, and the JavaScript-disabled landing, privacy and recovery pages. In all 352 observations the mark started at the home control’s leading edge. Visible wordmarks began 12px after the mark. The entry regression test also checks these dimensions with enlarged text.

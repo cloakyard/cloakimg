@@ -61,7 +61,7 @@ export function TopBar({ onShowFileProps }: TopBarProps) {
           aria-label="Back to start"
           className="editor-topbar__brand"
         >
-          <BrandMark size={36} />
+          <BrandMark />
           <div className="logo-wordmark">
             Cloak<span>IMG</span>
           </div>

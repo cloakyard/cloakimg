@@ -41,6 +41,9 @@ const sizes = [
 const layouts = [];
 async function geometry(state) {
   const result = await page.evaluate(() => {
+    const brand = document.querySelector(".img-header .img-brand");
+    const mark = brand.querySelector("img").getBoundingClientRect();
+    const wordmark = brand.querySelector("span").getBoundingClientRect();
     const targets = [
       ...document.querySelectorAll(
         ".img-header a, .img-header summary, .img-footer nav a, .img-site button",
@@ -69,6 +72,10 @@ async function geometry(state) {
       }
     }
     return {
+      markWidth: mark.width,
+      markHeight: mark.height,
+      markOffset: mark.left - brand.getBoundingClientRect().left,
+      wordmarkGap: wordmark.width > 0 ? wordmark.left - mark.right : null,
       width: innerWidth,
       height: innerHeight,
       root: getComputedStyle(document.documentElement).fontSize,
@@ -80,6 +87,10 @@ async function geometry(state) {
       textOutside,
     };
   });
+  assert.equal(result.markWidth, 36, state);
+  assert.equal(result.markHeight, 36, state);
+  assert.equal(result.markOffset, 0, state);
+  if (result.wordmarkGap !== null) assert.equal(result.wordmarkGap, 12, state);
   assert.equal(result.pageContainsFooter, true, `Page background ends above footer: ${state}`);
   assert.equal(result.scrollWidth <= result.width, true, JSON.stringify({ state, ...result }));
   assert.deepEqual(result.textOutside, [], JSON.stringify({ state, ...result }));
