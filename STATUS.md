@@ -715,14 +715,13 @@ A grab-bag of small UX items that don't fit a single phase but raise the
 overall feel of the editor. Sequenced before F5 so the chrome is settled
 before save/load lands.
 
-- [x] **PWA file_handlers + GET share target.**
+- [x] **PWA file handlers.**
       [vite.config.ts](vite.config.ts) — manifest now declares the app
       as a system handler for png/jpg/webp/avif/gif/heic. The OS
       "Open with CloakIMG" path uses the LaunchQueue API to deliver a
       `FileSystemFileHandle` to [App.tsx](src/App.tsx), which resolves
       it to a `File` and feeds it through the existing upload flow —
-      bypassing the StartModal entirely. GET-style share target also
-      registered for URL/text shares. **Note:** POST-with-files share
+      bypassing the StartModal entirely. POST-with-files share
       (the photo → Share → CloakIMG path on Android) needs a custom
       service worker — generateSW won't intercept the POST, so this
       requires migrating to `injectManifest`. Tracked in the backlog.

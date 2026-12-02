@@ -142,7 +142,7 @@ try {
         await page.evaluateOnNewDocument(() => {
           const timeout = window.setTimeout.bind(window);
           window.setTimeout = (fn, delay, ...args) =>
-            [1500, 4000].includes(delay) ? timeout(() => {}, delay) : timeout(fn, delay, ...args);
+            [4000, 15_000].includes(delay) ? timeout(() => {}, delay) : timeout(fn, delay, ...args);
         });
         await page.setViewport({ width: coarse ? 390 : 1280, height: 720, hasTouch: coarse });
         await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
@@ -280,20 +280,22 @@ try {
     await page.goto(server.url, { waitUntil: "networkidle0" });
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
   }
-  await editor.evaluate(async () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 64;
-    canvas.height = 48;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#123456";
-    ctx.fillRect(0, 0, 64, 48);
-    const blob = await new Promise((r) => canvas.toBlob(r));
-    const transfer = new DataTransfer();
-    transfer.items.add(new File([blob], "update-preservation.png", { type: "image/png" }));
-    const input = document.querySelector("input[type=file]");
-    input.files = transfer.files;
-    input.dispatchEvent(new Event("change", { bubbles: true }));
-  });
+  const openImage = (page) =>
+    page.evaluate(async () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 64;
+      canvas.height = 48;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#123456";
+      ctx.fillRect(0, 0, 64, 48);
+      const blob = await new Promise((r) => canvas.toBlob(r));
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([blob], "update-preservation.png", { type: "image/png" }));
+      const input = document.querySelector("input[type=file]");
+      input.files = transfer.files;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  await openImage(editor);
   await editor.waitForSelector(".editor-topbar");
   await editor.waitForFunction(() =>
     document.querySelector(".editor-topbar").textContent.includes("64"),
@@ -336,6 +338,41 @@ try {
     await editor.evaluate(() => window.__preserveImage),
     undefined,
     "Explicit home update reloads",
+  );
+  // Hold a real activation past the timeout, retry, and start an edit while it finishes.
+  // Both timeout and the eventual controller change must preserve this page.
+  await home.bringToFront();
+  await home.evaluate(() => (window.__preserveImage = crypto.randomUUID()));
+  const beforeStall = await home.evaluate(() => window.__preserveImage);
+  server.state.version++;
+  server.state.hold = true;
+  await home.evaluate(async () => (await navigator.serviceWorker.ready).update());
+  await home.waitForSelector('.air-update[data-state="update"]');
+  await home.click('[aria-label="Update and reload"]');
+  await home.waitForSelector('.air-update[data-state="updating"]');
+  await home.waitForSelector('.air-update[data-state="error"]', { timeout: 30_000 });
+  assert.equal(await home.evaluate(() => window.__preserveImage), beforeStall);
+  await home.click('[aria-label="Try again"]');
+  await home.waitForSelector('.air-update[data-state="updating"]');
+  await openImage(home);
+  await home.waitForSelector(".editor-topbar");
+  await home.evaluate(async () => {
+    const worker = (await navigator.serviceWorker.getRegistration()).active;
+    if (worker?.state !== "activating")
+      throw new Error("Expected the held worker to be activating");
+    await new Promise((resolve) => {
+      worker.addEventListener("statechange", () => {
+        if (worker.state === "activated") resolve();
+      });
+      worker.postMessage({ type: "FINISH" });
+    });
+  });
+  await home.waitForSelector('.air-update[data-state="update"]');
+  assert.equal(await home.evaluate(() => window.__preserveImage), beforeStall);
+  assert.match(await home.$eval(".editor-topbar", (n) => n.textContent), /64/);
+  assert.equal(
+    await home.$eval('[aria-label="Update and reload"]', (b) => b.getAttribute("aria-disabled")),
+    "true",
   );
   await context.close();
   assert.deepEqual(errors, []);

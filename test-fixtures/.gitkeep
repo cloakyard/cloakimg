@@ -5,4 +5,4 @@
 #
 # The browser probes in scripts/*.mjs currently expect IMG_1804.jpg;
 # regenerate one locally, e.g.:
-#   sips -s format jpeg public/screenshots/iPhone.png --out test-fixtures/IMG_1804.jpg
+#   sips -s format jpeg public/screenshots/phone-light.png --out test-fixtures/IMG_1804.jpg

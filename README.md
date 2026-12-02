@@ -13,8 +13,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/iPad-dark.png">
-    <img src="public/screenshots/iPad.png" alt="CloakIMG Air tablet editor with a local photo and Adjust controls" width="800">
+    <source media="(prefers-color-scheme: dark)" srcset="public/screenshots/desktop-dark.png">
+    <img src="public/screenshots/desktop-light.png" alt="CloakIMG Air desktop editor with a local photo and Adjust controls" width="800">
   </picture>
 </p>
 
@@ -107,14 +107,14 @@ Run `vp check`, `vp test run`, `npx --yes knip@6.50.0` and `vp run build`. Use t
 
 ### Editor previews
 
-The README and PWA previews are real captures using the bundled local orange photograph. Run a production preview, then `BASE_URL=http://127.0.0.1:4173 vp run generate-screenshots` to capture phone and tablet layouts in light and dark. `vp run generate-og` renders the shared Air card from the landing landscape; see [the social preview workflow](docs/air/social-previews.md).
+The README and PWA previews are real captures using the bundled local orange photograph. Run a production preview, then `BASE_URL=http://127.0.0.1:4173 vp run generate-screenshots` to capture phone and desktop layouts in light and dark. `vp run generate-og` renders the shared Air card from the landing landscape; see [the social preview workflow](docs/air/social-previews.md).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/iPhone-dark.png">
-  <img src="public/screenshots/iPhone.png" alt="CloakIMG phone editor with a visible photo, fixed Apply/Cancel actions and scrollable Adjust controls" width="260">
+  <source media="(prefers-color-scheme: dark)" srcset="public/screenshots/phone-dark.png">
+  <img src="public/screenshots/phone-light.png" alt="CloakIMG phone editor with a visible photo, fixed Apply/Cancel actions and scrollable Adjust controls" width="260">
 </picture>
 
-Dark variants live in documentation, so they do not add to the PWA's installation cache.
+The installed app opens each file from an OS multi-selection in its own editor window on browsers with file handling. The manifest lists both appearances. The service worker excludes install previews from the core app cache.
 
 ## Project structure
 
