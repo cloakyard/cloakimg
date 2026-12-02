@@ -23,18 +23,9 @@ FabricObject.ownDefaults.cornerColor = FABRIC_SELECTION_COLOR;
 FabricObject.ownDefaults.cornerStrokeColor = "#ffffff";
 FabricObject.ownDefaults.cornerStyle = "circle";
 FabricObject.ownDefaults.transparentCorners = false;
-// Coarse pointers (touch) need a wider hit target — Apple's HIG and
-// Material both ask for ≥44 pt. Fabric's default scales the visible
-// corner with `cornerSize` and the hit area with `touchCornerSize`,
-// so we keep the visible chip readable on desktop while expanding the
-// touch area on coarse-pointer devices.
-//
-// On phones (small viewport AND coarse pointer) we go a step further:
-// the Crop / shapes / text resize handles get a 20 px visible chip and
-// a 44 px hit zone, with a thicker border to make selection state
-// obvious from arm's length. Tablets stay on the merely-coarse profile
-// — they have plenty of pixels and a wider chip starts crowding small
-// shapes.
+// Fabric selects the touch hit box from the actual event. A touch on a
+// hybrid laptop gets the same target as a finger on a phone or tablet.
+// The painted chip and the mouse hit box keep their device-specific sizes.
 const isCoarsePointer =
   typeof window !== "undefined" &&
   typeof window.matchMedia === "function" &&
@@ -44,7 +35,7 @@ const isPhone =
   isCoarsePointer &&
   Math.min(window.innerWidth, window.innerHeight) <= MOBILE_MAX_PX;
 FabricObject.ownDefaults.cornerSize = isPhone ? 20 : isCoarsePointer ? 14 : 9;
-FabricObject.ownDefaults.touchCornerSize = isPhone ? 44 : isCoarsePointer ? 32 : 24;
+FabricObject.ownDefaults.touchCornerSize = 44;
 FabricObject.ownDefaults.borderScaleFactor = isPhone ? 2 : 1.4;
 FabricObject.ownDefaults.padding = isPhone ? 6 : isCoarsePointer ? 4 : 0;
 // Inertial drag — on touch, a finger is rarely the precision instrument
