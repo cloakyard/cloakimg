@@ -159,10 +159,7 @@ function BatchThumb({ f }: { f: ReturnType<typeof useEditor>["batchFiles"][numbe
       )}
       {f.status === "progress" && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/35">
-          <div
-            className="h-8 w-8 rounded-full border-[2.5px] border-white/25 border-t-white"
-            style={{ animation: "ci-spin 0.9s linear infinite" }}
-          />
+          <div className="img-working-spinner h-8 w-8 rounded-full border-[2.5px] border-white/25 border-t-white" />
         </div>
       )}
       {f.status === "done" && f.resultBlobUrl && (

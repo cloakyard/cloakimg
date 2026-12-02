@@ -10,6 +10,8 @@ const socialTags = (await readFile("index.html", "utf8"))
   .join("\n");
 const server = await createServer({
   configFile: false,
+  // Static rendering must not invalidate the running editor server’s dependency cache.
+  cacheDir: "node_modules/.vite-static-pages",
   plugins: [react()],
   optimizeDeps: { noDiscovery: true, include: [] },
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },

@@ -107,18 +107,11 @@ await new Promise((r) => setTimeout(r, 4000));
 let fails = 0;
 for (const label of TOOLS) {
   const clicked = await page.evaluate((l) => {
-    const norm = (s) => (s ?? "").toLowerCase();
-    const btn = Array.from(document.querySelectorAll("button")).find((b) => {
-      const t = norm(
-        (b.textContent ?? "") +
-          " " +
-          (b.getAttribute("title") ?? "") +
-          " " +
-          (b.getAttribute("aria-label") ?? ""),
-      );
-      // Match prefix of label so "Selective" matches "Selective color".
-      return t.includes(l.toLowerCase());
-    });
+    const btn = Array.from(
+      document.querySelectorAll('[aria-label="Editor tools"] button[aria-pressed]'),
+    ).find((button) =>
+      button.getAttribute("aria-label")?.toLowerCase().startsWith(l.toLowerCase()),
+    );
     if (!btn) return false;
     btn.click();
     return true;

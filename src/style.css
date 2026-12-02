@@ -684,6 +684,11 @@ html {
     background: Highlight;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .img-working-spinner {
+    animation: ci-spin 0.9s linear infinite;
+  }
+}
 @keyframes ci-spin {
   to {
     transform: rotate(360deg);

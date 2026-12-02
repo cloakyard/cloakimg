@@ -421,19 +421,7 @@ export function Spinner({ size = 36, label }: SpinnerProps) {
         viewBox={`0 0 ${size} ${size}`}
         fill="none"
         aria-hidden="true"
-        style={{
-          animation: "ci-spin 0.9s linear infinite",
-          // Promote to a compositor layer so the rotate animation can
-          // run on the GPU. We deliberately do NOT set a base
-          // `transform: translateZ(0)` here — the keyframes only
-          // specify `transform: rotate(360deg)`, and CSS does a
-          // *discrete* swap (not a smooth interpolation) when the
-          // FROM and TO transform function lists don't match. With
-          // a translateZ(0) base, the spinner would visually jump at
-          // 50 % of each cycle and look frozen mid-rotation. Plain
-          // `will-change` is enough to hint the layer.
-          willChange: "transform",
-        }}
+        className="img-working-spinner"
       >
         <circle
           cx={size / 2}
@@ -465,7 +453,7 @@ export function InlineSpinner({ size = 16 }: { size?: number } = {}) {
       width={size}
       height={size}
       viewBox={`0 0 ${size} ${size}`}
-      style={{ animation: "ci-spin 0.9s linear infinite" }}
+      className="img-working-spinner"
       role="img"
       aria-label="Working"
     >

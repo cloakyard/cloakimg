@@ -57,7 +57,21 @@ for (const [engine, launcher] of Object.entries({ chromium, webkit })) {
         await page.screenshot({ path: `${out}/${key}-recovery.png`, fullPage: true });
         await page.getByRole("link", { name: "Return to CloakIMG" }).click();
         await page.getByRole("button", { name: "Open editor", exact: true }).click();
-        await page.getByRole("button", { name: "Blank canvas", exact: true }).click();
+        const upload = page.getByRole("tab", { name: "Upload an image" });
+        const blank = page.getByRole("tab", { name: "Blank canvas" });
+        await upload.press("ArrowRight");
+        await page.getByRole("tabpanel", { name: "Blank canvas" }).waitFor();
+        assert.equal(await blank.getAttribute("aria-selected"), "true");
+        const marker = await blank.evaluate((tab) => {
+          const style = getComputedStyle(tab, "::after");
+          return [style.width, style.height, getComputedStyle(tab).backgroundColor];
+        });
+        assert.deepEqual(marker.slice(0, 2), ["16px", "2px"]);
+        assert.notEqual(
+          marker[2],
+          await upload.evaluate((tab) => getComputedStyle(tab).backgroundColor),
+        );
+        await page.screenshot({ path: `${out}/${key}-project-source.png`, animations: "disabled" });
         await page.getByRole("button", { name: "Cancel", exact: true }).press("Enter");
         await page.getByRole("dialog").waitFor({ state: "hidden" });
         assert.equal(
@@ -70,6 +84,18 @@ for (const [engine, launcher] of Object.entries({ chromium, webkit })) {
           .first()
           .setInputFiles(resolve(import.meta.dirname, "fixtures/orange.webp"));
         await page.locator(".editor-topbar [aria-label=Export]:not(:disabled)").waitFor();
+        await selectEditorTool(page, "Tap to fix");
+        const readiness = page.getByRole("status").filter({ hasText: "Faces not checked" });
+        await readiness.waitFor();
+        assert.match(await readiness.innerText(), /Subject not mapped/);
+        assert.equal(await readiness.locator("svg").count(), 0);
+        await page.screenshot({ path: `${out}/${key}-tap-to-fix.png` });
+        await page.getByRole("button", { name: "Warm up AI" }).click();
+        await page.getByRole("button", { name: "Not now", exact: true }).waitFor();
+        assert.equal(await page.locator(".cloak-dialog").count(), 1);
+        await page.getByRole("button", { name: "Not now", exact: true }).click();
+        await page.locator(".cloak-dialog").waitFor({ state: "hidden" });
+        assert.equal(await readiness.locator("svg").count(), 0);
         await selectEditorTool(page, "Emoji");
         const emoji = page.getByRole("textbox", { name: "Paste any emoji" });
         await emoji.fill("👩🏽‍💻");
