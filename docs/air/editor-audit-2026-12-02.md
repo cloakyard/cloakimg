@@ -28,3 +28,9 @@ The production manifest keeps the existing root app identity and publishes four 
 A real previous-to-candidate worker update left the other tab's 900 × 600 photo and canvas pixels intact. With the network disabled, the updated app opened the workspace, local photo and privacy page. A separate gated worker verified that delayed activation and retry preserve an edit opened after the update button was pressed. The product notice suite checked 132 layouts and 54 screenshots.
 
 Chrome installed the app in a disposable profile and registered its seven image MIME types. Before the file handler declared one launch per selected file, two selected images opened just the first photo. The revised handler opened both images in independent installed app windows. The unused URL/text share target was removed. Platform-owned mobile install dialogs remain untested.
+
+## Precision touch follow-up · Air 1.8.7
+
+The crop probe opened a 900×600 image and dragged from 20 CSS pixels inside the right-middle handle. On a 1100×900 tablet and a hybrid laptop that opened the editor with a mouse, that touch previously moved the crop from x=54 to x=9 while its width stayed at 792 pixels. Both now resize from 792 to 720 pixels and keep x=54. A finger on the 390px phone continues to resize. A mouse at the same offset continues to move the crop. All four profiles can still drag the crop by its centre. [Crop drag probe](../../scripts/probe-crop-drag.mjs)
+
+Fabric uses the actual event to select its touch or mouse target. The unit regression verifies 44×44px touch geometry alongside the existing mouse handle sizes in each startup profile. The touch-workspace suite passed 20 editor, history and navigation journeys in Chromium and WebKit. These checks used browser emulation. [Fabric regression](../../src/editor/fabricDefaults.test.ts)

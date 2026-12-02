@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contractVersion": "1.8.6",
+  "contractVersion": "1.8.7",
   "note": "Presence in this inventory is not audit or validation. Preserve evidence when updating.",
   "surfaces": [
     {
@@ -269,14 +269,16 @@
         "invalid",
         "selected",
         "disabled",
-        "emulated-touch"
+        "emulated-touch",
+        "44px touch handles and distinct mouse movement on phone, tablet and hybrid input"
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
         "docs/air/cloakimg-editor-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-cleanup-2026-10-30.md",
-        "docs/air/vector-landscape-2026-10-30.md"
+        "docs/air/vector-landscape-2026-10-30.md",
+        "docs/air/editor-audit-2026-12-02.md"
       ],
       "notes": "Source reviewed and Air implementation complete. Applicable automated states and feature/output evidence are enumerated in the linked audits; physical device, OS IME and spoken assistive acceptance remain separate and open."
     },
@@ -1164,7 +1166,8 @@
         "keyboard",
         "emulated-touch",
         "alternate-tool-state",
-        "enlarged-text"
+        "enlarged-text",
+        "44px touch handles and distinct mouse movement on phone, tablet and hybrid input"
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
@@ -1176,7 +1179,8 @@
         "docs/air/editor-reaudit-2026-10-30.md",
         "docs/air/tool-state-audit-2026-10-30.md",
         "docs/air/simple-actions-2026-11-02.md",
-        "docs/air/component-consistency-2026-11-03.md"
+        "docs/air/component-consistency-2026-11-03.md",
+        "docs/air/editor-audit-2026-12-02.md"
       ],
       "notes": "Air 1.3.3 source and rendered automated states reviewed; see dated action audit. Physical device, OS IME and spoken assistive acceptance remain separate and open."
     },
