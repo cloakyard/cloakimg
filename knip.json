@@ -1,11 +1,11 @@
 {
   "entry": [
+    "src/styles/air-entry.css",
     "scripts/*.mjs",
     "src/**/*.test.{ts,tsx}",
     "src/landing/PrivacyPage.tsx",
     "src/landing/RecoveryPage.tsx"
   ],
-  "project": ["src/**/*.{ts,tsx}", "scripts/*.mjs"],
-  "ignoreDependencies": ["tailwindcss"],
+  "project": ["src/**/*.{ts,tsx,css}", "scripts/*.mjs"],
   "ignoreUnresolved": ["^/src/"]
 }

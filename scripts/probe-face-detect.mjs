@@ -143,19 +143,14 @@ await fileInputs.at(-1).uploadFile(testImagePath);
 console.log("→ Waiting for 'Open in editor' confirmation…");
 await page.waitForFunction(
   () =>
-    Array.from(document.querySelectorAll("button")).some((b) =>
-      /Open in editor/i.test(b.textContent ?? ""),
+    Array.from(document.querySelectorAll(".cloak-dialog button")).some(
+      (button) => !button.disabled && button.textContent.trim() === "Open in editor",
     ),
   { timeout: 15000 },
 );
-await page.evaluate(() => {
-  const btn = Array.from(document.querySelectorAll("button")).find((b) =>
-    /Open in editor/i.test(b.textContent ?? ""),
-  );
-  if (btn) btn.click();
-});
+await page.locator('::-p-aria([name="Open in editor"][role="button"])').click();
 console.log("→ Clicked 'Open in editor', waiting for tool rail…");
-await new Promise((r) => setTimeout(r, 4000));
+await page.waitForSelector('.editor-toolrail [aria-label="Redact"]', { timeout: 30000 });
 
 const railSummary = await page.evaluate(() => {
   return Array.from(document.querySelectorAll("button")).map((b) => ({

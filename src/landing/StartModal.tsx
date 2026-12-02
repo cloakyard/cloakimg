@@ -4,7 +4,8 @@ import { NumberField } from "../editor/NumberField";
 // preset. The result is a `StartChoice` the parent can hand to the
 // editor.
 
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { Tabs } from "@base-ui/react/tabs";
 import { DropZone } from "../components/DropZone";
 import { ColorPicker } from "../editor/ColorPicker";
 import { I } from "../components/icons";
@@ -93,29 +94,41 @@ export function StartModal({ initialTab = "upload", isPhone, onCancel, onConfirm
   return (
     <ModalFrame onClose={onCancel} labelledBy="start-modal-title">
       <ModalHeader isPhone={isPhone} onCancel={onCancel} />
-      <ModalTabs tab={tab} setTab={setTab} isPhone={isPhone} />
+      <Tabs.Root value={tab} onValueChange={setTab} className="flex min-h-0 flex-1 flex-col">
+        <div className={isPhone ? "px-5 pt-2" : "px-7 pt-3"}>
+          <Tabs.List className="air-segments" aria-label="Project source" activateOnFocus>
+            <Tabs.Tab value="upload" aria-label="Upload an image" className="gap-1.5">
+              <I.Upload size={14} aria-hidden="true" /> Upload
+            </Tabs.Tab>
+            <Tabs.Tab value="blank" className="gap-1.5">
+              <I.FileImage size={14} aria-hidden="true" /> Blank canvas
+            </Tabs.Tab>
+          </Tabs.List>
+        </div>
 
-      <div
-        className={`air-scroll cloak-dialog__body flex-1 overflow-y-auto ${isPhone ? "p-5" : "p-7"}`}
-      >
-        {tab === "upload" ? (
-          <UploadTab file={uploadFile} onFile={setUploadFile} />
-        ) : (
-          <BlankTab
-            isPhone={isPhone}
-            presetIdx={presetIdx}
-            setPresetIdx={setPresetIdx}
-            customW={customW}
-            customH={customH}
-            setCustomW={setCustomW}
-            setCustomH={setCustomH}
-            bg={bg}
-            setBg={setBg}
-            bgEnabled={bgEnabled}
-            setBgEnabled={setBgEnabled}
-          />
-        )}
-      </div>
+        <div
+          className={`air-scroll cloak-dialog__body flex-1 overflow-y-auto ${isPhone ? "p-5" : "p-7"}`}
+        >
+          <Tabs.Panel value="upload" tabIndex={-1}>
+            <UploadTab file={uploadFile} onFile={setUploadFile} />
+          </Tabs.Panel>
+          <Tabs.Panel value="blank" tabIndex={-1}>
+            <BlankTab
+              isPhone={isPhone}
+              presetIdx={presetIdx}
+              setPresetIdx={setPresetIdx}
+              customW={customW}
+              customH={customH}
+              setCustomW={setCustomW}
+              setCustomH={setCustomH}
+              bg={bg}
+              setBg={setBg}
+              bgEnabled={bgEnabled}
+              setBgEnabled={setBgEnabled}
+            />
+          </Tabs.Panel>
+        </div>
+      </Tabs.Root>
 
       <ModalFooter
         isPhone={isPhone}
@@ -147,46 +160,6 @@ function ModalHeader({ isPhone, onCancel }: { isPhone: boolean; onCancel: () => 
         </div>
       </div>
       <ModalCloseButton onClose={onCancel} className="-mr-1.5" />
-    </div>
-  );
-}
-
-function ModalTabs({
-  tab,
-  setTab,
-  isPhone,
-}: {
-  tab: Tab;
-  setTab: (t: Tab) => void;
-  isPhone: boolean;
-}) {
-  const items: { id: Tab; label: string; ariaLabel: string; Icon: typeof I.Upload }[] = [
-    { id: "upload", label: "Upload", ariaLabel: "Upload an image", Icon: I.Upload },
-    { id: "blank", label: "Blank canvas", ariaLabel: "Blank canvas", Icon: I.FileImage },
-  ];
-  return (
-    <div
-      className={`flex gap-1 border-b border-border-soft ${isPhone ? "px-5 pt-2" : "px-7 pt-3"}`}
-    >
-      {items.map((t) => {
-        const active = tab === t.id;
-        return (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id)}
-            aria-label={t.ariaLabel}
-            aria-pressed={active}
-            className={`-mb-px flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap border-none bg-transparent px-1 py-2.5 font-[inherit] text-[0.8125rem] font-medium transition-colors sm:flex-none sm:px-3.5 sm:text-[13px] ${
-              active
-                ? "border-b-2 border-accent text-text"
-                : "border-b-2 border-transparent text-text-muted"
-            }`}
-          >
-            <t.Icon size={14} aria-hidden="true" /> {t.label}
-          </button>
-        );
-      })}
     </div>
   );
 }
@@ -313,25 +286,18 @@ function DraftResumeRow({ onPick }: { onPick: (f: File | null) => void }) {
 
 function RecentsRow({ onPick }: { onPick: (f: File | null) => void }) {
   const [items, setItems] = useState<RecentEntry[]>([]);
-  // Subscribe so the row refreshes when other windows / future-loaded
-  // recents arrive (rememberRecent fires after the editor opens).
-  useSyncExternalStore(
-    subscribeRecents,
-    () => items,
-    () => items,
-  );
   useEffect(() => {
-    let cancelled = false;
-    void listRecents().then((r) => {
-      if (!cancelled) setItems(r);
-    });
-    const unsub = subscribeRecents(() => {
-      void listRecents().then((r) => {
-        if (!cancelled) setItems(r);
+    let request = 0;
+    const refresh = () => {
+      const current = ++request;
+      void listRecents().then((recent) => {
+        if (current === request) setItems(recent);
       });
-    });
+    };
+    const unsub = subscribeRecents(refresh);
+    refresh();
     return () => {
-      cancelled = true;
+      request++;
       unsub();
     };
   }, []);
@@ -465,7 +431,7 @@ function BlankTab({
               <div>
                 <div className="text-[13px] font-medium text-text">{p.name}</div>
                 <div className="tabular-nums mt-px text-[0.8125rem] text-text-muted">
-                  {p.w ? `${p.w} × ${p.h}` : "Set your own"}
+                  {p.w || customW} × {p.h || customH}
                 </div>
                 <div className="mt-px text-[0.8125rem] text-text-muted">{p.hint}</div>
               </div>
