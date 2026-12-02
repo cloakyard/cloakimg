@@ -20,3 +20,11 @@ The [tool matrix](../../scripts/test-air-tool-states.mjs), [chooser and consent 
 The registry and upstream codec releases were checked on the audit date. Direct packages, maintained overrides, the pnpm pin and the setup-node action were refreshed. The full installed graph passed the dependency audit with zero advisories. Vite+ still pulls its deprecated Yuku parser packages. The four pinned upstream codecs and the Emscripten compiler were already current.
 
 Phone and tablet observations used desktop browser emulation. Physical touch devices, VoiceOver and a hardware input method were outside these runs. The AI exercise covered standard face detection and the quantized subject model.
+
+## Installed web app follow-up · Air 1.8.6
+
+The production manifest keeps the existing root app identity and publishes four real Adjust-editor screenshots at 390 × 844 CSS pixels (2×) and 1440 × 900 (1×), in light and dark. Identical PNG hashes were reproduced on the rebuilt editor. Install and social previews are fetched on demand, saving 1,663,476 bytes from the previous worker's core install.
+
+A real previous-to-candidate worker update left the other tab's 900 × 600 photo and canvas pixels intact. With the network disabled, the updated app opened the workspace, local photo and privacy page. A separate gated worker verified that delayed activation and retry preserve an edit opened after the update button was pressed. The product notice suite checked 132 layouts and 54 screenshots.
+
+Chrome installed the app in a disposable profile and registered its seven image MIME types. Before the file handler declared one launch per selected file, two selected images opened just the first photo. The revised handler opened both images in independent installed app windows. The unused URL/text share target was removed. Platform-owned mobile install dialogs remain untested.

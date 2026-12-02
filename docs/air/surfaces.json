@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contractVersion": "1.8.5",
+  "contractVersion": "1.8.6",
   "note": "Presence in this inventory is not audit or validation. Preserve evidence when updating.",
   "surfaces": [
     {
@@ -2313,7 +2313,8 @@
         "docs/air/cloakimg-public-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/surface-motion-2026-11-03.md",
-        "docs/air/compact-popups-2026-11-03.md"
+        "docs/air/compact-popups-2026-11-03.md",
+        "docs/air/editor-audit-2026-12-02.md"
       ],
       "notes": "Source reviewed and Air implementation complete. Applicable automated states and feature/output evidence are enumerated in the linked audits; physical device, OS IME and spoken assistive acceptance remain separate and open. Air 1.5.0 surface-motion software audit recorded; physical/assistive acceptance remains separate."
     },

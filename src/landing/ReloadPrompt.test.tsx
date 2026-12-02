@@ -1,26 +1,44 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import type { RegisterSWOptions } from "virtual:pwa-register/react";
-import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { ReloadPrompt } from "./ReloadPrompt";
 const pwa = vi.hoisted(() => ({
   useRegisterSW: vi.fn(),
   setNeedRefresh: vi.fn(),
   setOfflineReady: vi.fn(),
-  updateServiceWorker: vi.fn(),
 }));
 vi.mock("virtual:pwa-register/react", () => ({ useRegisterSW: pwa.useRegisterSW }));
 function setup({ needRefresh = false, offlineReady = false, deferUpdate = false } = {}) {
   pwa.useRegisterSW.mockReturnValue({
     needRefresh: [needRefresh, pwa.setNeedRefresh],
     offlineReady: [offlineReady, pwa.setOfflineReady],
-    updateServiceWorker: pwa.updateServiceWorker,
   });
   return render(<ReloadPrompt deferUpdate={deferUpdate} />);
+}
+function registerWorker() {
+  const worker = Object.assign(new EventTarget(), {
+    state: "installed",
+    postMessage: vi.fn(),
+  });
+  const registration = Object.assign(new EventTarget(), {
+    waiting: worker,
+    active: null,
+    installing: null,
+    update: vi.fn().mockResolvedValue(undefined),
+  });
+  const options = pwa.useRegisterSW.mock.calls[0]?.[0] as RegisterSWOptions;
+  act(() =>
+    options.onRegisteredSW?.("/sw.js", registration as unknown as ServiceWorkerRegistration),
+  );
+  return { worker, registration, options };
 }
 describe("ReloadPrompt", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    pwa.updateServiceWorker.mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "serviceWorker", {
+      configurable: true,
+      value: Object.assign(new EventTarget(), { controller: null }),
+    });
     vi.stubGlobal(
       "ResizeObserver",
       class {
@@ -28,6 +46,10 @@ describe("ReloadPrompt", () => {
         disconnect() {}
       },
     );
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    Reflect.deleteProperty(navigator, "serviceWorker");
   });
   it("stays hidden until the worker reports a user-facing state", () => {
     setup();
@@ -59,11 +81,12 @@ describe("ReloadPrompt", () => {
   it("guards repeat updates, retains focusability and hides decorative icons", () => {
     vi.useFakeTimers();
     setup({ needRefresh: true });
+    const { worker } = registerWorker();
     const update = screen.getByRole("button", { name: "Update and reload" });
     fireEvent.click(update);
     fireEvent.click(update);
-    expect(pwa.updateServiceWorker).toHaveBeenCalledTimes(1);
-    expect(pwa.updateServiceWorker).toHaveBeenCalledWith(true);
+    expect(worker.postMessage).toHaveBeenCalledTimes(1);
+    expect(worker.postMessage).toHaveBeenCalledWith({ type: "SKIP_WAITING" });
     expect(update).toHaveAttribute("aria-disabled", "true");
     expect(update).toHaveTextContent("Updating…");
     for (const svg of screen.getByRole("region").querySelectorAll("svg"))
@@ -71,8 +94,11 @@ describe("ReloadPrompt", () => {
   });
   it("retains work and offers retry after activation failure", async () => {
     vi.useFakeTimers();
-    pwa.updateServiceWorker.mockRejectedValueOnce(new Error("offline"));
     setup({ needRefresh: true });
+    const { worker } = registerWorker();
+    worker.postMessage.mockImplementationOnce(() => {
+      throw new Error("unavailable");
+    });
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Update and reload" }));
     });
@@ -80,18 +106,35 @@ describe("ReloadPrompt", () => {
     const retry = screen.getByRole("button", { name: "Try again" });
     expect(retry).not.toBeDisabled();
     fireEvent.click(retry);
-    expect(pwa.updateServiceWorker).toHaveBeenCalledTimes(2);
+    expect(worker.postMessage).toHaveBeenCalledTimes(2);
+  });
+  it("waits for the selected worker and offers retry when activation stalls", () => {
+    vi.useFakeTimers();
+    setup({ needRefresh: true });
+    const { worker } = registerWorker();
+    fireEvent.click(screen.getByRole("button", { name: "Update and reload" }));
+    worker.state = "activating";
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(screen.getByRole("button", { name: "Updating…" })).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(13_000);
+    });
+    expect(screen.getByRole("alert")).toHaveTextContent("Your work is still here");
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
   });
   it("defers activation while editing and ignores another tab's activation", () => {
     setup({ needRefresh: true, deferUpdate: true });
+    const { worker } = registerWorker();
     const update = screen.getByRole("button", { name: "Update and reload" });
     fireEvent.click(update);
-    expect(pwa.updateServiceWorker).not.toHaveBeenCalled();
+    expect(worker.postMessage).not.toHaveBeenCalled();
     expect(screen.getByRole("region")).toHaveTextContent("return home to update");
     const options = pwa.useRegisterSW.mock.calls[0]?.[0] as RegisterSWOptions;
     act(() => options.onNeedReload?.());
     expect(pwa.setNeedRefresh).toHaveBeenCalledWith(true);
-    expect(pwa.updateServiceWorker).not.toHaveBeenCalled();
+    expect(worker.postMessage).not.toHaveBeenCalled();
   });
   it("keeps a pending update available after Later and returning from an editor", () => {
     const view = setup({ needRefresh: true });
@@ -103,25 +146,13 @@ describe("ReloadPrompt", () => {
     expect(screen.getByRole("button", { name: "Update and reload" })).toBeInTheDocument();
   });
   it("checks for a deployed worker on foreground, throttled to once a minute", async () => {
-    const fetch = vi
-      .spyOn(globalThis, "fetch")
-      .mockResolvedValue(new Response(null, { status: 200 }));
-    const update = vi.fn().mockResolvedValue(undefined);
     setup();
-    const options = pwa.useRegisterSW.mock.calls[0]?.[0] as RegisterSWOptions;
-    act(() =>
-      options.onRegisteredSW?.("/sw.js", {
-        installing: null,
-        update,
-      } as unknown as ServiceWorkerRegistration),
-    );
+    const { registration } = registerWorker();
     await act(async () => {
       window.dispatchEvent(new Event("focus"));
       await Promise.resolve();
     });
     window.dispatchEvent(new Event("focus"));
-    expect(fetch).toHaveBeenCalledWith("/sw.js", { cache: "no-store" });
-    expect(update).toHaveBeenCalledTimes(1);
-    fetch.mockRestore();
+    expect(registration.update).toHaveBeenCalledTimes(1);
   });
 });

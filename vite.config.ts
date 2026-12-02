@@ -8,6 +8,21 @@ declare const process: { env: Record<string, string | undefined> };
 
 const appBase = process.env.VITE_APP_BASE_PATH || "/";
 
+// The editor opens one image at a time. Give each selected file its own window.
+const imageFileHandler = {
+  action: appBase,
+  launch_type: "multiple-clients",
+  accept: {
+    "image/png": [".png"],
+    "image/jpeg": [".jpg", ".jpeg"],
+    "image/webp": [".webp"],
+    "image/avif": [".avif"],
+    "image/gif": [".gif"],
+    "image/heic": [".heic"],
+    "image/heif": [".heif"],
+  },
+};
+
 export default defineConfig({
   base: appBase,
   resolve: {
@@ -56,6 +71,7 @@ export default defineConfig({
       manifest: {
         name: "CloakIMG",
         short_name: "CloakIMG",
+        id: appBase,
         description:
           "A private photo editor. Edit, compose and export on your device, including exact passport and visa photo sheets.",
         theme_color: "#fafbfc",
@@ -69,16 +85,19 @@ export default defineConfig({
             src: "icons/pwa-64x64.png",
             sizes: "64x64",
             type: "image/png",
+            purpose: "any",
           },
           {
             src: "icons/pwa-192x192.png",
             sizes: "192x192",
             type: "image/png",
+            purpose: "any",
           },
           {
             src: "icons/pwa-512x512.png",
             sizes: "512x512",
             type: "image/png",
+            purpose: "any",
           },
           {
             src: "icons/maskable-icon-512x512.png",
@@ -88,61 +107,50 @@ export default defineConfig({
           },
         ],
         screenshots: [
-          // Actual editor captures using the local landing photograph.
           {
-            src: "screenshots/iPhone.png",
-            sizes: "1290x2796",
+            src: "screenshots/phone-light.png",
+            sizes: "780x1688",
             type: "image/png",
             form_factor: "narrow",
-            label: "CloakIMG phone editor with focused Adjust controls and a persistent tool dock",
+            label:
+              "CloakIMG phone editor with a photo, Adjust controls and the tool dock in light mode",
           },
           {
-            src: "screenshots/iPad.png",
-            sizes: "2048x1536",
+            src: "screenshots/phone-dark.png",
+            sizes: "780x1688",
+            type: "image/png",
+            form_factor: "narrow",
+            label:
+              "CloakIMG phone editor with a photo, Adjust controls and the tool dock in dark mode",
+          },
+          {
+            src: "screenshots/desktop-light.png",
+            sizes: "1440x900",
             type: "image/png",
             form_factor: "wide",
-            label: "CloakIMG tablet editor with a compact rail and Adjust inspector",
+            label:
+              "CloakIMG desktop editor with a photo, tool rail and Adjust inspector in light mode",
           },
-        ],
-        // Register as a system-wide handler for common image types.
-        // When the user picks "Open with CloakIMG" in the OS file
-        // browser, the launchQueue API delivers the FileSystemFileHandle
-        // to the app and we route it into the editor like any drag/drop.
-        file_handlers: [
           {
-            action: "/",
-            accept: {
-              "image/png": [".png"],
-              "image/jpeg": [".jpg", ".jpeg"],
-              "image/webp": [".webp"],
-              "image/avif": [".avif"],
-              "image/gif": [".gif"],
-              "image/heic": [".heic"],
-              "image/heif": [".heif"],
-            },
+            src: "screenshots/desktop-dark.png",
+            sizes: "1440x900",
+            type: "image/png",
+            form_factor: "wide",
+            label:
+              "CloakIMG desktop editor with a photo, tool rail and Adjust inspector in dark mode",
           },
         ],
-        // Web Share Target (GET): the app shows up in OS share sheets
-        // for URL/text shares. File-based POST sharing also needs a
-        // service-worker handler — that requires migrating from
-        // generateSW to injectManifest and is tracked as a follow-up.
-        share_target: {
-          action: "/",
-          method: "GET",
-          params: {
-            title: "title",
-            text: "text",
-            url: "url",
-          },
-        },
+        file_handlers: [imageFileHandler],
       },
       workbox: {
-        // Only the editor entry needs an offline app shell, including GET share targets.
+        // Only the editor entry needs an offline app shell.
         navigateFallbackAllowlist: [
           new RegExp(`^${RegExp.escape(appBase)}(?:index\\.html)?(?:\\?|$)`),
         ],
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
         globIgnores: [
+          "screenshots/**",
+          "icons/og-image.png",
           // Modern export codecs are lazy by design. The HEIC WASM is
           // emitted as its own lazy chunk; pre-caching either chunk would
           // make every first visit pay for codecs most users never use.

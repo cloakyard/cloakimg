@@ -14,8 +14,8 @@ const baseUrl = process.env.BASE_URL || "http://127.0.0.1:5173";
 try {
   for (const theme of ["light", "dark"])
     for (const [name, width, height, scale] of [
-      ["iPhone", 430, 932, 3],
-      ["iPad", 1024, 768, 2],
+      ["phone", 390, 844, 2],
+      ["desktop", 1440, 900, 1],
     ]) {
       const context = await browser.createBrowserContext();
       const page = await context.newPage();
@@ -26,7 +26,7 @@ try {
         height,
         deviceScaleFactor: scale,
         isMobile: width < 768,
-        hasTouch: true,
+        hasTouch: width < 768,
       });
       await page.emulateMediaFeatures([
         { name: "prefers-color-scheme", value: theme },
@@ -54,8 +54,19 @@ try {
           (document.querySelector('.editor-mobile-surface [role="slider"]') ||
             document.querySelector('.editor-properties [role="slider"]')),
       );
+      // Fabric enables Export before it paints the first image frame. The center
+      // of the fixture is orange in both appearances and viewport layouts.
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector("canvas.lower-canvas");
+        if (!canvas?.width || !canvas.height) return false;
+        const [r, g, b, a] = canvas
+          .getContext("2d")
+          .getImageData(Math.floor(canvas.width / 2), Math.floor(canvas.height / 2), 1, 1).data;
+        return a === 255 && r > g && g > b && r - b > 100;
+      });
       await page.evaluate(async () => {
         await document.fonts.ready;
+        await Promise.all(Array.from(document.images, (img) => img.decode()));
         document.activeElement?.blur();
         await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       });
@@ -66,10 +77,9 @@ try {
           !!document.querySelector("canvas.upper-canvas"),
       );
       if (!valid || errors.length) throw new Error(`Capture failed: ${errors.join("; ")}`);
-      // Dark README captures are documentation assets, not extra PWA precache payload.
-      const folder = resolve(root, theme === "dark" ? "docs/screenshots" : "public/screenshots");
+      const folder = resolve(root, "public/screenshots");
       mkdirSync(folder, { recursive: true });
-      const path = resolve(folder, `${name}${theme === "dark" ? "-dark" : ""}.png`);
+      const path = resolve(folder, `${name}-${theme}.png`);
       await page.screenshot({ path });
       if (statSync(path).size < 20000) throw new Error(`Empty capture: ${path}`);
       console.log(`Saved ${name} ${theme}: ${width * scale}×${height * scale}`);

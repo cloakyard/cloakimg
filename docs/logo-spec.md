@@ -25,4 +25,6 @@ The 1 December 2026 correction removed a 24px leading offset in the public and e
 
 The page-width comparison used the last pre-refresh build (`5d0132b`) and the corrected build in both engines. Landing, privacy, recovery, Adjust and batch produced 220 paired view measurements across the eleven sizes and both themes. All 2,156 measured container widths, leading edges and scroll widths matched their historical values. On a 1440px screen, for example, the editor still fills 1440px and its working canvas occupies 1040px beside the tool rail and inspector.
 
-The published iPhone and iPad installation screenshots and their dark README counterparts were regenerated from the corrected editor. Every pixel below the header matched the previous capture. Both manifest-linked PNGs also matched the regenerated files when fetched offline from the rebuilt service worker.
+The 1 December iPhone and iPad installation screenshots and their dark README counterparts were regenerated from the corrected editor. Every pixel below the header matched the previous capture. Both manifest-linked PNGs also matched the regenerated files when fetched offline from the rebuilt service worker.
+
+The current install gallery and README share real phone (390 × 844 CSS pixels at 2×) and desktop (1440 × 900 at 1×) editor captures in light and dark. Install previews load on demand when the browser requests them.
