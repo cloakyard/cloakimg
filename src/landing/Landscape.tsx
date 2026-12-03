@@ -15,10 +15,10 @@ export function Landscape() {
         const spatial = style.getPropertyValue("--air-ease-in-out").trim();
         const arrival = style.getPropertyValue("--air-ease-out").trim();
         const parts = [
-          ["far", "translate(-24px, 20px)", 2100, 0, spatial],
-          ["near", "translate(28px, 24px)", 2100, 60, spatial],
-          ["foreground", "translateY(20px)", 2100, 120, spatial],
-          ["sun", "translateY(92px) rotate(-18deg)", 2000, 360, arrival],
+          ["far", "translate(-10px, 10px)", 2100, 0, spatial],
+          ["near", "translate(12px, 12px)", 2100, 60, spatial],
+          ["foreground", "translateY(9px)", 2100, 120, spatial],
+          ["sun", "translateY(42px) rotate(-18deg)", 2000, 360, arrival],
           ["clouds", "translateX(-12px)", 2200, 120, spatial],
           ["rays", "rotate(-24deg) scale(.92)", 900, 1400, arrival],
           ["frame", "translateY(4px) scale(1.08)", 1800, 1400, spatial],

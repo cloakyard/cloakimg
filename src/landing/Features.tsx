@@ -1,3 +1,4 @@
+import printSheet from "./print-sheet.svg?raw";
 import { I } from "../components/icons";
 
 const capabilities = [
@@ -57,18 +58,21 @@ export function Features() {
       <section
         data-air-reveal=""
         id="id-photo-workflow"
-        className="img-section air-page-width img-reading"
+        className="img-section air-page-width img-reading img-print-chapter"
         tabIndex={-1}
         aria-labelledby="id-photo-title"
       >
-        <h2 id="id-photo-title">Ready for paper, too.</h2>
-        <p>
-          Prepare a passport or visa photo, choose an authority size and arrange exact 300-DPI
-          copies on photo or office paper. Download a PDF or print with cut guides.
-        </p>
-        <a className="air-button air-button--quiet" href="#workbench">
-          Prepare an ID photo <I.ArrowRight size={16} aria-hidden="true" />
-        </a>
+        <div className="img-print-copy">
+          <h2 id="id-photo-title">Ready for paper, too.</h2>
+          <p>
+            Prepare a passport or visa photo, choose an authority size and arrange exact 300-DPI
+            copies on photo or office paper. Download a PDF or print with cut guides.
+          </p>
+          <a className="air-button air-button--quiet" href="#workbench">
+            Prepare an ID photo <I.ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+        <div className="img-print-art" dangerouslySetInnerHTML={{ __html: printSheet }} />
         <span className="air-reveal-veil" aria-hidden="true" />
       </section>
       <section

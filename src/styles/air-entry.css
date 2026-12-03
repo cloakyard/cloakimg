@@ -125,12 +125,14 @@ body:has(.img-site) {
 .img-reading {
   border-top: 1px solid var(--air-line);
 }
-.img-reading > p {
+.img-reading > p,
+.img-print-copy > p {
   max-width: 65ch;
   margin-top: 24px;
   color: var(--air-ink-secondary);
 }
-.img-reading > a {
+.img-reading > a,
+.img-print-copy > a {
   margin-top: 20px;
 }
 .img-dropzone {
@@ -297,5 +299,86 @@ body:has(.img-site) {
   .img-landscape {
     inline-size: 15rem;
     margin-block-end: 24px;
+  }
+}
+
+/* The product pigment curve and bevel geometry come from the directory's glass landscape. */
+.img-landscape > div > svg,
+.img-print-art > svg {
+  filter: drop-shadow(0 6px 5px color-mix(in srgb, var(--air-paper-ink) 14%, transparent));
+}
+.img-print-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 80px);
+}
+.img-print-art {
+  width: min(100%, 25rem);
+  margin-inline: auto;
+  view-timeline: --img-print block;
+}
+.img-print-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+@container (max-width: 43rem) {
+  .img-print-chapter {
+    grid-template-columns: 1fr;
+  }
+  .img-print-art {
+    width: min(88%, 22rem);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    main:has(
+        .img-landscape:is(
+          [data-art-state="playing"],
+          [data-art-state="complete"],
+          [data-art-state="offscreen"]
+        )
+      )
+      .print-copy {
+      animation: arrange-print auto linear both;
+      animation-timeline: --img-print;
+      animation-range: cover 14% cover 43%;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .print-copy.first {
+      --print-x: -76px;
+      --print-y: 31px;
+    }
+    .print-copy.second {
+      --print-x: -130px;
+      --print-y: 39px;
+    }
+    .print-copy.third {
+      --print-x: -76px;
+      --print-y: -28px;
+    }
+    .print-copy.fourth {
+      --print-x: -129px;
+      --print-y: -25px;
+    }
+  }
+}
+@keyframes arrange-print {
+  from {
+    transform: translate(var(--print-x), var(--print-y)) scale(0.72);
+    opacity: 0.12;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (forced-colors: active) {
+  .img-landscape svg,
+  .img-print-art svg {
+    forced-color-adjust: none;
   }
 }

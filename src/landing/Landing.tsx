@@ -44,7 +44,11 @@ export function Landing({ onStart, onIntent }: Props) {
 
   const mainRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (mainRef.current) return mountLandingReveals(mainRef.current, { restoreFragment: true });
+    if (mainRef.current)
+      return mountLandingReveals(mainRef.current, {
+        restoreFragment: true,
+        followReadingLine: true,
+      });
   }, []);
 
   return (
