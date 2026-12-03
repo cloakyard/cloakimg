@@ -280,6 +280,10 @@ body:has(.img-site) {
   }
 }
 
+.img-landscape,
+.img-print-art {
+  --coastal-pigment: var(--air-light-cloakimg);
+}
 .img-landscape {
   inline-size: min(100%, 30rem);
   margin: 0 auto 32px;

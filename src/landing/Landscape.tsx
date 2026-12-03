@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { mountAirArtwork } from "../../docs/air/artwork.mjs";
 import landscape from "./landscape.svg?raw";
 
-/** A local illustration finding its frame; never reads or moves the user's image. */
+/** The loupe follows a fixed sample illustration. */
 export function Landscape() {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -15,13 +15,11 @@ export function Landscape() {
         const spatial = style.getPropertyValue("--air-ease-in-out").trim();
         const arrival = style.getPropertyValue("--air-ease-out").trim();
         const parts = [
-          ["far", "translate(-10px, 10px)", 2100, 0, spatial],
-          ["near", "translate(12px, 12px)", 2100, 60, spatial],
-          ["foreground", "translateY(9px)", 2100, 120, spatial],
-          ["sun", "translateY(42px) rotate(-18deg)", 2000, 360, arrival],
-          ["clouds", "translateX(-12px)", 2200, 120, spatial],
-          ["rays", "rotate(-24deg) scale(.92)", 900, 1400, arrival],
-          ["frame", "translateY(4px) scale(1.08)", 1800, 1400, spatial],
+          ["bed", "translate(1px, 6px) rotate(2deg)", 1500, 0, arrival],
+          ["loupe", "translate(-59px, 10px)", 2390, 230, spatial],
+          // The optical image tracks the stationary source through the moving window.
+          ["refraction", "translate(76px, -12.9px)", 2390, 230, spatial],
+          ["frame", "scale(1.14)", 920, 1920, arrival],
         ] as const;
         return animate(
           parts.map(([name, from, duration, delay, easing]) => ({

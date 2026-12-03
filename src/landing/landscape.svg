@@ -1,124 +1,106 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="290" height="169" viewBox="0 0 290 169" aria-hidden="true">
-  <title>The amber sun and plum ridge inside a layered coral glass crop frame</title>
+  <title>A milky glass loupe crops a sailboat from a wide coastal picture</title>
   <defs>
     <linearGradient id="edge" x1=".04" y1="0" x2=".95" y2=".92">
-      <stop stop-color="#fff9f0"/>
-      <stop offset=".19" stop-color="#efa288"/>
-      <stop offset=".51" stop-color="#ffdbbf"/>
-      <stop offset=".79" stop-color="#a76557"/>
-      <stop offset="1" stop-color="#ecc1b0"/>
+      <stop stop-color="#f6fafc"/>
+      <stop offset=".19" stop-color="#acb0b2"/>
+      <stop offset=".51" stop-color="#dde1e3"/>
+      <stop offset=".79" stop-color="#6e7274"/>
+      <stop offset="1" stop-color="#c5c9cb"/>
     </linearGradient>
     <linearGradient id="sky" x1=".14" y1="0" x2=".77" y2="1">
-      <stop stop-color="#fbdfd1"/>
-      <stop offset=".45" stop-color="#fff3ea"/>
-      <stop offset="1" stop-color="#edb6a2"/>
-    </linearGradient>
-    <linearGradient id="disc" x1=".18" y1=".08" x2=".82" y2="1">
-      <stop stop-color="#fffffa"/>
-      <stop offset=".50" stop-color="#fff9ee"/>
-      <stop offset="1" stop-color="#edc1a5"/>
+      <stop stop-color="#e0e4e6"/>
+      <stop offset=".45" stop-color="#f1f5f7"/>
+      <stop offset="1" stop-color="#bcc0c2"/>
     </linearGradient>
     <linearGradient id="far" x1=".13" y1=".15" x2=".86" y2="1">
-      <stop stop-color="#e89d82"/>
-      <stop offset=".54" stop-color="#e5a38d"/>
-      <stop offset="1" stop-color="#f4cdb7"/>
+      <stop stop-color="#a7abad"/>
+      <stop offset=".54" stop-color="#abafb1"/>
+      <stop offset="1" stop-color="#d0d4d6"/>
     </linearGradient>
     <linearGradient id="near" x1=".12" y1=".10" x2=".74" y2="1">
-      <stop stop-color="#e9a187"/>
-      <stop offset=".35" stop-color="#c87e6b"/>
-      <stop offset=".80" stop-color="#a5655b"/>
-      <stop offset="1" stop-color="#c98c75"/>
+      <stop stop-color="#aaaeb0"/>
+      <stop offset=".35" stop-color="#888c8e"/>
+      <stop offset=".80" stop-color="#6e7274"/>
+      <stop offset="1" stop-color="#939799"/>
     </linearGradient>
     <radialGradient id="bloom" cx=".26" cy=".27" r=".81">
-      <stop stop-color="#fff9e9" stop-opacity=".32"/>
-      <stop offset=".64" stop-color="#fff7ea" stop-opacity=".07"/>
-      <stop offset="1" stop-color="#fff3e5" stop-opacity="0"/>
+      <stop stop-color="#f5f9fb" stop-opacity=".32"/>
+      <stop offset=".64" stop-color="#f4f8fa" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#f1f5f7" stop-opacity="0"/>
     </radialGradient>
-    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".13 .18" numOctaves="2" seed="8"/>
-      <feColorMatrix type="saturate" values="0"/>
-    </filter>
     <pattern id="frost" width="13" height="11" patternUnits="userSpaceOnUse">
-      <path d="m1 2 .8-.2m3.4 6 .65-.2m4.1-3.4 1-.15m2.1 5 .4-.1" stroke="#fff9ed" stroke-width="1.05" stroke-linecap="round" opacity=".48"/>
-      <path d="m2 7 .45-.1m4.8-5.7 .9-.15m3 6 .6-.1" stroke="#b47d72" stroke-width=".8" stroke-linecap="round" opacity=".28"/>
+      <path d="m1 2 .8-.2m3.4 6 .65-.2m4.1-3.4 1-.15m2.1 5 .4-.1" stroke="#f5f9fb" stroke-width="1.05" stroke-linecap="round" opacity=".48"/>
+      <path d="m2 7 .45-.1m4.8-5.7 .9-.15m3 6 .6-.1" stroke="#84888a" stroke-width=".8" stroke-linecap="round" opacity=".28"/>
     </pattern>
-    <clipPath id="window">
-      <rect x="12" y="13" width="191" height="123" rx="9"/>
-    </clipPath>
-    <filter id="img-landscape-pigment" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 0 1"/>
-      <feComponentTransfer result="engraving">
-        <feFuncR type="table" tableValues="0 .08 .14 .2 .27 .34 .41 .5 .575 .74 .985"/>
-        <feFuncG type="table" tableValues="0 .08 .14 .2 .27 .34 .41 .5 .575 .74 .985"/>
-        <feFuncB type="table" tableValues="0 .08 .14 .2 .27 .34 .41 .5 .575 .74 .985"/>
-      </feComponentTransfer>
-      <feFlood flood-color="var(--air-light-cloakimg)" result="pigment"/>
-      <feBlend in="engraving" in2="pigment" mode="hard-light"/>
-      <feComposite in2="SourceAlpha" operator="in"/>
-    </filter>
 
-    <path id="img-editor-profile" d="M22.5 17.75H35q2.45 0 2.45 2.55h64.05q6.2 0 6.2 6.2v64.05q2.55 0 2.55 2.45v12.5q0 4.75-4.75 4.75H93q-2.45 0-2.45-2.55H26.5q-6.2 0-6.2-6.2V37.45q-2.55 0-2.55-2.45V22.5q0-4.75 4.75-4.75Z"/>
-    <path id="img-official-ridge" d="M17 76.5C27.7 72.3 34.4 61.5 44.7 57.3 55.5 52.8 65 56.8 74.4 65.6 85.4 75.6 91.8 82.5 109.7 84.8V111H17Z"/>
-    <linearGradient id="img-amber" x1=".32" y1=".04" x2=".71" y2="1">
-      <stop stop-color="#ffd36a"/><stop offset=".44" stop-color="#ffab33"/><stop offset="1" stop-color="#e8664f"/>
+    <linearGradient id="sea" x2=".12" y2="1">
+      <stop stop-color="#a5acae"/><stop offset=".31" stop-color="#878e91"/><stop offset=".7" stop-color="#666d71"/><stop offset="1" stop-color="#555c60"/>
     </linearGradient>
-    <linearGradient id="img-rose-ridge" x1=".16" y1=".04" x2=".68" y2="1">
-      <stop stop-color="#e68a74"/><stop offset=".34" stop-color="#cb665a"/><stop offset=".68" stop-color="#974c5b"/><stop offset="1" stop-color="#79536f"/>
+    <linearGradient id="sail" x1=".12" y1="0" x2=".95" y2=".71">
+      <stop stop-color="#f3dcac"/><stop offset=".35" stop-color="#dbb674"/><stop offset=".76" stop-color="#be9455"/><stop offset="1" stop-color="#a67c4e"/>
     </linearGradient>
-    <linearGradient id="img-plum-edge" x1=".05" y1="0" x2=".88" y2="1">
-      <stop stop-color="#ffdfbe"/><stop offset=".38" stop-color="#c48a8e"/><stop offset=".7" stop-color="#7d556e"/><stop offset="1" stop-color="#c792a4"/>
+    <linearGradient id="coast-sky" x2=".4" y2="1">
+      <stop stop-color="#f4f3ef"/><stop offset=".4" stop-color="#e8e8e4"/><stop offset="1" stop-color="#d7dcdb"/>
     </linearGradient>
-    <linearGradient id="img-daylight" x1=".1" y1=".05" x2=".8" y2="1">
-      <stop stop-color="#fff9ec"/><stop offset=".52" stop-color="#ffe1c9"/><stop offset="1" stop-color="#e8aeb4"/>
+    <linearGradient id="lens-wall" x1=".03" y1=".06" x2=".89" y2=".96">
+      <stop stop-color="#fcfcf9"/><stop offset=".18" stop-color="#d4d9d9"/><stop offset=".34" stop-color="#aab1b3"/><stop offset=".67" stop-color="#ecedeb"/><stop offset=".81" stop-color="#a0a6a8"/><stop offset="1" stop-color="#d2d5d4"/>
     </linearGradient>
-    <linearGradient id="img-far-ridge" x1=".04" y1=".05" x2=".97" y2=".95">
-      <stop stop-color="#f4c5ac"/><stop offset=".55" stop-color="#daa3a7"/><stop offset="1" stop-color="#ac849e"/>
-    </linearGradient>
+    <clipPath id="photo-window"><rect x="17" y="16" width="208" height="105" rx="4"/></clipPath>
+    <clipPath id="lens-window"><rect x="132" y="23" width="73" height="76" rx="6"/></clipPath>
+    <path id="lens-ring" fill-rule="evenodd" d="M132 11h74q10 0 10 10v81q0 10-10 10h-74q-11 0-11-10V21q0-10 11-10Zm4 10q-6 0-6 6v69q0 6 6 6h66q6 0 6-6V27q0-6-6-6Z"/>
+    <g id="harbour">
+      <rect x="3" y="0" width="252" height="140" fill="url(#coast-sky)"/>
+      <path d="M3 84q14-4 25-16 14-13 22-11l10 5 12-6 28 15 15 4 16 2 13 5H3Z" fill="#999d9f"/>
+      <path d="M1 80q18-3 31-14l10 2 9 7 17 3 10 6H1Z" fill="#7c8082"/>
+      <path d="M3 80q50 3 82 .2 35-2.3 72-.5 45 2 98-.5V138H3Z" fill="url(#sea)"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M11 82q18-.8 36 .5m14-.8h24m92 .2h34m9-.2 25-.4" stroke="#e1e5e7" stroke-width="1.4"/>
+        <path d="m15 96 20-1.5m5 .3 8-.3m18 19q18-4 35-3m-22-10 12-.5m90 16 23-2.5m8-18 23-1m-43-8 10-1" stroke="#c0c4c6" stroke-width="1.2" opacity=".76"/>
+        <path d="m79 40q3 .5 5 3 1-3 4-4m-24 6q3 .3 5 2.3 1.2-2.4 4.4-3.5" stroke="#6f7375" stroke-width="1.3"/>
+      </g>
+      <g>
+        <path d="M154 89h37q-3.5 7.5-13 8.2h-12q-7-1.1-12-8.2Z" fill="#4c5052" stroke="#a1a5a7" stroke-width=".6"/>
+        <path d="m153 89.3 39-2-1.5 2.9-36.4 1.3Z" fill="#e1e5e7"/>
+        <path d="M172 89V35" fill="none" stroke="#5a5e60" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M169.4 38 144 85.8l25.7-.9Z" fill="url(#sail)" stroke="#9b9fa1" stroke-width=".7"/>
+        <path d="m174 45.3 1.3 38.8 18.7.6Z" fill="#f1f5f7" stroke="#9da1a3" stroke-width=".7"/>
+        <path d="M169 42.7 147 83.5m28.8-30.1 15.3 28.5" fill="none" stroke="#edf1f3" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="m170 61-10.5 3.6m10.2 7L155 75m22.1-5.7 8.2 3.5" fill="none" stroke="#797d7f" stroke-width=".7" opacity=".68"/>
+        <path d="M154 99q10-2 19-.4m-10 4.8q12-3.2 23-1.7" fill="none" stroke="#b4b8ba" stroke-linecap="round" stroke-width="1.2"/>
+      </g>
+    </g>
   </defs>
-  <!-- Two offset glass prints show the depth of the original picture-frame motif. -->
-  <g transform="translate(45 16) rotate(-11 103 72) scale(.9)" opacity=".84">
-    <use href="#img-editor-profile" transform="translate(-37 -21.5) scale(2.25 1.53)" fill="url(#img-plum-edge)" stroke="#795c70" stroke-width="1.1"/>
-    <rect x="11" y="13" width="193" height="122" rx="7" fill="url(#sky)" stroke="#ffe1c5" stroke-width="2"/>
-    <rect x="16" y="18" width="183" height="112" rx="4" fill="url(#frost)"/>
-    <path d="M13 47V20q0-5 8-5h55m81 118h33" fill="none" stroke="#fff4e3" stroke-width="2"/>
-  </g>
-  <g transform="translate(54 10) rotate(5 104 73)">
-    <g filter="url(#img-landscape-pigment)">
-      <use href="#img-editor-profile" transform="translate(-36 -18.5) scale(2.25 1.53)" fill="#b58e90"/>
-      <use href="#img-editor-profile" transform="translate(-37 -21.5) scale(2.25 1.53)" fill="url(#edge)" stroke="#d9b5ab" stroke-width=".85"/>
-      <rect x="8" y="9" width="200" height="132" rx="7" fill="url(#sky)" stroke="#efd6c6"/>
+  <g transform="translate(15 10) rotate(-6 132 72)">
+    <g data-landscape="bed">
+      <g>
+        <rect x="10" y="12" width="222" height="122" rx="9" fill="#808486"/>
+        <rect x="9" y="8" width="222" height="122" rx="8" fill="url(#edge)" stroke="#c9cdcf"/>
+        <rect x="13" y="12" width="214" height="114" rx="6" fill="url(#sky)"/>
+      </g>
+      <g clip-path="url(#photo-window)"><use href="#harbour"/><rect x="17" y="16" width="208" height="105" fill="url(#frost)" opacity=".27"/></g>
+      <rect x="16.6" y="15.6" width="209" height="106" rx="4.4" fill="none" stroke="#8c9092" stroke-width="1"/>
+      <path d="M11.5 46V17q0-6 7-6h46m69 117h29m6 0h31" fill="none" stroke="#eef2f4" stroke-width="2.5" stroke-linecap="round"/>
     </g>
-    <g clip-path="url(#window)">
-      <rect x="12" y="13" width="191" height="123" fill="url(#img-daylight)"/>
-      <g data-landscape="sun">
-        <circle cx="135" cy="68" r="34.5" fill="#c87963" opacity=".52"/>
-        <circle cx="134" cy="65" r="33.5" fill="url(#img-amber)" stroke="#e59e4c"/>
-        <path d="M104 57q5-23 27-24" fill="none" stroke="#ffecac" stroke-width="2.7" stroke-linecap="round"/>
-        <g data-landscape="rays" fill="none" stroke="#e9b276" stroke-width="1.1" stroke-linecap="round" opacity=".82"><path d="M134 24v-3m33 16 2-3m7 31h3m-81-22-2-2"/></g>
+    <!-- A sliding crop loupe samples the same picture at a larger optical scale. -->
+    <g data-landscape="loupe">
+      <path d="m203 100 8-8 37 36q4 4 0 8l-3 3q-3 3-6-.3Z" fill="#616567" stroke="#6b6f71" stroke-width="1.4"/>
+      <path d="m202 96 7.5-8 37.5 37q3.3 3.2-.4 7l-2.7 2.8q-3 3-5.4-.4Z" fill="url(#lens-wall)" stroke="#c2c6c8" stroke-width="1.1"/>
+      <path d="m211 95 29 29" fill="none" stroke="#edf1f3" stroke-width="2.4" stroke-linecap="round"/>
+      <use href="#lens-ring" transform="translate(.6 3)" fill="#737779" stroke="#616567" stroke-width="1.1"/>
+      <g clip-path="url(#lens-window)">
+        <g data-landscape="refraction"><use href="#harbour" transform="translate(-49.2 -18.3) scale(1.29)"/></g>
+        <rect x="132" y="23" width="73" height="76" fill="url(#bloom)"/>
       </g>
-      <g data-landscape="clouds" fill="none" stroke="#d5ab94" stroke-width="1.2" stroke-linecap="round" opacity=".66"><path d="M31 37h12m4 0h6m32-10h12"/></g>
-      <g data-landscape="far">
-        <path d="M8 107q16-7 27-15 27-23 48-17 18 5 34 16 17 11 29-1 28-30 44-32 9-1 16 2v80H8Z" fill="url(#img-far-ridge)"/>
-        <path d="M139 94q8-3 18-14 17-19 33-22" fill="none" stroke="#f9d7be" stroke-width="1.9" stroke-linecap="round"/>
+      <use href="#lens-ring" fill="url(#lens-wall)" stroke="#b4b8ba" stroke-width="1.2"/>
+      <use href="#lens-ring" fill="url(#frost)" opacity=".58"/>
+      <path d="M123.5 42V23q0-9 9-9H175m6 0h14m17 64V50" fill="none" stroke="#f0f4f6" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="130.8" y="21.9" width="76" height="79" rx="6.2" fill="none" stroke="#888c8e" stroke-width="1.3"/>
+      <path d="M123.3 69V49m88.7-3V32m5.5 68.3 14.5 14.1" fill="none" stroke="var(--coastal-pigment, #d56c50)" stroke-width="2.3" stroke-linecap="round"/>
+      <g data-landscape="frame" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M136 38V28h11m43 0h11v10m0 45v12h-11m-43 0h-11V83" stroke="#f2f6f8" stroke-width="2.9" transform="translate(0 .75)"/>
+        <path d="M136 38V28h11m43 0h11v10m0 45v12h-11m-43 0h-11V83" stroke="var(--coastal-pigment, #d56c50)" stroke-width="2.7"/>
       </g>
-      <g data-landscape="near">
-        <g transform="translate(-26 -18) scale(2.13 1.52)">
-          <use href="#img-official-ridge" transform="translate(0 2)" fill="#84516d"/>
-          <use href="#img-official-ridge" fill="url(#img-rose-ridge)"/>
-          <use href="#img-official-ridge" fill="url(#frost)" opacity=".46"/>
-          <use href="#img-official-ridge" fill="none" stroke="#ffdec4" stroke-width="1.15"/>
-        </g>
-      </g>
-      <g data-landscape="foreground" fill="none" stroke="#f1bab2" stroke-width="1" stroke-linecap="round" opacity=".77"><path d="M19 122q16-7 33-23m73 17q11 6 24 8m10 2 12 2"/></g>
-      <rect x="12" y="13" width="191" height="123" fill="url(#bloom)" opacity=".3"/>
-      <rect x="12" y="13" width="191" height="123" filter="url(#grain)" opacity=".055"/>
-      <rect x="12" y="13" width="191" height="123" fill="url(#frost)" opacity=".18"/>
-    </g>
-    <rect x="11.5" y="12.5" width="192" height="124" rx="10" fill="none" stroke="#a37783" stroke-width="1.6" opacity=".86"/>
-    <path d="M5 34V18q0-9 9-10h28m15 0h38M23 143h83m27 0h43" fill="none" stroke="#fff3df" stroke-width="2.4" stroke-linecap="round"/>
-    <g data-landscape="frame" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 37V22h15m143 0h15v15m0 73v16h-15m-143 0H21v-16" stroke="#fff3df" stroke-width="3.8" transform="translate(0 .8)"/>
-      <path d="M21 37V22h15m143 0h15v15m0 73v16h-15m-143 0H21v-16" stroke="#795268" stroke-width="1.9"/>
     </g>
   </g>
 </svg>
