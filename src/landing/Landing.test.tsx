@@ -28,6 +28,21 @@ describe("Landing", () => {
     expect(screen.queryByLabelText("Product context")).not.toBeInTheDocument();
   });
 
+  it("toggles cut guides on the sample sheet without starting a project", () => {
+    const onStart = vi.fn();
+    const onIntent = vi.fn();
+    render(<Landing onStart={onStart} onIntent={onIntent} />);
+
+    const guides = screen.getByRole("button", { name: "Cut guides", pressed: true });
+    fireEvent.click(guides);
+    expect(guides.closest("figure")).toHaveAttribute("data-guides", "false");
+    expect(guides).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(guides);
+    expect(guides.closest("figure")).toHaveAttribute("data-guides", "true");
+    expect(onStart).not.toHaveBeenCalled();
+    expect(onIntent).not.toHaveBeenCalled();
+  });
+
   it("opens the shared project dialog and reports intent before starting", () => {
     const onIntent = vi.fn();
     render(<Landing onStart={() => undefined} onIntent={onIntent} />);

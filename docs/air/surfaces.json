@@ -2164,7 +2164,8 @@
         "docs/air/landing-reveals-2026-11-24.md",
         "docs/air/cloakimg-public-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
-        "docs/air/vector-landscape-2026-10-30.md"
+        "docs/air/vector-landscape-2026-10-30.md",
+        "docs/air/landing-artwork-2026-12-04.md"
       ],
       "notes": "Source reviewed and Air implementation complete. Applicable automated states and feature/output evidence are enumerated in the linked audits; physical device, OS IME and spoken assistive acceptance remain separate and open."
     },
@@ -2243,7 +2244,8 @@
         "docs/air/landing-reveals-2026-11-24.md",
         "docs/air/cloakimg-public-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
-        "docs/air/vector-landscape-2026-10-30.md"
+        "docs/air/vector-landscape-2026-10-30.md",
+        "docs/air/landing-artwork-2026-12-04.md"
       ],
       "notes": "Source reviewed and Air implementation complete. Applicable automated states and feature/output evidence are enumerated in the linked audits; physical device, OS IME and spoken assistive acceptance remain separate and open."
     },
@@ -2255,7 +2257,10 @@
       "validated": false,
       "states": ["light", "dark", "initial", "complete", "replay", "static-fallback"],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
-      "evidence": ["docs/air/vector-landscape-2026-10-30.md"],
+      "evidence": [
+        "docs/air/vector-landscape-2026-10-30.md",
+        "docs/air/landing-artwork-2026-12-04.md"
+      ],
       "notes": "Local SVG, shared finite lifecycle. Automated evidence and physical acceptance limits recorded in the audit."
     },
     {
@@ -2420,7 +2425,8 @@
       "evidence": [
         "docs/air/cloakimg-public-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
-        "docs/air/vector-landscape-2026-10-30.md"
+        "docs/air/vector-landscape-2026-10-30.md",
+        "docs/air/landing-artwork-2026-12-04.md"
       ],
       "notes": "Source reviewed and Air implementation complete. Applicable automated states and feature/output evidence are enumerated in the linked audits; physical device, OS IME and spoken assistive acceptance remain separate and open."
     },

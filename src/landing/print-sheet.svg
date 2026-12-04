@@ -1,47 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 204" width="350" height="204" role="img" aria-labelledby="img-print-title">
-  <title id="img-print-title">A framed sample portrait repeated four times on a sheet with cut guides</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 204" width="350" height="204" aria-hidden="true">
   <defs>
-    <symbol id="print-portrait" viewBox="0 0 52 65">
-      <rect width="52" height="65" rx="1" fill="url(#sky)"/>
-      <path d="M3 59q1-9 14-12l5-6h8l5 6q13 4 14 12v6H3Z" fill="url(#near)"/>
-      <path d="M17 47q4 5 9 6 6-1 9-6l-4 12-5-4-6 4Z" fill="#ced2d4"/>
-      <path d="m23 37-1 10q4 5 8 0l-1-10" fill="#9ca0a2"/>
-      <path d="M15 25q0-14 11-15 13 1 12 16l-1 9q-5 10-11 11-7-2-11-13Z" fill="url(#far)" stroke="#7c8082" stroke-width=".65"/>
-      <path d="M14 30q-4-8 1-17 4-8 12-8 10-1 14 10l-3 16-1-8q-7-2-12-8-2 7-9 9l1 7Z" fill="url(#near)"/>
-      <path d="m19 28 4-1m6 0 4 1m-7 1-1 5 2 1m-4 3q3 2 6 0" fill="none" stroke="#6d7173" stroke-width=".9" stroke-linecap="round"/>
-      <path d="M17 20q3-8 10-10m-8 23q2 6 5 7" fill="none" stroke="#eef2f4" stroke-width=".9" opacity=".85"/>
-      <rect x=".5" y=".5" width="51" height="64" fill="url(#frost)" opacity=".3"/>
+    <linearGradient id="print-glass" x1=".06" x2=".91" y2="1">
+      <stop stop-color="#fff5ec"/><stop offset=".3" stop-color="#ded1cc"/><stop offset=".56" stop-color="#f9eee6"/><stop offset="1" stop-color="#c99c91"/>
+    </linearGradient>
+    <linearGradient id="print-backdrop" x2=".8" y2="1">
+      <stop stop-color="#edeae0"/><stop offset="1" stop-color="#d5d8d3"/>
+    </linearGradient>
+    <symbol id="print-portrait" viewBox="0 0 49 63">
+      <rect width="49" height="63" fill="url(#print-backdrop)"/>
+      <path d="M0 63v-4q2-10 16-14l3-2h11l3 2q14 4 16 14v4Z" fill="#495b66"/>
+      <path d="m19 35-1 9q2 7 7 7t6-7l-2-9" fill="#b77d60"/>
+      <path d="M13 22q0-13 12-14 14 1 13 16l-2 9q-4 9-11 10-8-2-11-11Z" fill="#d59d79"/>
+      <path d="M13 29q-3-6-2-13 1-10 9-11 6-4 12 1 9 0 8 13l-4 10-1-9q-8 0-12-7-3 6-9 8Z" fill="#413c39"/>
+      <path d="m17 25 4-.6m7 0 4 .6m-8 3-.9 4 2 .8m-4 3q3.5 2 7 0" fill="none" stroke="#7b5144" stroke-width="1" stroke-linecap="round"/>
+      <path d="m16 45 8 7-4 5-6-10m18-2-7 7 4 5 6-10" fill="#75838b"/>
     </symbol>
-    <pattern id="cut-grid" width="55" height="67" patternUnits="userSpaceOnUse">
-      <path d="M-3 0h6M0-3v6" stroke="#7a7e80" stroke-width="1"/>
-    </pattern>
   </defs>
-  <g>
-    <g transform="translate(9 35) rotate(-7 49 64)">
-      <path d="m82 112 8-7 24 27q2.5 3-1.4 6l-3 2q-2 1-4-1Z" fill="url(#edge)" stroke="#7f8385" stroke-width="1.6"/>
-      <rect x="2" y="5" width="103" height="133" rx="10" fill="#94989a"/>
-      <rect x="0" y="0" width="103" height="133" rx="10" fill="url(#edge)" stroke="#e6eaec"/>
-      <rect x="4" y="4" width="94" height="123" rx="6" fill="url(#sky)"/>
-      <use href="#print-portrait" x="11" y="11" width="81" height="101"/>
-      <path d="M9 24V10h13m59 0h13v14m0 75v13H81m-59 0H9V99" fill="none" stroke="var(--coastal-pigment, #d56c50)" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M3 37V12q0-9 10-9h57" fill="none" stroke="#f5f9fb" stroke-width="2.4"/>
-      <text x="51" y="124" text-anchor="middle" fill="#666a6c" font-family="ui-monospace,monospace" font-size="8">35 × 45</text>
+  <g transform="translate(10 38) rotate(-6 48 61)">
+    <rect x="2" y="3" width="99" height="129" rx="8" fill="#b89f97"/>
+    <rect width="99" height="129" rx="8" fill="url(#print-glass)" stroke="#beaaa4"/>
+    <use href="#print-portrait" x="10" y="9" width="79" height="101.57"/>
+    <path d="M8 22V8h14m55 0h14v14m0 76v14H77m-55 0H8V98" fill="none" stroke="var(--coastal-pigment, #c05a43)" stroke-width="2.3"/>
+    <path d="M3 37V10q0-7 8-7h54" fill="none" stroke="#fffcf9" stroke-width="2" stroke-linecap="round"/>
+    <text x="49.5" y="123" text-anchor="middle" fill="#50433e" font-family="ui-monospace,monospace" font-size="8">35 × 45 mm</text>
+  </g>
+  <path d="M126 102h27m-6-5 6 5-6 5" fill="none" stroke="var(--air-ink-muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(177 6) rotate(5 73 91)">
+    <rect x="2" y="3" width="146" height="182" rx="1" fill="#b5afa4"/>
+    <rect width="146" height="182" rx="1" fill="#faf9f4" stroke="#cbc8be"/>
+    <g class="print-copy first"><use href="#print-portrait" x="20" y="16" width="49" height="63"/></g>
+    <g class="print-copy second"><use href="#print-portrait" x="77" y="16" width="49" height="63"/></g>
+    <g class="print-copy third"><use href="#print-portrait" x="20" y="87" width="49" height="63"/></g>
+    <g class="print-copy fourth"><use href="#print-portrait" x="77" y="87" width="49" height="63"/></g>
+    <g data-cut-guides="" fill="none" stroke="#776e65" stroke-width=".85">
+      <path d="M20 8v5m49-5v5m8-5v5m49-5v5M20 153v5m49-5v5m8-5v5m49-5v5M11 16h6m-6 63h6m-6 8h6m-6 63h6m112-134h6m-6 63h6m-6 8h6m-6 63h6"/>
     </g>
-    <path d="M127 103h23m-6-5 7 5-7 5" fill="none" stroke="#8c9092" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <g transform="translate(173 6) rotate(5 75 92)">
-      <path d="M4 4h145v182H4z" fill="#898d8f"/>
-      <path d="M0 0h147v182H0z" fill="url(#edge)" stroke="#dce0e2"/>
-      <path d="M3 3h140v175H3z" fill="#f2f6f8"/>
-      <path d="M15 15h117v144H15z" fill="url(#cut-grid)"/>
-      <g fill="none" stroke="#8d9193" stroke-width="1">
-        <path d="M14 18h8m-4-4v8m51-4h8m-4-4v8m49-4h8m-4-4v8M14 85h8m-4-4v8m51-4h8m-4-4v8m49-4h8m-4-4v8M14 152h8m-4-4v8m51-4h8m-4-4v8m49-4h8m-4-4v8"/>
-      </g>
-      <g class="print-copy first"><use href="#print-portrait" x="21" y="21" width="48" height="60"/></g>
-      <g class="print-copy second"><use href="#print-portrait" x="76" y="21" width="48" height="60"/></g>
-      <g class="print-copy third"><use href="#print-portrait" x="21" y="88" width="48" height="60"/></g>
-      <g class="print-copy fourth"><use href="#print-portrait" x="76" y="88" width="48" height="60"/></g>
-      <path d="M4 55V4h88m7 0h30" fill="none" stroke="#f9fdff" stroke-width="2"/>
-      <text x="74" y="170" text-anchor="middle" fill="#737779" font-family="ui-monospace,monospace" font-size="8" letter-spacing="1">300 DPI</text>
-    </g>
+    <text x="73" y="173" text-anchor="middle" fill="#695d56" font-family="ui-monospace,monospace" font-size="8" letter-spacing="1">300 DPI</text>
   </g>
 </svg>

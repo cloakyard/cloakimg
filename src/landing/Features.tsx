@@ -1,3 +1,4 @@
+import { useState } from "react";
 import printSheet from "./print-sheet.svg?raw";
 import { I } from "../components/icons";
 
@@ -33,6 +34,30 @@ const capabilities = [
     copy: "Download JPEG, PNG, WebP, AVIF or HEIC with control over size and metadata.",
   },
 ];
+
+function PrintProof() {
+  const [guides, setGuides] = useState(true);
+  return (
+    <figure className="img-print-proof" data-guides={guides}>
+      <div
+        className="img-print-art"
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: printSheet }}
+      />
+      <figcaption>
+        <span>Four 35 × 45 mm portraits</span>
+        <button
+          type="button"
+          className="air-button air-button--quiet"
+          aria-pressed={guides}
+          onClick={() => setGuides(!guides)}
+        >
+          <I.Crop size={16} aria-hidden="true" /> Cut guides
+        </button>
+      </figcaption>
+    </figure>
+  );
+}
 
 export function Features() {
   return (
@@ -72,7 +97,7 @@ export function Features() {
             Prepare an ID photo <I.ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
-        <div className="img-print-art" dangerouslySetInnerHTML={{ __html: printSheet }} />
+        <PrintProof />
         <span className="air-reveal-veil" aria-hidden="true" />
       </section>
       <section

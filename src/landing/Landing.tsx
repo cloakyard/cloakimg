@@ -59,14 +59,15 @@ export function Landing({ onStart, onIntent }: Props) {
       <Header />
       <main ref={mainRef} id="main" tabIndex={-1}>
         <section className="img-hero air-page-width" aria-labelledby="home-title">
-          <h1 id="home-title">
-            Your photos. <span>Your way.</span>
-          </h1>
-          <p className="img-lede">
-            A little retouching or a whole new look. Edit, compose and export with a complete photo
-            toolkit, right on your device.
-          </p>
-          <Landscape />
+          <div className="img-hero-copy">
+            <h1 id="home-title">
+              Your photos. <span>Your way.</span>
+            </h1>
+            <p className="img-lede">
+              A little retouching or a whole new look. Edit, compose and export with a complete
+              photo toolkit, right on your device.
+            </p>
+          </div>
           <div
             id="workbench"
             className="img-entry"
@@ -98,6 +99,7 @@ export function Landing({ onStart, onIntent }: Props) {
               Start a blank canvas, resume a draft or reopen a recent photo.
             </p>
           </div>
+          <Landscape />
         </section>
         <Features />
       </main>

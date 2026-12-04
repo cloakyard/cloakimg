@@ -286,7 +286,7 @@ body:has(.img-site) {
 }
 .img-landscape {
   inline-size: min(100%, 30rem);
-  margin: 0 auto 32px;
+  margin: 28px auto 0;
   color: var(--air-light-cloakimg);
 }
 .img-landscape svg {
@@ -306,7 +306,7 @@ body:has(.img-site) {
   }
 }
 
-/* The product pigment curve and bevel geometry come from the directory's glass landscape. */
+/* The print and optical tool cast a single contact shadow. */
 .img-landscape > div > svg,
 .img-print-art > svg {
   filter: drop-shadow(0 6px 5px color-mix(in srgb, var(--air-paper-ink) 14%, transparent));
@@ -384,5 +384,64 @@ body:has(.img-site) {
   .img-landscape svg,
   .img-print-art svg {
     forced-color-adjust: none;
+  }
+}
+
+.img-print-proof {
+  margin: 0;
+}
+.img-print-proof figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 16px;
+  margin-top: 8px;
+  font-size: var(--air-text-label);
+  color: var(--air-ink-secondary);
+}
+.img-print-proof [aria-pressed="true"] {
+  background: var(--air-surface-soft);
+  box-shadow: inset 0 0 0 1px var(--air-line-control);
+}
+.img-print-proof[data-guides="false"] [data-cut-guides] {
+  visibility: hidden;
+}
+@media (forced-colors: active) {
+  .img-print-proof [aria-pressed="true"] {
+    outline: 1px solid ButtonText;
+  }
+}
+@container (min-width: 56rem) {
+  .img-hero {
+    display: grid;
+    grid-template: "copy art" auto "entry art" auto / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 clamp(40px, 6vw, 96px);
+    text-align: start;
+    align-items: center;
+  }
+  .img-hero-copy {
+    grid-area: copy;
+  }
+  .img-lede {
+    margin-inline: 0 !important;
+  }
+  .img-landscape {
+    grid-area: art;
+    inline-size: 100%;
+    margin: 0;
+  }
+  .img-entry {
+    grid-area: entry;
+    width: 100%;
+    margin: 0;
+  }
+  .img-entry .img-dropzone {
+    padding: 16px;
+  }
+  .img-entry .img-dropzone__body {
+    align-items: flex-start;
+    text-align: start;
+    gap: 12px;
   }
 }

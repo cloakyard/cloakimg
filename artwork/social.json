@@ -7,7 +7,7 @@
   "artwork": ".img-landscape svg",
   "headline": ["Your photos.", "Your way."],
   "description": ["Edit, compose and export photos.", "Your files stay on your device."],
-  "artAlt": "A frosted crop loupe with coral ticks enlarges the ochre sail of a little boat in a coastal photograph.",
-  "imageAlt": "CloakIMG — Your photos. Your way. A glass crop loupe picks a sailboat out of a wide coastal photograph.",
-  "imagePath": "/icons/og-image.png?v=air-workflows-20261203"
+  "artAlt": "A coral-edged frosted loupe magnifies a golden sailboat on a warm coastal print.",
+  "imageAlt": "CloakIMG — Your photos. Your way. A coral-edged loupe frames a golden sail on a coastal print.",
+  "imagePath": "/icons/og-image.png?v=6d64d629e9cb"
 }
