@@ -13,7 +13,7 @@ describe("author color", () => {
     async (composition) => {
       const onChange = vi.fn();
       render(<ColorPicker value="#285ad7" onChange={onChange} />);
-      fireEvent.click(screen.getByRole("button", { name: "Pick a color" }));
+      fireEvent.click(screen.getByRole("button", { name: "Pick a color, #285AD7" }));
       const hex = await screen.findByRole("textbox", { name: "Hex value" });
       fireEvent.change(hex, { target: { value: "#abc" } });
       fireEvent.keyDown(hex, { key: "Enter", ...composition });
@@ -26,7 +26,7 @@ describe("author color", () => {
   it("preserves invalid hex, accepts shorthand and offers exact RGB values", async () => {
     const user = userEvent.setup();
     render(<Harness />);
-    await user.click(screen.getByRole("button", { name: "Pick a color" }));
+    await user.click(screen.getByRole("button", { name: "Pick a color, #285AD7" }));
     await screen.findByRole("dialog");
     const hex = screen.getByRole("textbox", { name: "Hex value" });
     fireEvent.change(hex, { target: { value: "#nope" } });
@@ -46,7 +46,7 @@ describe("author color", () => {
   it("keeps hue and saturation available through black and names the brightness axis", async () => {
     const user = userEvent.setup();
     render(<Harness />);
-    await user.click(screen.getByRole("button", { name: "Pick a color" }));
+    await user.click(screen.getByRole("button", { name: "Pick a color, #285AD7" }));
     await screen.findByRole("dialog");
     const brightness = screen.getByRole("slider", { name: /Brightness/ });
     const hue = screen.getByRole("slider", { name: /Hue/ });
@@ -60,7 +60,7 @@ describe("author color", () => {
     vi.stubGlobal("EyeDropper", undefined);
     const user = userEvent.setup();
     render(<Harness />);
-    await user.click(screen.getByRole("button", { name: "Pick a color" }));
+    await user.click(screen.getByRole("button", { name: "Pick a color, #285AD7" }));
     await screen.findByRole("dialog");
     await waitFor(() => expect(screen.getByRole("button", { name: "Eyedropper" })).toBeDisabled());
     vi.unstubAllGlobals();

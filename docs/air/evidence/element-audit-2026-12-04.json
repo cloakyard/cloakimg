@@ -1,0 +1,162 @@
+{
+  "product": "CloakIMG",
+  "date": "2026-12-04",
+  "airVersion": "1.8.13",
+  "viewports": [
+    [390, 844],
+    [768, 1024],
+    [1280, 720],
+    [1440, 900]
+  ],
+  "appearances": ["light", "dark"],
+  "coverage": {
+    "publicRoutes": {
+      "/": {
+        "axeScans": 8,
+        "unresolvedAutomatedViolations": 0,
+        "keyboardStopsChecked": 138,
+        "obscuredFocusStops": 0
+      },
+      "/404.html": {
+        "axeScans": 8,
+        "unresolvedAutomatedViolations": 0,
+        "keyboardStopsChecked": 94,
+        "obscuredFocusStops": 0
+      },
+      "/privacy/": {
+        "axeScans": 8,
+        "unresolvedAutomatedViolations": 0,
+        "keyboardStopsChecked": 158,
+        "obscuredFocusStops": 0
+      }
+    },
+    "artwork": {
+      "Circular loupe": 8,
+      "Colour proof": 8,
+      "Portrait sheet": 8
+    },
+    "editorViews": {
+      "Adjust": 8,
+      "Border": 8,
+      "Color picker": 8,
+      "Crop & rotate": 8,
+      "Draw": 8,
+      "Emoji": 8,
+      "Export": 8,
+      "Filters": 8,
+      "Frame": 8,
+      "ID photo sheet": 8,
+      "Levels": 8,
+      "Move": 8,
+      "Pen": 8,
+      "Perspective": 8,
+      "Place image": 8,
+      "Portrait blur": 8,
+      "Redact": 8,
+      "Relight": 8,
+      "Remove BG": 8,
+      "Resize": 8,
+      "Selective color": 8,
+      "Shapes": 8,
+      "Spot heal": 8,
+      "Tap to fix": 8,
+      "Text": 8,
+      "Time of day": 8,
+      "Watermark": 8,
+      "Workspace": 8
+    },
+    "dialogLayouts": 88,
+    "inspectors": {
+      "Adjust": 12,
+      "Border": 12,
+      "Color picker": 12,
+      "Crop & rotate": 12,
+      "Draw": 12,
+      "Emoji": 12,
+      "Filters": 12,
+      "Frame": 12,
+      "ID photo sheet": 12,
+      "Levels": 12,
+      "Move": 12,
+      "Pen": 12,
+      "Perspective": 12,
+      "Place image": 12,
+      "Portrait blur": 12,
+      "Redact": 12,
+      "Relight": 12,
+      "Remove BG": 12,
+      "Resize": 12,
+      "Selective color": 12,
+      "Shapes": 12,
+      "Spot heal": 12,
+      "Tap to fix": 12,
+      "Text": 12,
+      "Time of day": 12,
+      "Watermark": 12
+    },
+    "entry": {
+      "dark/home": 40,
+      "dark/invalid-file": 40,
+      "dark/navigation": 22,
+      "light/home": 40,
+      "light/invalid-file": 40,
+      "light/navigation": 22
+    },
+    "batch": {
+      "completed": 44,
+      "empty": 44,
+      "queued": 44,
+      "recipe-expanded": 44
+    },
+    "toolStateObservations": {
+      "Adjust": 16,
+      "Border": 16,
+      "Color picker": 16,
+      "Crop & rotate": 16,
+      "Draw": 16,
+      "Emoji": 16,
+      "Filters": 16,
+      "Frame": 16,
+      "ID photo sheet": 24,
+      "Levels": 16,
+      "Move": 8,
+      "Pen": 16,
+      "Perspective": 8,
+      "Place image": 16,
+      "Portrait blur": 32,
+      "Redact": 16,
+      "Relight": 16,
+      "Remove BG": 40,
+      "Resize": 16,
+      "Selective color": 16,
+      "Shapes": 32,
+      "Spot heal": 16,
+      "Tap to fix": 16,
+      "Text": 16,
+      "Time of day": 16,
+      "Watermark": 32
+    },
+    "overlayKeyboardByView": {
+      "Export": 16
+    },
+    "autoRemoveBackgroundChecks": 20,
+    "watermarkAndHslChecks": 100
+  },
+  "observations": [
+    "Escape reverts a numeric draft and dismisses its dialog when pressed again. The input previously consumed Escape even after the draft was clean.",
+    "Auto Remove BG stays idle when leaving or exporting an untouched tool. Explicit Apply still opens consent.",
+    "Watermark position buttons fit their full labels at 16 and 32 px root text. Colour swatches expose their visible hex value. The editor has a named home control and a level-one heading."
+  ],
+  "artworkLifecycle": "Movement, settled frame, replay, reduced motion and fallbacks were exercised in Chromium and WebKit.",
+  "build": {
+    "app": "cloakimg",
+    "entrySHA256": "ad7599d0469f33211b0f7ec9dd400074480eab7a0010ac6c603939c5fd013d5e",
+    "socialImageSHA256": "316737dcb0c0168223821f97cebb0c519b0871b27be70081672efbc720a80314",
+    "policySHA256": "206c6bfe0053312c56b20c683c99f850aefd6cc0e44b0b4e4fa0c7ab92627f57"
+  },
+  "limits": [
+    "Physical devices, spoken assistive technology and voice control",
+    "Production routing, native Mac app interiors and external downloads",
+    "Live model inference; consent was declined and Ask PDF responses used controlled fixtures"
+  ]
+}

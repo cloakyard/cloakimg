@@ -25,13 +25,13 @@ interface TaggedFabricObject {
   cloakKind?: string;
 }
 
-const POSITIONS: { id: WatermarkAnchor; label: string; name: string }[] = [
-  { id: "tl", label: "Top L", name: "Top left" },
-  { id: "tc", label: "Top C", name: "Top centre" },
-  { id: "tr", label: "Top R", name: "Top right" },
-  { id: "bl", label: "Btm L", name: "Bottom left" },
-  { id: "bc", label: "Btm C", name: "Bottom centre" },
-  { id: "br", label: "Btm R", name: "Bottom right" },
+const POSITIONS: { id: WatermarkAnchor; name: string }[] = [
+  { id: "tl", name: "Top left" },
+  { id: "tc", name: "Top centre" },
+  { id: "tr", name: "Top right" },
+  { id: "bl", name: "Bottom left" },
+  { id: "bc", name: "Bottom centre" },
+  { id: "br", name: "Bottom right" },
 ];
 
 export function WatermarkPanel() {
@@ -316,9 +316,8 @@ export function WatermarkPanel() {
                 type="button"
                 onClick={() => patchTool("watermarkPosition", i)}
                 aria-pressed={active}
-                aria-label={p.name}
               >
-                {p.label}
+                {p.name}
               </button>
             );
           })}

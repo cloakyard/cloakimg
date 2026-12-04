@@ -104,7 +104,10 @@ for (const [engine, launcher] of Object.entries({ chromium, webkit })) {
         await emoji.press("Enter");
         assert.equal(await emoji.inputValue(), "");
         await selectEditorTool(page, "Text");
-        await page.getByRole("button", { name: "Pick a color", exact: true }).first().click();
+        await page
+          .getByRole("button", { name: /^Pick a color, #/i })
+          .first()
+          .click();
         const hex = page.getByRole("textbox", { name: "Hex value" });
         await hex.fill("#abc");
         await confirmIME(hex);

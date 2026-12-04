@@ -59,6 +59,8 @@ interface ViewState {
 
 const DEFAULT_VIEW: ViewState = { zoom: 1, panX: 0, panY: 0 };
 
+type ApplyMode = "preview" | "explicit";
+
 interface EditorContextValue {
   doc: EditorDoc | null;
   loading: boolean;
@@ -74,7 +76,7 @@ interface EditorContextValue {
 
   toolState: ToolState;
   patchTool: <K extends keyof ToolState>(key: K, value: ToolState[K]) => void;
-  setActiveTool: (id: ToolState["activeTool"]) => Promise<void>;
+  setActiveTool: (id: ToolState["activeTool"], intent?: "apply") => Promise<void>;
   /** Cancel the current tool session: discard any pending apply, undo
    *  back to the history depth recorded when the tool was entered, and
    *  restore the entry settings and return to Move. Shared by compact
@@ -96,7 +98,7 @@ interface EditorContextValue {
    *  clears once `fn` resolves — so any panel that triggers a heavy
    *  bake gets immediate visual feedback instead of a frozen UI. */
   runBusy: (label: string, fn: () => void | Promise<void>) => Promise<void>;
-  registerPendingApply: (fn: (() => void | Promise<void>) | null) => void;
+  registerPendingApply: (fn: (() => void | Promise<void>) | null, mode?: ApplyMode) => void;
   /** Flush + clear any registered pending-apply callback. Returns
    *  the underlying promise so async-bake panels (Filter / Adjust)
    *  can await full completion before continuing. */
@@ -386,13 +388,8 @@ export function EditorProvider({
   // Pending-apply hook — preview tools (Adjust, Filter, Frame, RemoveBg,
   // Crop) register a flush callback so unapplied edits bake into
   // history when the user switches tools, instead of vanishing.
-  const pendingApplyRef = useRef<(() => void | Promise<void>) | null>(null);
-  // Bumps whenever the pendingApplyRef's null/non-null state flips so
-  // `canCancelCurrentTool` (derived from `pendingApplyRef.current !==
-  // null`) re-evaluates. Without this bump, register/clear updates the
-  // ref silently and the Cancel button stays stale (it's a useMemo
-  // dep, not the ref itself). Defined here at the top of the provider
-  // so registerPendingApply and flushPendingApply can both bump it.
+  const pendingApplyRef = useRef<{ run: () => void | Promise<void>; mode: ApplyMode } | null>(null);
+  // Preview registration changes whether Cancel has an edit to roll back.
   const [pendingApplyVersion, setPendingApplyVersion] = useState(0);
   // Hoisted above the __editorDebug effect so that effect can read the
   // current checkpoint when publishing the test snapshot. setActiveTool
@@ -401,24 +398,25 @@ export function EditorProvider({
   // historyVersion pattern.
   const toolCheckpointRef = useRef<number>(0);
   const [toolCheckpoint, setToolCheckpoint] = useState<number>(0);
-  const registerPendingApply = useCallback((fn: (() => void | Promise<void>) | null) => {
-    const wasNull = pendingApplyRef.current === null;
-    const isNull = fn === null;
-    pendingApplyRef.current = fn;
-    // Only bump on the null/non-null boundary — slider drags that
-    // re-register the SAME apply closure shouldn't churn renders.
-    if (wasNull !== isNull) setPendingApplyVersion((v) => v + 1);
-  }, []);
+  const registerPendingApply = useCallback(
+    (run: (() => void | Promise<void>) | null, mode: ApplyMode = "preview") => {
+      const wasDirty = pendingApplyRef.current?.mode === "preview";
+      pendingApplyRef.current = run ? { run, mode } : null;
+      if (wasDirty !== (pendingApplyRef.current?.mode === "preview"))
+        setPendingApplyVersion((v) => v + 1);
+    },
+    [],
+  );
   const flushPendingApply = useCallback(async (): Promise<void> => {
-    const fn = pendingApplyRef.current;
-    if (fn) {
+    const pending = pendingApplyRef.current;
+    if (pending?.mode === "preview") {
       pendingApplyRef.current = null;
       setPendingApplyVersion((v) => v + 1);
       try {
-        await fn();
+        await pending.run();
       } catch (error) {
         if (pendingApplyRef.current === null) {
-          pendingApplyRef.current = fn;
+          pendingApplyRef.current = pending;
           setPendingApplyVersion((v) => v + 1);
         }
         throw error;
@@ -525,7 +523,7 @@ export function EditorProvider({
       historyDepth: () => historyRef.current.currentIndex(),
       canCancelCurrentTool:
         toolState.activeTool !== "move" &&
-        (pendingApplyRef.current !== null ||
+        (pendingApplyRef.current?.mode === "preview" ||
           historyRef.current.currentIndex() > toolCheckpointRef.current),
       historyLength: () => historyRef.current.entriesSnapshot().length,
       jumpToStep: (i) => jumpToStepRef.current(i),
@@ -640,7 +638,7 @@ export function EditorProvider({
 
   const switchingTool = useRef<Promise<void> | null>(null);
   const setActiveTool = useCallback(
-    (id: ToolState["activeTool"]) => {
+    (id: ToolState["activeTool"], intent?: "apply") => {
       if (switchingTool.current) return switchingTool.current;
       if (id === toolEntryRef.current.activeTool) return Promise.resolve();
       const work = (async () => {
@@ -657,9 +655,9 @@ export function EditorProvider({
         const pending = pendingApplyRef.current;
         pendingApplyRef.current = null;
         setPendingApplyVersion((v) => v + 1);
-        if (pending) {
+        if (pending && (pending.mode === "preview" || intent === "apply")) {
           try {
-            await runBusy("Applying…", pending);
+            await runBusy("Applying…", pending.run);
           } catch (error) {
             // Failed work stays registered so the same visible Apply can retry.
             if (pendingApplyRef.current === null) {
@@ -1088,7 +1086,8 @@ export function EditorProvider({
       canCancelCurrentTool:
         toolState.activeTool !== "move" &&
         pendingApplyVersion >= 0 &&
-        (pendingApplyRef.current !== null || historyRef.current.currentIndex() > toolCheckpoint),
+        (pendingApplyRef.current?.mode === "preview" ||
+          historyRef.current.currentIndex() > toolCheckpoint),
       exportOpen,
       batchFiles,
       recipe,

@@ -260,19 +260,14 @@ export function RemoveBgPanel() {
   const chromaApplyDisabled =
     !!appliedTreatment || (alreadyRemoved ? backgroundFill === "transparent" : !chromaEngaged);
 
-  // Auto-bake registration exists for the mobile footer's global ✓.
-  // Desktop/tablet already expose an explicit Apply button; registering
-  // Auto there would make a no-op visit look dirty and unexpectedly
-  // launch model consent when the user merely switches tools. Chroma
-  // still registers on every layout after the user has engaged the
-  // keyer because its preview needs to bake on tool switch.
-  const applyActive = isAuto ? applyAuto : applyChroma;
-  const applyDirty = appliedTreatment
-    ? false
-    : isAuto
+  // Auto starts segmentation only on Apply. Chroma has a live preview to
+  // commit when leaving the tool or exporting.
+  const canApply =
+    !appliedTreatment &&
+    (isAuto
       ? isMobile && (!alreadyRemoved || backgroundFill !== "transparent")
-      : !chromaApplyDisabled;
-  useApplyOnToolSwitch(applyActive, applyDirty);
+      : !chromaApplyDisabled);
+  useApplyOnToolSwitch(isAuto ? applyAuto : applyChroma, canApply, isAuto ? "explicit" : "preview");
 
   if (appliedTreatment) {
     return (
@@ -424,10 +419,7 @@ interface AutoProps {
    *  source — the Apply will be effectively instant (no detection,
    *  no download). Surfaces as a small green pill above Apply. */
   maskReady: boolean;
-  /** Compact layout hides the per-tool Apply button — the global ✓ in
-   *  MobileEditorSurface's footer is the universal commit, and the
-   *  parent registers `applyAuto` via useApplyOnToolSwitch so ✓ runs
-   *  it. Desktop / tablet still surface the visible button. */
+  /** Compact layout puts Apply in the inspector header. */
   showApplyButton: boolean;
 }
 

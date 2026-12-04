@@ -215,6 +215,7 @@ function EditorShell() {
       data-file-hover={drop.over ? "Release to replace image" : undefined}
       className="editor-shell relative h-full w-full overflow-hidden font-sans text-text"
     >
+      <h1 className="sr-only">CloakIMG editor</h1>
       <KeyboardShortcuts />
       <div className="relative flex h-full w-full flex-col">
         {intakeError && mode === "single" && (

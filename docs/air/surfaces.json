@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contractVersion": "1.8.12",
+  "contractVersion": "1.8.13",
   "note": "Presence in this inventory is not audit or validation. Preserve evidence when updating.",
   "surfaces": [
     {
@@ -95,6 +95,7 @@
       "states": ["light", "dark", "keyboard", "emulated-touch"],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/hyperlinks-2026-10-19.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-editor-2026-10-30.md",
@@ -138,6 +139,7 @@
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/cloakimg-editor-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-cleanup-2026-10-30.md",
@@ -193,6 +195,7 @@
       "states": ["light", "dark", "keyboard", "emulated-touch"],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-editor-2026-10-30.md",
         "docs/air/cloakimg-cleanup-2026-10-30.md",
@@ -440,6 +443,7 @@
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/cloakimg-editor-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-cleanup-2026-10-30.md",
@@ -552,6 +556,7 @@
       "states": [],
       "viewports": [],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/simple-actions-2026-11-02.md",
         "docs/air/canvas-first-2026-11-03.md",
         "docs/air/surface-motion-2026-11-03.md"
@@ -681,6 +686,7 @@
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/cloakimg-editor-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-cleanup-2026-10-30.md",
@@ -716,6 +722,7 @@
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/evidence/file-intake-2026-12-04.json",
         "docs/air/cloakimg-editor-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
@@ -1808,6 +1815,7 @@
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/editor-audit.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-precision-2026-10-30.md",
@@ -2136,6 +2144,7 @@
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/editor-audit.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-precision-2026-10-30.md",
@@ -2264,6 +2273,7 @@
       "states": ["light", "dark", "initial", "complete", "replay", "static-fallback"],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/vector-landscape-2026-10-30.md",
         "docs/air/landing-artwork-2026-12-04.md"
       ],
@@ -2395,6 +2405,7 @@
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-editor-2026-10-30.md",
         "docs/air/cloakimg-cleanup-2026-10-30.md",

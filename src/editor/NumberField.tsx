@@ -85,7 +85,8 @@ export function NumberField({
           onKeyDown={(event) => {
             if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
             const field = event.currentTarget;
-            if (event.key === "Escape") {
+            if (event.key === "Escape" && dirty.current) {
+              event.preventDefault();
               event.stopPropagation();
               dirty.current = false;
               field.value = display;

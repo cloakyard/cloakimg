@@ -61,7 +61,7 @@ export function ToolActions({
     setError(null);
     try {
       if (cancel) await runBusy("Cancelling…", cancelCurrentTool);
-      else await setActiveTool("move");
+      else await setActiveTool("move", inspection ? undefined : "apply");
       onClose?.();
       requestAnimationFrame(() => {
         if (

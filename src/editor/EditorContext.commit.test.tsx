@@ -174,6 +174,53 @@ describe("EditorContext.commit contract", () => {
     ]);
     expect(editor.canCancelCurrentTool).toBe(false);
   });
+  it("runs an explicit tool action only when the user chooses Apply", async () => {
+    const { EditorProvider, useEditor } = await import("./EditorContext");
+    let editor!: ReturnType<typeof useEditor>;
+    function Probe() {
+      editor = useEditor();
+      return null;
+    }
+    await act(async () => {
+      render(
+        <EditorProvider
+          initialDoc={{ kind: "blank", w: 16, h: 16, background: null }}
+          onExit={() => undefined}
+        >
+          <Probe />
+        </EditorProvider>,
+      );
+    });
+    const removeBackground = vi.fn();
+    await act(async () => {
+      await editor.setActiveTool("bgrm");
+    });
+    await act(async () => {
+      editor.registerPendingApply(removeBackground, "explicit");
+    });
+    expect(editor.canCancelCurrentTool).toBe(false);
+    await act(async () => {
+      await editor.flushPendingApply();
+    });
+    await act(async () => {
+      await editor.setActiveTool("redact");
+    });
+    expect(removeBackground).not.toHaveBeenCalled();
+    await act(async () => {
+      await editor.setActiveTool("bgrm");
+    });
+    await act(async () => {
+      editor.registerPendingApply(removeBackground, "explicit");
+    });
+    await act(async () => {
+      await editor.flushPendingApply();
+    });
+    await act(async () => {
+      await editor.setActiveTool("move", "apply");
+    });
+    expect(removeBackground).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps failed applies retryable and deduplicates completion while work is pending", async () => {
     const { EditorProvider, useEditor } = await import("./EditorContext");
     let editor!: ReturnType<typeof useEditor>;
