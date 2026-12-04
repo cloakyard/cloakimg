@@ -56,7 +56,7 @@ body:has(.img-site) {
 }
 .img-hero {
   padding-block: 64px 48px;
-  text-align: center;
+  text-align: start;
 }
 .img-hero h1 {
   font-size: var(--air-text-hero);
@@ -70,14 +70,13 @@ body:has(.img-site) {
 }
 .img-lede {
   max-width: 48ch;
-  margin: 24px auto 32px !important;
+  margin: 24px 0 32px !important;
   font-size: 1.125rem;
   line-height: 1.6;
   color: var(--air-ink-secondary);
 }
 .img-entry {
   max-width: 40rem;
-  margin-inline: auto;
 }
 .img-entry > button {
   margin-top: 20px;
@@ -504,14 +503,10 @@ body:has(.img-site) {
     display: grid;
     grid-template: "copy art" auto "entry art" auto / minmax(0, 1fr) minmax(0, 1fr);
     gap: 0 clamp(40px, 6vw, 96px);
-    text-align: start;
     align-items: center;
   }
   .img-hero-copy {
     grid-area: copy;
-  }
-  .img-lede {
-    margin-inline: 0 !important;
   }
   .img-landscape {
     grid-area: art;
