@@ -14,13 +14,14 @@ import { formatBytes } from "../utils/formatBytes";
 
 interface Props {
   layout: Layout;
+  onReplace?: (files: File[]) => void;
   onClose: () => void;
 }
 
 type IconComponent = (typeof I)[keyof typeof I];
 type Row = [IconComponent, string, string];
 
-export function FilePropertiesModal({ layout, onClose }: Props) {
+export function FilePropertiesModal({ layout, onClose, onReplace }: Props) {
   const { doc, layers, getFabricCanvas } = useEditor();
   const isMobile = layout === "mobile";
   const modalRef = useRef<HTMLDivElement>(null);
@@ -56,7 +57,13 @@ export function FilePropertiesModal({ layout, onClose }: Props) {
 
   return (
     <ModalFrame onClose={onClose} labelledBy="file-properties-title" modalRef={modalRef}>
-      <FilePropertiesBody rows={rows} exifRows={exifRows} isMobile={isMobile} onClose={onClose} />
+      <FilePropertiesBody
+        onReplace={onReplace}
+        rows={rows}
+        exifRows={exifRows}
+        isMobile={isMobile}
+        onClose={onClose}
+      />
     </ModalFrame>
   );
 }
@@ -64,11 +71,13 @@ export function FilePropertiesModal({ layout, onClose }: Props) {
 function FilePropertiesBody({
   rows,
   exifRows,
+  onReplace,
   isMobile,
   onClose,
 }: {
   rows: Row[];
   exifRows: Row[];
+  onReplace?: (files: File[]) => void;
   isMobile: boolean;
   onClose: () => void;
 }) {
@@ -77,6 +86,7 @@ function FilePropertiesBody({
   // instantly. Esc + backdrop click + X are already handled there.
   // Wrap in an arrow so the click event isn't accidentally passed as
   // animatedClose's `onSettled` callback.
+  const picker = useRef<HTMLInputElement>(null);
   const animatedClose = useModalClose();
   const dismiss = () => (animatedClose ? animatedClose() : onClose());
   return (
@@ -125,6 +135,31 @@ function FilePropertiesBody({
           isMobile ? "px-5 py-3 pb-[max(env(safe-area-inset-bottom),12px)]" : "px-5 py-3"
         }`}
       >
+        {onReplace && (
+          <>
+            <button
+              type="button"
+              className="air-button img-control--compact"
+              onClick={() => picker.current?.click()}
+            >
+              Replace image…
+            </button>
+            <input
+              ref={picker}
+              type="file"
+              accept="image/*,.heic,.heif"
+              className="hidden"
+              onChange={(event) => {
+                const files = Array.from(event.currentTarget.files ?? []);
+                event.currentTarget.value = "";
+                if (files.length) {
+                  dismiss();
+                  onReplace(files);
+                }
+              }}
+            />
+          </>
+        )}
         <button
           type="button"
           className="air-button air-button--primary img-control--compact"

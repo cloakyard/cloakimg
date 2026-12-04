@@ -12,6 +12,7 @@
       "states": ["light", "dark", "keyboard", "emulated-touch"],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/file-intake-2026-12-04.json",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-public-2026-10-30.md"
       ],
@@ -37,6 +38,7 @@
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/file-intake-2026-12-04.json",
         "docs/air/cloakimg-public-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md"
       ],
@@ -109,6 +111,7 @@
       "states": ["light", "dark", "keyboard", "emulated-touch"],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/file-intake-2026-12-04.json",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-editor-2026-10-30.md",
         "docs/air/cloakimg-cleanup-2026-10-30.md",
@@ -231,6 +234,7 @@
       "states": ["light", "dark", "keyboard", "emulated-touch"],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/file-intake-2026-12-04.json",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-editor-2026-10-30.md",
         "docs/air/cloakimg-cleanup-2026-10-30.md",
@@ -712,6 +716,7 @@
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/file-intake-2026-12-04.json",
         "docs/air/cloakimg-editor-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/cloakimg-cleanup-2026-10-30.md",
@@ -2241,6 +2246,7 @@
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/file-intake-2026-12-04.json",
         "docs/air/landing-reveals-2026-11-24.md",
         "docs/air/cloakimg-public-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",

@@ -104,6 +104,19 @@ for (const engine of ["chromium", "webkit"]) {
           .setInputFiles([fixture("first.png"), fixture("second.png")]);
         await p.getByRole("button", { name: "Run on 2 files", exact: true }).waitFor();
         await check("queued");
+        if (width === 1440 && theme === "light") {
+          await batch.evaluate((el) => {
+            const transfer = new DataTransfer();
+            transfer.items.add(new File(["x"], "valid.png", { type: "image/png" }));
+            transfer.items.add(new File(["y"], "notes.txt", { type: "text/plain" }));
+            el.dispatchEvent(
+              new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: transfer }),
+            );
+          });
+          await batch.getByRole("alert").waitFor();
+          assert.match(await batch.innerText(), /Batch · 2 files/);
+          assert.equal(await batch.getByText("valid.png", { exact: true }).count(), 0);
+        }
         const step = p.getByRole("button", { name: /^Resize Long edge/ });
         const motionCase = [390, 768, 1440].includes(width);
         if (motionCase) await p.emulateMedia({ reducedMotion: "no-preference" });

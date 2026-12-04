@@ -906,8 +906,6 @@ export function EditorProvider({
       invalidateFaceDetection();
       historyRef.current.push("Open", next.working, next.layers, null, next.backgroundTreatment);
       setHistoryVersion((v) => v + 1);
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : String(e));
     } finally {
       setLoading(false);
     }

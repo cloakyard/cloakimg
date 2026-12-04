@@ -1,5 +1,6 @@
+import { useFileDrop } from "../utils/useFileDrop";
+import { imageSelectionError } from "../utils/imageSelectionError";
 import {
-  type DragEvent as ReactDragEvent,
   type ClipboardEvent as ReactClipboardEvent,
   useCallback,
   useId,
@@ -37,12 +38,13 @@ export function DropZone({
   onFiles,
   multiple = false,
   title = "Drop an image here",
-  subtitle = "or use Browse files — JPG, PNG, WebP, AVIF, HEIC, HEIF",
+  subtitle = "One image · JPG, PNG, WebP, AVIF, GIF, HEIC or HEIF",
   accept = DEFAULT_ACCEPT,
   showPasteButton = true,
   selectedFile = null,
 }: DropZoneProps) {
   const statusId = useId();
+  const hintId = useId();
   const attempt = useRef(0);
   const clipboardPending = useRef(false);
   const [error, setError] = useState("");
@@ -59,7 +61,6 @@ export function DropZone({
     setReadingClipboard(false);
   }, [selectedFile]);
   const inputRef = useRef<HTMLInputElement>(null);
-  const [hover, setHover] = useState(false);
   // Thumbnail preview when a file is selected (single-pick mode). The
   // upload icon alone left users uncertain whether the *right* image was
   // queued — a thumbnail confirms it visually. Two decode paths:
@@ -143,22 +144,9 @@ export function DropZone({
       clipboardPending.current = false;
       setReadingClipboard(false);
       if (!files.length) return;
-      if (!multiple && files.length > 1) {
-        setError("Choose one image at a time. Your current selection is unchanged.");
-        return;
-      }
-      if (
-        files.some(
-          (file) =>
-            !file.type.startsWith("image/") &&
-            !/\.(jpe?g|png|webp|avif|gif|heic|heif|bmp|svg)$/i.test(file.name),
-        )
-      ) {
-        setError("Choose an image file, such as JPG, PNG, WebP, AVIF, GIF, HEIC or HEIF.");
-        return;
-      }
-      if (files.some((file) => file.size === 0)) {
-        setError("That image is empty. Choose a file that contains image data.");
+      const problem = imageSelectionError(files, multiple);
+      if (problem) {
+        setError(problem);
         return;
       }
       setError("");
@@ -174,13 +162,7 @@ export function DropZone({
     inputRef.current?.click();
   };
 
-  const onDrop = (event: ReactDragEvent<HTMLElement>) => {
-    if (!event.dataTransfer.types.includes("Files")) return;
-    event.preventDefault();
-    event.stopPropagation();
-    setHover(false);
-    acceptFiles(Array.from(event.dataTransfer.files));
-  };
+  const { over: hover, handlers } = useFileDrop(acceptFiles);
 
   const onPaste = (event: ReactClipboardEvent<HTMLElement>) => {
     if ((event.target as HTMLElement).closest("input, textarea, [contenteditable]")) return;
@@ -238,19 +220,10 @@ export function DropZone({
     <section
       aria-label={multiple ? "Drop or pick images" : "Drop or pick an image"}
       data-dragging={hover ? "true" : undefined}
-      aria-describedby={error ? statusId : undefined}
-      onDragOver={(e) => {
-        if (e.dataTransfer.types.includes("Files")) {
-          e.preventDefault();
-          setHover(true);
-        }
-      }}
-      onDragLeave={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHover(false);
-      }}
-      onDrop={onDrop}
+      aria-describedby={error ? `${hintId} ${statusId}` : hintId}
+      {...handlers}
       onPaste={onPaste}
-      className="img-dropzone"
+      className="air-file-drop img-dropzone"
     >
       <input
         ref={inputRef}
@@ -284,9 +257,15 @@ export function DropZone({
 
         <div className="img-dropzone__copy">
           <strong>
-            {showSelected ? selectedFile.name : hover ? "Release to select your image" : title}
+            {hover
+              ? multiple
+                ? "Release to add images"
+                : "Release to open"
+              : showSelected
+                ? selectedFile.name
+                : title}
           </strong>
-          <span>
+          <span id={hintId}>
             {showSelected
               ? `${(selectedFile.size / 1024).toFixed(0)} KB · ${selectedFile.type || "image"}`
               : subtitle}
@@ -296,6 +275,7 @@ export function DropZone({
         <div className="img-dropzone__actions">
           <button
             type="button"
+            aria-describedby={error ? `${hintId} ${statusId}` : hintId}
             className="air-button air-button--primary"
             onClick={(e) => {
               e.stopPropagation();

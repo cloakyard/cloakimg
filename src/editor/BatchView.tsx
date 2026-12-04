@@ -1,3 +1,5 @@
+import { useFileDrop } from "../utils/useFileDrop";
+import { imageSelectionError } from "../utils/imageSelectionError";
 import { useAirPresence } from "../../docs/air/presence.tsx";
 import { Menu } from "@base-ui/react/menu";
 import { NumberField } from "./NumberField";
@@ -36,20 +38,21 @@ export function BatchCanvas({ isMobile }: CanvasProps) {
     return done / batchFiles.length;
   }, [batchFiles.length, counts.done, counts.error]);
 
-  const onDrop = useCallback(
-    (e: React.DragEvent<HTMLDivElement>) => {
-      e.preventDefault();
-      const files = Array.from(e.dataTransfer.files).filter((f) => f.type.startsWith("image/"));
-      if (files.length) batchAddFiles(files);
-    },
-    [batchAddFiles],
-  );
+  const [intakeError, setIntakeError] = useState("");
+  function addSelection(files: File[]) {
+    if (!files.length) return;
+    const problem = imageSelectionError(files, true);
+    setIntakeError(problem ?? "");
+    if (!problem) batchAddFiles(files);
+  }
+
+  const drop = useFileDrop(addSelection);
 
   return (
     <section
       aria-label="Batch drop zone"
-      onDragOver={(e) => e.preventDefault()}
-      onDrop={onDrop}
+      {...drop.handlers}
+      data-file-hover={drop.over && batchFiles.length ? "Release to add images" : undefined}
       className={`min-h-0 flex-1 overflow-y-auto bg-page-bg ${isMobile ? "p-3.5" : "p-6"}`}
     >
       {isMobile && (
@@ -99,7 +102,7 @@ export function BatchCanvas({ isMobile }: CanvasProps) {
               className="hidden"
               onChange={(e) => {
                 const files = Array.from(e.target.files ?? []);
-                if (files.length) batchAddFiles(files);
+                addSelection(files);
                 e.target.value = "";
               }}
             />
@@ -117,12 +120,17 @@ export function BatchCanvas({ isMobile }: CanvasProps) {
         />
       </div>
 
+      {intakeError && (
+        <p className="img-dropzone__error" role="alert">
+          {intakeError}
+        </p>
+      )}
       {batchFiles.length === 0 ? (
         <DropZone
           multiple
           title="Drop images here to batch-edit"
-          subtitle="or browse — choose recipe steps, then run them across all files"
-          onFiles={batchAddFiles}
+          subtitle="One or more images · JPG, PNG, WebP, AVIF, GIF, HEIC or HEIF"
+          onFiles={addSelection}
         />
       ) : (
         <div

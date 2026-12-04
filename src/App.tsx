@@ -28,6 +28,20 @@ function preloadEditor() {
 export function App() {
   const [choice, setChoice] = useState<StartChoice | null>(null);
 
+  // A missed file drop must not navigate away from the current work. Text and
+  // links keep their native drag behaviour; accepted drops stop at DropZone.
+  useEffect(() => {
+    const preventFileNavigation = (event: DragEvent) => {
+      if (event.dataTransfer?.types.includes("Files")) event.preventDefault();
+    };
+    window.addEventListener("dragover", preventFileNavigation);
+    window.addEventListener("drop", preventFileNavigation);
+    return () => {
+      window.removeEventListener("dragover", preventFileNavigation);
+      window.removeEventListener("drop", preventFileNavigation);
+    };
+  }, []);
+
   const onStart = useCallback((next: StartChoice) => {
     setChoice(next);
     if (next.kind === "upload") void rememberRecent(next.file);
