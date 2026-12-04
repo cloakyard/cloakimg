@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import printSheet from "./print-sheet.svg?raw";
 import { I } from "../components/icons";
 
@@ -35,6 +35,75 @@ const capabilities = [
   },
 ];
 
+function ColourStudy() {
+  const [saturation, setSaturation] = useState(0);
+  const slider = useRef<HTMLInputElement>(null);
+  const reading = saturation > 0 ? `+${saturation}` : String(saturation);
+  const valueText =
+    saturation === 0 ? "0, original colour" : saturation === -100 ? "−100, monochrome" : reading;
+
+  return (
+    <div className="img-colour-study">
+      <div className="img-colour-intro">
+        <h2 id="toolkit-title">A little adjustment. A new possibility.</h2>
+        <p>
+          Try the saturation slider on this harbour print. Take the colour out, or bring the golden
+          sail forward.
+        </p>
+      </div>
+      <div className="img-colour-print">
+        <svg
+          viewBox="7 6 228 131"
+          width="456"
+          height="262"
+          role="img"
+          aria-label="A golden sailboat off the coast at sunset"
+        >
+          <defs>
+            <filter id="img-proof-saturation" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="saturate" values={String(1 + saturation / 100)} />
+            </filter>
+          </defs>
+          <use href="#img-print-mount" />
+          <g clipPath="url(#photo-window)" filter="url(#img-proof-saturation)">
+            <use href="#img-harbour" />
+          </g>
+        </svg>
+      </div>
+      <div className="img-saturation-control">
+        <label htmlFor="harbour-saturation">
+          Saturation <span aria-hidden="true">{reading}</span>
+        </label>
+        <div>
+          <input
+            ref={slider}
+            id="harbour-saturation"
+            type="range"
+            min="-100"
+            max="100"
+            step="1"
+            value={saturation}
+            aria-valuetext={valueText}
+            onChange={(event) => setSaturation(event.currentTarget.valueAsNumber)}
+          />
+          <button
+            type="button"
+            className="air-button air-button--quiet"
+            aria-label="Reset saturation"
+            disabled={saturation === 0}
+            onClick={() => {
+              setSaturation(0);
+              slider.current?.focus({ preventScroll: true });
+            }}
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function PrintProof() {
   const [guides, setGuides] = useState(true);
   return (
@@ -68,7 +137,7 @@ export function Features() {
         tabIndex={-1}
         aria-labelledby="toolkit-title"
       >
-        <h2 id="toolkit-title">A little adjustment. A new possibility.</h2>
+        <ColourStudy />
         <ul className="img-capabilities">
           {capabilities.map(({ icon: Icon, title, copy }) => (
             <li key={title} data-air-reveal="">

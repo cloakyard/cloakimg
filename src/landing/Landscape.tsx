@@ -14,23 +14,35 @@ export function Landscape() {
         const style = getComputedStyle(node);
         const spatial = style.getPropertyValue("--air-ease-in-out").trim();
         const arrival = style.getPropertyValue("--air-ease-out").trim();
-        const parts = [
-          ["bed", "translate(1px, 6px) rotate(2deg)", 1500, 0, arrival],
-          ["loupe", "translate(-59px, 10px)", 2390, 230, spatial],
-          // The optical image tracks the stationary source through the moving window.
-          ["refraction", "translate(76px, -12.9px)", 2390, 230, spatial],
-          ["frame", "scale(1.14)", 920, 1920, arrival],
-        ] as const;
-        return animate(
-          parts.map(([name, from, duration, delay, easing]) => ({
-            element: node.querySelector<SVGElement>(`[data-landscape="${name}"]`)!,
+        const part = (name: string) =>
+          node.querySelector<SVGGElement>(`[data-landscape="${name}"]`)!;
+        const travel = { duration: 1960, delay: 180, easing: spatial };
+        const offsetX = -105;
+        const offsetY = 3;
+        const translate = (x: number, y: number) => ({ transform: `translate(${x}px, ${y}px)` });
+
+        return animate([
+          {
+            element: part("loupe"),
+            keyframes: [translate(offsetX, offsetY), translate(0, 0)],
+            options: travel,
+          },
+          {
+            // Cancel the lens travel inside its magnified coordinate system so it
+            // always samples the point on the print directly beneath the glass.
+            element: part("refraction"),
+            keyframes: [translate(-offsetX, -offsetY), translate(0, 0)],
+            options: travel,
+          },
+          {
+            element: part("frame"),
             keyframes: [
-              { transform: from },
-              { transform: "translate(0, 0) scale(1) rotate(0deg)" },
+              { transform: "scale(1.08)", opacity: 0 },
+              { transform: "scale(1)", opacity: 1 },
             ],
-            options: { duration, delay, easing },
-          })),
-        );
+            options: { duration: 510, delay: 1790, easing: arrival },
+          },
+        ]);
       },
     });
     return () => life.destroy();
