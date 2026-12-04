@@ -39,7 +39,6 @@ body:has(.img-site) {
 }
 .img-recovery main {
   flex: 1;
-  padding-block: clamp(48px, 8vw, 96px);
 }
 .img-skip {
   position: fixed;

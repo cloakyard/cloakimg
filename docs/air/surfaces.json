@@ -2432,7 +2432,8 @@
         "docs/air/cloakimg-public-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",
         "docs/air/vector-landscape-2026-10-30.md",
-        "docs/air/landing-artwork-2026-12-04.md"
+        "docs/air/landing-artwork-2026-12-04.md",
+        "docs/air/evidence/recovery-layout-2026-12-04.json"
       ],
       "notes": "Source reviewed and Air implementation complete. Applicable automated states and feature/output evidence are enumerated in the linked audits; physical device, OS IME and spoken assistive acceptance remain separate and open."
     },
