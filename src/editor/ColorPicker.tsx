@@ -41,7 +41,7 @@ export function ColorPicker({
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
         className="air-field air-select-trigger img-colour-trigger"
-        aria-label={label ?? "Pick a color"}
+        aria-label={`${label ?? "Pick a color"}, ${value.toUpperCase()}`}
         style={swatchStyle}
       >
         <span className="checker img-colour-swatch" aria-hidden="true">

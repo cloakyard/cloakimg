@@ -1,3 +1,5 @@
+import { useFileDrop } from "../utils/useFileDrop";
+import { imageSelectionError } from "../utils/imageSelectionError";
 // UnifiedEditor.tsx — The single CloakIMG editor surface.
 //
 // Mounts the EditorProvider and arranges the chrome around the canvas.
@@ -89,6 +91,7 @@ function EditorShell() {
     quality: 0.82,
     sizeBucket: 1,
   });
+  const [intakeError, setIntakeError] = useState("");
   const [filePropsOpen, setFilePropsOpen] = useState(false);
   const [moveRequest, setMoveRequest] = useState(0);
   const [toolSearchOpen, setToolSearchOpen] = useState(false);
@@ -168,60 +171,65 @@ function EditorShell() {
     return () => window.removeEventListener("keydown", onKey);
   }, [exportOpen, filePropsOpen, toolSearchOpen, openToolSearch]);
 
-  // Paste-to-replace inside the editor: catch Cmd/Ctrl-V on the document
-  // and grab the first image off the clipboard.
-  useEffect(() => {
-    const onPaste = (e: ClipboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.tagName === "INPUT" || target?.tagName === "TEXTAREA") return;
-      const items = e.clipboardData?.items;
-      if (!items) return;
-      for (const item of items) {
-        if (item.kind !== "file") continue;
-        const file = item.getAsFile();
-        if (file?.type.startsWith("image/")) {
-          e.preventDefault();
-          void replaceWithFile(file);
-          return;
-        }
+  const canReplace = mode === "single" && !loading && !busyLabel && !exportOpen && !toolSearchOpen;
+  const openReplacement = useCallback(
+    async (files: File[]) => {
+      if (!files.length) return;
+      const problem = imageSelectionError(files, false);
+      setIntakeError(problem ?? "");
+      if (problem) return;
+      try {
+        await replaceWithFile(files[0]);
+      } catch (err) {
+        setIntakeError(err instanceof Error ? err.message : "Choose another image.");
       }
+    },
+    [replaceWithFile],
+  );
+
+  useEffect(() => {
+    if (!canReplace || filePropsOpen) return;
+    const onPaste = (event: ClipboardEvent) => {
+      if (
+        (event.target as Element | null)?.closest?.(
+          'input, textarea, [contenteditable], [role="dialog"]',
+        )
+      )
+        return;
+      const files = Array.from(event.clipboardData?.files ?? []).filter((file) =>
+        file.type.startsWith("image/"),
+      );
+      if (!files.length) return;
+      event.preventDefault();
+      void openReplacement(files);
     };
     document.addEventListener("paste", onPaste);
     return () => document.removeEventListener("paste", onPaste);
-  }, [replaceWithFile]);
+  }, [canReplace, filePropsOpen, openReplacement]);
 
-  // Drop-to-replace on the editor itself (single mode only — batch has
-  // its own drop handler that adds files to the queue).
-  const onShellDragOver = useCallback(
-    (e: React.DragEvent<HTMLDivElement>) => {
-      if (mode === "batch") return;
-      if (e.dataTransfer.types.includes("Files")) {
-        e.preventDefault();
-        e.dataTransfer.dropEffect = "copy";
-      }
-    },
-    [mode],
-  );
-  const onShellDrop = useCallback(
-    (e: React.DragEvent<HTMLDivElement>) => {
-      if (mode === "batch") return;
-      const file = e.dataTransfer.files[0];
-      if (file?.type.startsWith("image/")) {
-        e.preventDefault();
-        void replaceWithFile(file);
-      }
-    },
-    [mode, replaceWithFile],
-  );
+  const drop = useFileDrop(openReplacement, canReplace && !filePropsOpen);
 
   return (
     <main
-      onDragOver={onShellDragOver}
-      onDrop={onShellDrop}
+      {...drop.handlers}
+      data-file-hover={drop.over ? "Release to replace image" : undefined}
       className="editor-shell relative h-full w-full overflow-hidden font-sans text-text"
     >
+      <h1 className="sr-only">CloakIMG editor</h1>
       <KeyboardShortcuts />
       <div className="relative flex h-full w-full flex-col">
+        {intakeError && mode === "single" && (
+          <div className="flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-2">
+            <span role="alert">{intakeError}</span>
+            <button
+              type="button"
+              className="air-button air-button--quiet img-control--compact"
+              onClick={() => setIntakeError("")}
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
         {error && <ErrorBanner message={error} />}
         {loading && <LoadingBanner />}
         {busyLabel && <BusyOverlay label={busyLabel} />}
@@ -303,7 +311,11 @@ function EditorShell() {
       )}
 
       {filePropsOpen && (
-        <FilePropertiesModal layout={layout} onClose={() => setFilePropsOpen(false)} />
+        <FilePropertiesModal
+          onReplace={canReplace ? openReplacement : undefined}
+          layout={layout}
+          onClose={() => setFilePropsOpen(false)}
+        />
       )}
 
       {toolSearchOpen && mode === "single" && (

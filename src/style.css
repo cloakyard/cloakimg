@@ -1087,6 +1087,7 @@ html {
 
 .img-position-grid > button {
   padding-inline: 4px;
+  white-space: normal;
 }
 .img-action-grid {
   display: grid;

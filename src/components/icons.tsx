@@ -36,13 +36,7 @@ export function BrandMark() {
     <picture>
       <source media="(prefers-color-scheme: dark)" srcSet="/cloakimg-mark-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcSet="/cloakimg-mark-light.svg" />
-      <img
-        className="air-page-mark"
-        src="/cloakimg-mark.svg"
-        alt="CloakIMG"
-        width={36}
-        height={36}
-      />
+      <img className="air-page-mark" src="/cloakimg-mark.svg" alt="" width={36} height={36} />
     </picture>
   );
 }

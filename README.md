@@ -103,11 +103,11 @@ Run `vp check`, `vp test run`, `npx --yes knip@6.50.0` and `vp run build`. Use t
 
 ## Design and assets
 
-[DESIGN.md](DESIGN.md) is the portable Air contract; [surface coverage](docs/air/surfaces.json) records actual verification. Shared controls remain neutral in both themes. The finite sun-and-mountains artwork has its own product colour; authored image pixels are not UI colours.
+Shared controls remain neutral in both themes. A clear glass loupe with coral crop ticks selects a sailboat from an original coastal illustration. The Air contract and coverage ledger document which surfaces have been verified. [Air design](DESIGN.md) · [Surface coverage](docs/air/surfaces.json)
 
 ### Editor previews
 
-The README and PWA previews are real captures using the bundled local orange photograph. Run a production preview, then `BASE_URL=http://127.0.0.1:4173 vp run generate-screenshots` to capture phone and desktop layouts in light and dark. `vp run generate-og` renders the shared Air card from the landing landscape; see [the social preview workflow](docs/air/social-previews.md).
+The README and PWA previews are real captures using the bundled local orange photograph. Run a production preview, then `BASE_URL=http://127.0.0.1:4173 vp run generate-screenshots` to capture phone and desktop layouts in light and dark. `vp run generate-og` renders the shared Air card from the moving crop loupe and its coastal photograph. Its crop frame also appears around the sample portrait in the four-up print illustration; see [the social preview workflow](docs/air/social-previews.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="public/screenshots/phone-dark.png">

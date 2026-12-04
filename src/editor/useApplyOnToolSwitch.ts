@@ -16,8 +16,12 @@ import { useEditorActions, useActiveTool } from "./EditorContext";
  *    (typically `dirty`). When false, the hook clears the slot so a
  *    pristine panel doesn't push a no-op bake into history on tool
  *    switch. Crop omits this argument because its `apply()` is
- *    self-gated. */
-export function useApplyOnToolSwitch(apply: () => void | Promise<void>, enabled = true): void {
+ *    self-gated. An explicit action runs only from the shared Apply button. */
+export function useApplyOnToolSwitch(
+  apply: () => void | Promise<void>,
+  enabled = true,
+  mode: "preview" | "explicit" = "preview",
+): void {
   const activeTool = useActiveTool();
   const owner = useRef(activeTool);
   const active = enabled && owner.current === activeTool;
@@ -29,7 +33,7 @@ export function useApplyOnToolSwitch(apply: () => void | Promise<void>, enabled 
       registerPendingApply(null);
       return;
     }
-    registerPendingApply(() => applyRef.current());
+    registerPendingApply(() => applyRef.current(), mode);
     return () => registerPendingApply(null);
-  }, [active, registerPendingApply]);
+  }, [active, mode, registerPendingApply]);
 }

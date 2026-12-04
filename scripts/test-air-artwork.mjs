@@ -191,7 +191,23 @@ try {
           );
           const geometry = await art.evaluate((root) => {
             const box = root.getBoundingClientRect();
+            const loupe = root.querySelector('[data-landscape="loupe"]');
+            const aperture = root.querySelector(
+              root.querySelector("#lens-window use").getAttribute("href"),
+            );
+            if (!(aperture instanceof SVGCircleElement))
+              throw new Error("The loupe aperture must be circular");
+            const source = root.querySelector('[clip-path="url(#photo-window)"] use');
+            const magnified = root.querySelector('[data-landscape="refraction"] use');
+            const centre = new DOMPoint(
+              aperture.cx.baseVal.value,
+              aperture.cy.baseVal.value,
+            ).matrixTransform(loupe.getScreenCTM());
+            const sample = centre
+              .matrixTransform(source.getScreenCTM().inverse())
+              .matrixTransform(magnified.getScreenCTM());
             return {
+              opticalDrift: Math.hypot(centre.x - sample.x, centre.y - sample.y),
               overflow: document.documentElement.scrollWidth > innerWidth + 1,
               contained: box.left >= -1 && box.right <= innerWidth + 1,
               cpu: navigator.hardwareConcurrency,
@@ -200,6 +216,10 @@ try {
           });
           assert.equal(geometry.overflow, false);
           assert.equal(geometry.contained, true);
+          assert.ok(
+            geometry.opticalDrift < 0.5,
+            "The lens must magnify the point directly beneath its centre",
+          );
           const capture = [390, 844, 768, 1280, 1440].includes(width);
           const prefix = `${names[index]}-${width}-${theme}`;
           if (capture)
@@ -365,6 +385,11 @@ try {
       assert.equal(await art.getAttribute("data-art-state"), "complete");
       await page.keyboard.press("Tab");
       await replay.focus();
+      // Tabbing to the toolkit moves the lens offscreen. Its visibility observer
+      // enables replay on the next frame after keyboard focus returns.
+      await page.waitForFunction(
+        () => document.activeElement?.getAttribute("aria-disabled") === "false",
+      );
       assert.equal(
         await replay.evaluate((button) => getComputedStyle(button).outlineOffset),
         "-3px",
@@ -408,6 +433,32 @@ try {
       assert.equal(await art.evaluate((root) => root.getAnimations({ subtree: true }).length), 0);
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await state(page, "complete");
+      const slider = page.getByRole("slider", { name: "Saturation" });
+      const print = page.locator(".img-colour-print");
+      await slider.focus();
+      // Sample the flat interior of the sun. The paper edge and its shadow can
+      // rasterize at a different subpixel position after keyboard scrolling.
+      const sampleSun = async () => {
+        await print.scrollIntoViewIfNeeded();
+        const box = await print.boundingBox();
+        return page.screenshot({
+          clip: {
+            x: Math.round(box.x + box.width * 0.23),
+            y: Math.round(box.y + box.height * 0.32),
+            width: 4,
+            height: 4,
+          },
+        });
+      };
+      const original = await sampleSun();
+      await slider.press("Home");
+      assert.equal(await slider.inputValue(), "-100");
+      assert.ok(!(await sampleSun()).equals(original), "Monochrome must visibly change the print");
+      await page.getByRole("button", { name: "Reset saturation" }).press("Enter");
+      assert.equal(await slider.inputValue(), "0");
+      assert.ok(await slider.evaluate((element) => element === document.activeElement));
+      assert.ok((await sampleSun()).equals(original), "Reset must restore the original sun colour");
+
       evidence.lifecycle.push({
         app: names[index],
         keyboardReplay: true,

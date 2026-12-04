@@ -43,6 +43,21 @@ describe("precision input", () => {
     expect(input).toHaveValue(0);
     expect(screen.queryByRole("alert")).toBeNull();
   });
+  it("lets Escape reach the dialog once a draft has been reverted", () => {
+    const parentKey = vi.fn();
+    render(
+      <div onKeyDown={parentKey}>
+        <NumberField label="Width" value={320} min={1} max={4096} onCommit={vi.fn()} />
+      </div>,
+    );
+    const input = screen.getByRole("spinbutton", { name: "Width" });
+    fireEvent.change(input, { target: { value: "300" } });
+    fireEvent.keyDown(input, { key: "Escape" });
+    expect(input).toHaveValue(320);
+    expect(parentKey).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: "Escape" });
+    expect(parentKey).toHaveBeenCalledOnce();
+  });
   it("commits one signed value on Enter and preserves keyboard precision", async () => {
     const commit = vi.fn();
     function Field() {

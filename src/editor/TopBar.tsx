@@ -58,7 +58,7 @@ export function TopBar({ onShowFileProps }: TopBarProps) {
         <button
           type="button"
           onClick={onLogoClick}
-          aria-label="Back to start"
+          aria-label="CloakIMG home"
           className="editor-topbar__brand"
         >
           <BrandMark />

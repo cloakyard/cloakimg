@@ -28,23 +28,13 @@ export function Landing({ onStart, onIntent }: Props) {
     return () => media.removeEventListener("change", update);
   }, []);
 
-  // A missed file drop must not navigate away from the entry flow. Text and
-  // links keep their native drag behaviour; accepted drops stop at DropZone.
-  useEffect(() => {
-    const preventFileNavigation = (event: DragEvent) => {
-      if (event.dataTransfer?.types.includes("Files")) event.preventDefault();
-    };
-    window.addEventListener("dragover", preventFileNavigation);
-    window.addEventListener("drop", preventFileNavigation);
-    return () => {
-      window.removeEventListener("dragover", preventFileNavigation);
-      window.removeEventListener("drop", preventFileNavigation);
-    };
-  }, []);
-
   const mainRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (mainRef.current) return mountLandingReveals(mainRef.current, { restoreFragment: true });
+    if (mainRef.current)
+      return mountLandingReveals(mainRef.current, {
+        restoreFragment: true,
+        followReadingLine: true,
+      });
   }, []);
 
   return (
@@ -55,14 +45,15 @@ export function Landing({ onStart, onIntent }: Props) {
       <Header />
       <main ref={mainRef} id="main" tabIndex={-1}>
         <section className="img-hero air-page-width" aria-labelledby="home-title">
-          <h1 id="home-title">
-            Your photos. <span>Your way.</span>
-          </h1>
-          <p className="img-lede">
-            A little retouching or a whole new look. Edit, compose and export with a complete photo
-            toolkit, right on your device.
-          </p>
-          <Landscape />
+          <div className="img-hero-copy">
+            <h1 id="home-title">
+              Your photos. <span>Your way.</span>
+            </h1>
+            <p className="img-lede">
+              A little retouching or a whole new look. Edit, compose and export with a complete
+              photo toolkit, right on your device.
+            </p>
+          </div>
           <div
             id="workbench"
             className="img-entry"
@@ -94,6 +85,7 @@ export function Landing({ onStart, onIntent }: Props) {
               Start a blank canvas, resume a draft or reopen a recent photo.
             </p>
           </div>
+          <Landscape />
         </section>
         <Features />
       </main>

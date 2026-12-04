@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { mountAirArtwork } from "../../docs/air/artwork.mjs";
 import landscape from "./landscape.svg?raw";
 
-/** A local illustration finding its frame; never reads or moves the user's image. */
+/** The loupe follows a fixed sample illustration. */
 export function Landscape() {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -14,25 +14,35 @@ export function Landscape() {
         const style = getComputedStyle(node);
         const spatial = style.getPropertyValue("--air-ease-in-out").trim();
         const arrival = style.getPropertyValue("--air-ease-out").trim();
-        const parts = [
-          ["far", "translate(-24px, 20px)", 2100, 0, spatial],
-          ["near", "translate(28px, 24px)", 2100, 60, spatial],
-          ["foreground", "translateY(20px)", 2100, 120, spatial],
-          ["sun", "translateY(92px) rotate(-18deg)", 2000, 360, arrival],
-          ["clouds", "translateX(-12px)", 2200, 120, spatial],
-          ["rays", "rotate(-24deg) scale(.92)", 900, 1400, arrival],
-          ["frame", "translateY(4px) scale(1.08)", 1800, 1400, spatial],
-        ] as const;
-        return animate(
-          parts.map(([name, from, duration, delay, easing]) => ({
-            element: node.querySelector<SVGElement>(`[data-landscape="${name}"]`)!,
+        const part = (name: string) =>
+          node.querySelector<SVGGElement>(`[data-landscape="${name}"]`)!;
+        const travel = { duration: 1960, delay: 180, easing: spatial };
+        const offsetX = -105;
+        const offsetY = 3;
+        const translate = (x: number, y: number) => ({ transform: `translate(${x}px, ${y}px)` });
+
+        return animate([
+          {
+            element: part("loupe"),
+            keyframes: [translate(offsetX, offsetY), translate(0, 0)],
+            options: travel,
+          },
+          {
+            // Cancel the lens travel inside its magnified coordinate system so it
+            // always samples the point on the print directly beneath the glass.
+            element: part("refraction"),
+            keyframes: [translate(-offsetX, -offsetY), translate(0, 0)],
+            options: travel,
+          },
+          {
+            element: part("frame"),
             keyframes: [
-              { transform: from },
-              { transform: "translate(0, 0) scale(1) rotate(0deg)" },
+              { transform: "scale(1.08)", opacity: 0 },
+              { transform: "scale(1)", opacity: 1 },
             ],
-            options: { duration, delay, easing },
-          })),
-        );
+            options: { duration: 510, delay: 1790, easing: arrival },
+          },
+        ]);
       },
     });
     return () => life.destroy();
