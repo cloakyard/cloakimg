@@ -35,6 +35,12 @@ describe("Landing", () => {
 
     const slider = screen.getByRole("slider", { name: "Saturation" });
     const print = screen.getByRole("img", { name: /sailboat off the coast/ });
+    // The Composer hero cannot supply definitions for the independent colour study.
+    expect(print.querySelector("image")).toHaveAttribute(
+      "href",
+      expect.stringContaining("data:image/svg+xml"),
+    );
+    expect(print.querySelector("clipPath#photo-window rect")).toBeInTheDocument();
     fireEvent.change(slider, { target: { value: "-100" } });
     expect(print.querySelector("feColorMatrix")).toHaveAttribute("values", "0");
     expect(slider).toHaveAttribute("aria-valuetext", "−100, monochrome");

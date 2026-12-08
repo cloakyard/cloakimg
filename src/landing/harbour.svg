@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="105" viewBox="17 16 208 105">
+  <defs>
+    <linearGradient id="sea" x2=".12" y2="1">
+      <stop stop-color="#aebcbd"/><stop offset=".31" stop-color="#93a9aa"/><stop offset=".7" stop-color="#6b898f"/><stop offset="1" stop-color="#587580"/>
+    </linearGradient>
+    <linearGradient id="sail" x1=".12" y1="0" x2=".95" y2=".71">
+      <stop stop-color="#ffe09a"/><stop offset=".35" stop-color="#efb350"/><stop offset=".76" stop-color="#d88b3e"/><stop offset="1" stop-color="#b6753c"/>
+    </linearGradient>
+    <linearGradient id="coast-sky" x2=".4" y2="1">
+      <stop stop-color="#fff2df"/><stop offset=".4" stop-color="#f4e7d7"/><stop offset="1" stop-color="#e9d3c7"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="0" width="252" height="140" fill="url(#coast-sky)"/>
+  <circle cx="59" cy="49" r="17" fill="#f0af68"/>
+  <path d="M3 84q14-4 25-16 14-13 22-11l10 5 12-6 28 15 15 4 16 2 13 5H3Z" fill="#ae99a4"/>
+  <path d="M1 80q18-3 31-14l10 2 9 7 17 3 10 6H1Z" fill="#816d7a"/>
+  <path d="M3 80q50 3 82 .2 35-2.3 72-.5 45 2 98-.5V138H3Z" fill="url(#sea)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M11 82q18-.8 36 .5m14-.8h24m92 .2h34m9-.2 25-.4" stroke="#e1e5e7" stroke-width="1.4"/>
+    <path d="m15 96 20-1.5m5 .3 8-.3m18 19q18-4 35-3m-22-10 12-.5m90 16 23-2.5m8-18 23-1m-43-8 10-1" stroke="#c0c4c6" stroke-width="1.2" opacity=".76"/>
+    <path d="m79 40q3 .5 5 3 1-3 4-4m-24 6q3 .3 5 2.3 1.2-2.4 4.4-3.5" stroke="#6f7375" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(42.5 11.65) scale(.75)">
+    <path d="M154 89h37q-3.5 7.5-13 8.2h-12q-7-1.1-12-8.2Z" fill="#4c5052" stroke="#a1a5a7" stroke-width=".6"/>
+    <path d="m153 89.3 39-2-1.5 2.9-36.4 1.3Z" fill="#e1e5e7"/>
+    <path d="M172 89V35" fill="none" stroke="#5a5e60" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M169.4 38 144 85.8l25.7-.9Z" fill="url(#sail)" stroke="#9b9fa1" stroke-width=".7"/>
+    <path d="m174 45.3 1.3 38.8 18.7.6Z" fill="#f1f5f7" stroke="#9da1a3" stroke-width=".7"/>
+    <path d="M169 42.7 147 83.5m28.8-30.1 15.3 28.5" fill="none" stroke="#edf1f3" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="m170 61-10.5 3.6m10.2 7L155 75m22.1-5.7 8.2 3.5" fill="none" stroke="#797d7f" stroke-width=".7" opacity=".68"/>
+    <path d="M154 99q10-2 19-.4m-10 4.8q12-3.2 23-1.7" fill="none" stroke="#b4b8ba" stroke-linecap="round" stroke-width="1.2"/>
+  </g>
+</svg>
