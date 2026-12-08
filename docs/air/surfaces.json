@@ -2175,6 +2175,7 @@
       ],
       "viewports": ["phone", "landscape-phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/2026-12-08-composer.md",
         "docs/air/landing-reveals-2026-11-24.md",
         "docs/air/cloakimg-public-2026-10-30.md",
         "docs/air/cloakimg-acceptance-2026-10-30.md",

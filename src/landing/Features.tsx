@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import harbour from "./harbour.svg?inline";
 import printSheet from "./print-sheet.svg?raw";
 import { I } from "../components/icons";
 
@@ -60,13 +61,18 @@ function ColourStudy() {
           aria-label="A golden sailboat off the coast at sunset"
         >
           <defs>
+            <clipPath id="photo-window">
+              <rect x="17" y="16" width="208" height="105" rx="4" />
+            </clipPath>
             <filter id="img-proof-saturation" colorInterpolationFilters="sRGB">
               <feColorMatrix type="saturate" values={String(1 + saturation / 100)} />
             </filter>
           </defs>
-          <use href="#img-print-mount" />
+          <rect x="10" y="12" width="222" height="122" rx="9" fill="#b7aa9a" />
+          <rect x="9" y="8" width="222" height="122" rx="8" fill="#faf8f1" stroke="#bdb4a8" />
+          <rect x="13" y="12" width="214" height="114" rx="6" fill="#f8f4eb" />
           <g clipPath="url(#photo-window)" filter="url(#img-proof-saturation)">
-            <use href="#img-harbour" />
+            <image href={harbour} x="17" y="16" width="208" height="105" />
           </g>
         </svg>
       </div>
