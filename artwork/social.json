@@ -2,12 +2,12 @@
   "name": "CloakIMG",
   "url": "https://img.cloakyard.com/",
   "dist": "dist",
-  "logo": "public/cloakimg-mark.svg",
+  "logo": "public/composer/cloakimg-light.webp",
   "output": "public/icons/og-image.png",
-  "artwork": ".img-landscape svg",
+  "artwork": ".air-composer > picture",
   "headline": ["Your photos.", "Your way."],
   "description": ["Edit, compose and export photos.", "Your files stay on your device."],
   "artAlt": "A circular frosted loupe magnifies a sailboat inside coral crop marks on a coastal print.",
   "imageAlt": "CloakIMG — Your photos. Your way. A coral-edged loupe frames a golden sail on a coastal print.",
-  "imagePath": "/icons/og-image.png?v=316737dcb0c0"
+  "imagePath": "/icons/og-image.png?v=448569000559"
 }

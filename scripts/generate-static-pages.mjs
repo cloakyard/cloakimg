@@ -52,7 +52,8 @@ try {
       );
     await writeFile(
       path,
-      `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)"><link rel="icon" href="/icons/favicon.svg"><link rel="stylesheet" href="/src/styles/air.css"><link rel="stylesheet" href="/src/styles/air-entry.css"><title>${title}</title>${metadata}${social}</head><body><div id="app">${body}</div><script type="module" src="/src/static-pages.ts"></script></body></html>`,
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)"><link rel="icon" href="/composer/cloakimg-light.webp" type="image/webp" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/composer/cloakimg-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" /><link rel="stylesheet" href="/src/styles/air.css"><link rel="stylesheet" href="/src/styles/air-entry.css"><title>${title}</title>${metadata}${social}</head><body><div id="app">${body}</div><script type="module" src="/src/static-pages.ts"></script></body></html>`,
     );
     execFileSync("vp", ["fmt", path]);
   }

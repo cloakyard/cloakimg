@@ -34,9 +34,15 @@ function Icon({ d, size = 20, stroke = 2, fill = "none", children, style, ...res
 export function BrandMark() {
   return (
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcSet="/cloakimg-mark-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcSet="/cloakimg-mark-light.svg" />
-      <img className="air-page-mark" src="/cloakimg-mark.svg" alt="" width={36} height={36} />
+      <source media="(prefers-color-scheme: dark)" srcSet="/composer/cloakimg-dark.webp" />
+      <source media="(prefers-color-scheme: light)" srcSet="/composer/cloakimg-light.webp" />
+      <img
+        className="air-page-mark"
+        src="/composer/cloakimg-light.webp"
+        alt=""
+        width={36}
+        height={36}
+      />
     </picture>
   );
 }
