@@ -1,3 +1,4 @@
+import { closeNavigationMenu } from "../../docs/air/motion.mjs";
 import { useRef } from "react";
 import { BrandMark, I } from "../components/icons";
 import { GITHUB_REPO_URL } from "../constants/links";
@@ -55,10 +56,8 @@ export function Header({ reading = false }: { reading?: boolean }) {
           className="air-page-nav"
           aria-label="Primary navigation"
           onClick={(event) => {
-            if ((event.target as Element).closest("a") && disclosure.current) {
-              disclosure.current.open = false;
-              disclosure.current.querySelector("summary")?.focus({ preventScroll: true });
-            }
+            const link = (event.target as Element).closest("a");
+            if (link && disclosure.current) closeNavigationMenu(disclosure.current, link);
           }}
         >
           {navigation}
