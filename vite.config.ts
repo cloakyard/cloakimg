@@ -1,3 +1,5 @@
+/// <reference lib="es2025.regexp" />
+
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
@@ -147,8 +149,9 @@ export default defineConfig({
         navigateFallbackAllowlist: [
           new RegExp(`^${RegExp.escape(appBase)}(?:index\\.html)?(?:\\?|$)`),
         ],
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        globPatterns: ["composer/*.webp", "**/*.{js,css,html,svg,png,woff2}"],
         globIgnores: [
+          "composer/*-motion-*.webp",
           "screenshots/**",
           "icons/og-image.png",
           // Modern export codecs are lazy by design. The HEIC WASM is

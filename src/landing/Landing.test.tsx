@@ -23,7 +23,7 @@ describe("Landing", () => {
     ).toBeInTheDocument();
     expect(screen.getByLabelText("CloakIMG home").querySelector("img")).toHaveAttribute(
       "src",
-      "/cloakimg-mark.svg",
+      "/composer/cloakimg-light.webp",
     );
     expect(screen.queryByLabelText("Product context")).not.toBeInTheDocument();
   });

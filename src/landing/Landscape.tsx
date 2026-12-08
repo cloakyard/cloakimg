@@ -1,62 +1,31 @@
-import { useEffect, useRef } from "react";
-import { mountAirArtwork } from "../../docs/air/artwork.mjs";
-import landscape from "./landscape.svg?raw";
+import { useLayoutEffect, useRef } from "react";
+import { mountComposer } from "../../docs/air/composer.mjs";
 
-/** The loupe follows a fixed sample illustration. */
 export function Landscape() {
   const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const node = root.current;
-    if (!node) return;
-    const life = mountAirArtwork(node, {
-      settle() {}, // SVG markup is the finished composition, including static fallback visits.
-      run(animate) {
-        const style = getComputedStyle(node);
-        const spatial = style.getPropertyValue("--air-ease-in-out").trim();
-        const arrival = style.getPropertyValue("--air-ease-out").trim();
-        const part = (name: string) =>
-          node.querySelector<SVGGElement>(`[data-landscape="${name}"]`)!;
-        const travel = { duration: 1960, delay: 180, easing: spatial };
-        const offsetX = -105;
-        const offsetY = 3;
-        const translate = (x: number, y: number) => ({ transform: `translate(${x}px, ${y}px)` });
-
-        return animate([
-          {
-            element: part("loupe"),
-            keyframes: [translate(offsetX, offsetY), translate(0, 0)],
-            options: travel,
-          },
-          {
-            // Cancel the lens travel inside its magnified coordinate system so it
-            // always samples the point on the print directly beneath the glass.
-            element: part("refraction"),
-            keyframes: [translate(-offsetX, -offsetY), translate(0, 0)],
-            options: travel,
-          },
-          {
-            element: part("frame"),
-            keyframes: [
-              { transform: "scale(1.08)", opacity: 0 },
-              { transform: "scale(1)", opacity: 1 },
-            ],
-            options: { duration: 510, delay: 1790, easing: arrival },
-          },
-        ]);
-      },
-    });
-    return () => life.destroy();
+  useLayoutEffect(() => {
+    if (root.current) return mountComposer(root.current, 69, 2300);
   }, []);
 
   return (
-    <div ref={root} className="air-artwork img-landscape">
-      <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: landscape }} />
+    <div ref={root} className="img-landscape air-artwork air-composer">
+      <picture>
+        <source
+          media="(prefers-color-scheme: dark)"
+          srcSet={`${import.meta.env.BASE_URL}composer/cloakimg-opening-dark.webp`}
+        />
+        <img
+          src={`${import.meta.env.BASE_URL}composer/cloakimg-opening-light.webp`}
+          alt=""
+          width="1200"
+          height="900"
+          fetchPriority="high"
+        />
+      </picture>
       <button
-        type="button"
         className="air-artwork-replay"
+        type="button"
         aria-label="Replay CloakIMG animation"
-        aria-disabled="true"
-        tabIndex={-1}
         hidden
       />
     </div>
