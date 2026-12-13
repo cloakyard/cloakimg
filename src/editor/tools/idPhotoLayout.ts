@@ -173,29 +173,6 @@ export function clampCrop(rect: Rect, imageWidth: number, imageHeight: number): 
   };
 }
 
-export function cropPosition(rect: Rect, imageWidth: number, imageHeight: number) {
-  const travelX = Math.max(0, imageWidth - rect.w);
-  const travelY = Math.max(0, imageHeight - rect.h);
-  return {
-    x: travelX > 0 ? rect.x / travelX : 0.5,
-    y: travelY > 0 ? rect.y / travelY : 0.5,
-  };
-}
-
-export function moveCrop(
-  rect: Rect,
-  imageWidth: number,
-  imageHeight: number,
-  x: number,
-  y: number,
-): Rect {
-  return {
-    ...rect,
-    x: Math.max(0, imageWidth - rect.w) * Math.min(1, Math.max(0, x)),
-    y: Math.max(0, imageHeight - rect.h) * Math.min(1, Math.max(0, y)),
-  };
-}
-
 /** 0 = widest possible crop, 1 = 3× zoom, preserving centre. */
 export function zoomCrop(
   rect: Rect,

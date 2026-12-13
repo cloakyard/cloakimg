@@ -103,7 +103,7 @@ function PolicyLink({ href, children }: { href: string; children: ReactNode }) {
 }
 export function PrivacyPage() {
   return (
-    <div className="img-site">
+    <div className="img-site air-safe-frame">
       <a href="#main" className="air-page-skip air-button">
         Skip to main content
       </a>

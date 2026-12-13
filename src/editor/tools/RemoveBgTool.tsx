@@ -104,11 +104,6 @@ export function RemoveBgTool() {
       // Defensive: stale mask vs. doc dim drift would paint a
       // misaligned overlay. Cheap guard via cached dims.
       if (cut.width !== doc.working.width || cut.height !== doc.working.height) return;
-      // Reference maskVersion so re-renders triggered by detection
-      // landing actually pull a fresh peek(). The body doesn't need
-      // the value — its purpose is to invalidate the callback
-      // identity so StageHost's identity check fires a re-paint.
-      void maskVersion;
       paintMaskOverlay(ctx, t, cut, doc.width, doc.height);
     },
     [toolState.aiInspector, isChroma, doc, subjectMask, maskVersion],

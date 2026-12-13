@@ -161,6 +161,6 @@ export async function runRecipe(
     }
   }
 
-  const result = await exportDoc(doc, doc.layers, convertSettings);
+  const result = await exportDoc(doc, convertSettings);
   return { blob: result.blob, name: result.fileName };
 }

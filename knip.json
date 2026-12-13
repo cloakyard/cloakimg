@@ -6,6 +6,5 @@
     "src/landing/PrivacyPage.tsx",
     "src/landing/RecoveryPage.tsx"
   ],
-  "project": ["src/**/*.{ts,tsx,css}", "scripts/*.mjs"],
-  "ignoreUnresolved": ["^/src/"]
+  "project": ["src/**/*.{ts,tsx,css}", "scripts/*.mjs"]
 }

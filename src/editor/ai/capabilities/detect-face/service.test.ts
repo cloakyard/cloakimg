@@ -68,11 +68,14 @@ describe("detect-face service — consent persistence", () => {
     expect(svc.hasFaceConsent()).toBe(true);
   });
 
-  it("clearFaceConsent removes the flag", async () => {
+  it("asks for consent again after clearing site data and reloading", async () => {
     const svc = await import("./service");
     svc.grantFaceConsent();
-    svc.clearFaceConsent();
-    expect(localStorage.getItem("cloakimg:detect-face:consented")).toBeNull();
+    expect(svc.hasFaceConsent()).toBe(true);
+    localStorage.clear();
+    vi.resetModules();
+    const reloaded = await import("./service");
+    expect(reloaded.hasFaceConsent()).toBe(false);
   });
 
   it("a prior-session consent flag is honoured on fresh module load", async () => {

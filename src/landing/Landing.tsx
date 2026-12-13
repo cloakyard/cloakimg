@@ -1,3 +1,4 @@
+import { prepareSectionScroll } from "../../docs/air/motion.mjs";
 import { mountLandingReveals } from "../../docs/air/landing-reveal.mjs";
 import "../../docs/air/landing-reveal.css";
 import { useEffect, useRef, useState } from "react";
@@ -38,18 +39,21 @@ export function Landing({ onStart, onIntent }: Props) {
   }, []);
 
   return (
-    <div className="img-site">
-      <a href="#main" className="img-skip air-button">
+    <div
+      className="img-site air-safe-frame"
+      onClick={(event) => prepareSectionScroll(event.nativeEvent)}
+    >
+      <a href="#main" className="air-page-skip air-button">
         Skip to main content
       </a>
       <Header />
       <main ref={mainRef} id="main" tabIndex={-1}>
-        <section className="img-hero air-page-width" aria-labelledby="home-title">
+        <section className="img-hero air-page-width air-hero" aria-labelledby="home-title">
           <div className="img-hero-copy">
             <h1 id="home-title">
               Your photos. <span>Your way.</span>
             </h1>
-            <p className="img-lede">
+            <p className="img-lede air-hero-lead">
               A little retouching or a whole new look. Edit, compose and export with a complete
               photo toolkit, right on your device.
             </p>
@@ -72,6 +76,7 @@ export function Landing({ onStart, onIntent }: Props) {
             <button
               type="button"
               className="air-button air-button--quiet"
+              data-air-arrow="right"
               onClick={() => {
                 onIntent?.();
                 setModalOpen(true);

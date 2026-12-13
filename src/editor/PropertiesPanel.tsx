@@ -52,7 +52,7 @@ export function PropertiesPanel({ collapsed = false }: Props) {
           own vertical scroll. */}
       <div
         key={activeTool}
-        className="air-scroll flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 pt-3.5 pb-4"
+        className="air-editor-switch air-scroll flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 pt-3.5 pb-4"
       >
         <div ref={setFeedback} className="editor-tool-feedback" />
         <ToolControls />

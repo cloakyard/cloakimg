@@ -600,14 +600,8 @@ export function ImageCanvas({
     const ctx = fc.lowerCanvasEl.getContext("2d");
     if (ctx) ctx.imageSmoothingQuality = "high";
     fc.requestRenderAll();
-    // `previewVersion` is read here purely so the linter sees it as
-    // used — its real job is to force this effect to re-fire when
-    // the preview hook bumps it. Pool reuse can hand the same canvas
-    // reference back to two consecutive bakes; without the version
-    // dep, this effect would shallow-bail and Fabric would paint the
-    // cached rasterisation of the *previous* bake's pixels, which
-    // read as "preview frozen after a few changes".
-    void previewVersion;
+    // Keep previewVersion in the dependencies. Two successive bakes can
+    // reuse the same canvas while changing the pixels it contains.
   }, [doc, compareActive, previewCanvas, previewVersion, baseCanvas]);
 
   // Drop the cached bg when this ImageCanvas mount is torn down
@@ -623,9 +617,6 @@ export function ImageCanvas({
   // after:render hook picks up the new values via renderStateRef.
   // The deps are intentional triggers, not direct reads.
   useEffect(() => {
-    void layers;
-    void paintOverlay;
-    void toolState;
     fabricRef.current?.requestRenderAll();
   }, [layers, paintOverlay, toolState]);
 

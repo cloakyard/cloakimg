@@ -243,17 +243,3 @@ export function tierById<R>(tiers: readonly CapabilityTier<R>[], id: string): Ca
   if (!t) throw new Error(`capability: no tier registered for id "${id}"`);
   return t;
 }
-
-/** Lookup tier by numeric index. Falls back to the first tier on a
- *  miss (covers stale persistence after a future migration). */
-export function tierByIndex<R>(
-  tiers: readonly CapabilityTier<R>[],
-  index: number,
-): CapabilityTier<R> {
-  return tiers[index] ?? tiers[0]!;
-}
-
-/** Translate stable id → numeric index (for toolState-style persistence). */
-export function indexForTier<R>(tiers: readonly CapabilityTier<R>[], id: string): number {
-  return tiers.findIndex((t) => t.id === id);
-}

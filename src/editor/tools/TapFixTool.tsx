@@ -56,12 +56,6 @@ export function TapFixTool() {
   // Offset that nudges the chip menu back on-screen when the tap lands
   // near a viewport edge (computed in the layout effect below).
   const [clamp, setClamp] = useState({ dx: 0, dy: 0 });
-  // Reading the AI service versions here subscribes this component to
-  // their updates: when face detection or the subject mask finishes
-  // (possibly after the user already tapped), we re-render and the live
-  // re-classification below upgrades the chip set accordingly.
-  void subjectMask.state.version;
-  void faces.state.version;
 
   // Run a callback through runBusy, dismiss the chips, and commit
   // with the chosen label. Centralised because every action does the

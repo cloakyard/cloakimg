@@ -43,23 +43,23 @@ export const CompactToolNav = memo(function CompactToolNav({
           <button
             key={id}
             type="button"
-            className="editor-compact-tool"
+            className="editor-compact-tool air-press"
             aria-pressed={active}
             onClick={() => onSelect(id)}
           >
-            <Icon size={20} stroke={1.6} aria-hidden="true" />
+            <Icon size={18} stroke={1.6} aria-hidden="true" />
             <span>{label}</span>
           </button>
         );
       })}
       <button
         type="button"
-        className="editor-compact-tool"
+        className="editor-compact-tool air-press"
         onClick={onOpenSearch}
         aria-label="Open tools"
         aria-haspopup="dialog"
       >
-        <I.Grid2x2 size={20} stroke={1.6} aria-hidden="true" />
+        <I.Grid2x2 size={18} stroke={1.6} aria-hidden="true" />
         <span>Tools</span>
       </button>
     </nav>

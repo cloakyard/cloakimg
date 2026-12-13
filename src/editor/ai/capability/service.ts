@@ -56,17 +56,6 @@ export class CapabilityConsentError extends Error {
   }
 }
 
-/** Thrown when the caller's signal aborts mid-inference. Mirrors
- *  AiAbortError in the worker runtime so the existing abort-handling
- *  catch blocks (which already check `err.name === "AiAbortError"`)
- *  also work for capabilities. */
-export class CapabilityAbortError extends Error {
-  constructor() {
-    super("Capability inference aborted");
-    this.name = "AiAbortError";
-  }
-}
-
 /** Cache entry — kept by the service so capabilities don't all repeat
  *  the per-source / dim-drift dance. Capabilities with bespoke caching
  *  (e.g. segmentation's downsample cache) hang their extra cache off

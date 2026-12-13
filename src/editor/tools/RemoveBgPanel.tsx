@@ -678,8 +678,8 @@ function ChromaPanel({
         onChange={onPatchThreshold}
       />
       <PropRow label="Sample">
-        <div className="flex items-center gap-1.5">
-          <div className="air-segments min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="air-segments min-w-0 grow basis-20">
             <button
               type="button"
               onClick={onTogglePick}
@@ -691,7 +691,7 @@ function ChromaPanel({
             </button>
           </div>
           {bgSample && (
-            <>
+            <div className="flex items-center gap-1.5">
               <span
                 role="img"
                 aria-label={`Sampled background colour ${bgSample}`}
@@ -707,7 +707,7 @@ function ChromaPanel({
               >
                 <I.X size={16} aria-hidden="true" />
               </button>
-            </>
+            </div>
           )}
         </div>
       </PropRow>

@@ -105,7 +105,7 @@ export function ExportModal({ layout, settings, onPatch, onClose }: Props) {
       URL.revokeObjectURL(previewUrlRef.current);
       previewUrlRef.current = null;
     }
-    const off = renderCompositeCanvas(doc, layers, doc.width, doc.height, getFabricCanvas());
+    const off = renderCompositeCanvas(doc, doc.width, doc.height, getFabricCanvas());
     off.toBlob((b) => {
       if (cancelled || !b) return;
       objectUrl = URL.createObjectURL(b);
@@ -195,7 +195,7 @@ export function ExportModal({ layout, settings, onPatch, onClose }: Props) {
     setBusy(true);
     setExportError(null);
     try {
-      const result = await exportDoc(doc, layers, settings, toolState.meta, getFabricCanvas());
+      const result = await exportDoc(doc, settings, toolState.meta, getFabricCanvas());
 
       // Download and Share are distinct user intents. The primary
       // Download action must never invoke navigator.share: on Safari
@@ -217,7 +217,7 @@ export function ExportModal({ layout, settings, onPatch, onClose }: Props) {
     } finally {
       setBusy(false);
     }
-  }, [doc, getFabricCanvas, layers, onClose, settings, toolState.meta]);
+  }, [doc, getFabricCanvas, onClose, settings, toolState.meta]);
 
   return (
     <ModalFrame onClose={onClose} labelledBy="export-title" modalRef={modalRef}>

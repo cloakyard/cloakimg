@@ -18,29 +18,25 @@ import { useDetectFaces } from "./hook";
 export function DetectFaceConsentHost() {
   const faces = useDetectFaces();
 
-  const onAccept = useCallback(
-    (tierId: string) => {
-      // grant + immediate detection. The smart-action's
-      // waitForFaceResolution is already subscribed (set up when
-      // the original click hit the consent gate). Calling
-      // grantConsent flips the internal flag without changing
-      // status, then request() fires ensureFaceDetections, which
-      // transitions status `needs-consent → loading` directly.
-      // The wait helper observes loading → ready and resolves
-      // with the cached face list — no second click needed.
-      //
-      // If we instead called only grantConsent (and let it bounce
-      // through idle as the original implementation did), the
-      // wait would reject on idle BEFORE this follow-up request
-      // could land loading, and the smart action would silently
-      // exit. That regression is captured by the dev-server probe
-      // in scripts/probe-face-detect.mjs.
-      faces.grantConsent();
-      void faces.request().catch(() => undefined);
-      void tierId; // tier-id is informational today (single tier).
-    },
-    [faces],
-  );
+  const onAccept = useCallback(() => {
+    // grant + immediate detection. The smart-action's
+    // waitForFaceResolution is already subscribed (set up when
+    // the original click hit the consent gate). Calling
+    // grantConsent flips the internal flag without changing
+    // status, then request() fires ensureFaceDetections, which
+    // transitions status `needs-consent → loading` directly.
+    // The wait helper observes loading → ready and resolves
+    // with the cached face list — no second click needed.
+    //
+    // If we instead called only grantConsent (and let it bounce
+    // through idle as the original implementation did), the
+    // wait would reject on idle BEFORE this follow-up request
+    // could land loading, and the smart action would silently
+    // exit. That regression is captured by the dev-server probe
+    // in scripts/probe-face-detect.mjs.
+    faces.grantConsent();
+    void faces.request().catch(() => undefined);
+  }, [faces]);
 
   const onDismiss = useCallback(() => {
     faces.denyConsent();

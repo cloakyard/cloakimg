@@ -17,18 +17,14 @@ import { useDepth } from "./hook";
 export function DepthConsentHost() {
   const depth = useDepth();
 
-  const onAccept = useCallback(
-    (tierId: string) => {
-      // grant + immediate estimation: grantConsent clears the pending
-      // flags without changing status, then request() transitions
-      // needs-consent → loading directly, so any waitForDepthResolution
-      // subscribed during the modal resolves on the first ready.
-      depth.grantConsent();
-      void depth.request().catch(() => undefined);
-      void tierId;
-    },
-    [depth],
-  );
+  const onAccept = useCallback(() => {
+    // grant + immediate estimation: grantConsent clears the pending
+    // flags without changing status, then request() transitions
+    // needs-consent → loading directly, so any waitForDepthResolution
+    // subscribed during the modal resolves on the first ready.
+    depth.grantConsent();
+    void depth.request().catch(() => undefined);
+  }, [depth]);
 
   const onDismiss = useCallback(() => {
     depth.denyConsent();

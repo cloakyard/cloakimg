@@ -71,23 +71,8 @@ await new Promise((r) => setTimeout(r, 500));
 
 function countEmoji() {
   return page.evaluate(() => {
-    const win = window;
-    const fc = win.__cloakFabricCanvas || null;
-    // Fall back to walking all canvases looking for Fabric instances.
-    let scene = null;
-    if (!scene) {
-      // Use the DOM-side Fabric instance via __editorDebug — but we
-      // don't expose Fabric there. Count via DOM Layers panel rows
-      // labelled "Emoji" instead.
-      const text = document.body.textContent ?? "";
-      const matches = text.match(/\bEmoji\b/g) ?? [];
-      // Subtract 1 for the Emoji tool rail label and 1 for the panel
-      // header — leaving rows. Layer rows are inside LayersList; the
-      // panel header reads "Emoji" too. Easiest: probe via Fabric.
-      void fc;
-      return matches.length;
-    }
-    return 0;
+    // Compare the label count across edits. The panel and tool names stay fixed.
+    return (document.body.textContent?.match(/\bEmoji\b/g) ?? []).length;
   });
 }
 

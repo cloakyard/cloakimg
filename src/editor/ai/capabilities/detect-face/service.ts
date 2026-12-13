@@ -48,16 +48,6 @@ function markFaceConsented(): void {
   }
 }
 
-/** Drop the consented marker. Useful for QA / a future "reset AI
- *  permissions" affordance. Not surfaced today. */
-export function clearFaceConsent(): void {
-  try {
-    if (typeof localStorage !== "undefined") localStorage.removeItem(CONSENT_KEY);
-  } catch {
-    // Best-effort.
-  }
-}
-
 const service = new CapabilityService<FaceBox[]>({
   family: DETECT_FACE_FAMILY,
   // Same-origin asset: cache check is implicit via localStorage. Once

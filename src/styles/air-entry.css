@@ -40,16 +40,6 @@ body:has(.img-site) {
 .img-recovery main {
   flex: 1;
 }
-.img-skip {
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: var(--air-z-navigation);
-  transform: translateY(-160%);
-}
-.img-skip:focus {
-  transform: none;
-}
 .img-mobile-navigation {
   display: none;
 }
@@ -69,16 +59,14 @@ body:has(.img-site) {
 }
 .img-lede {
   max-width: 48ch;
-  margin: 24px 0 32px !important;
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: var(--air-ink-secondary);
+  margin-bottom: 0;
 }
 .img-entry {
   max-width: 40rem;
+  margin-top: var(--air-hero-gap);
 }
 .img-entry > button {
-  margin-top: 20px;
+  margin-top: var(--air-space-8);
 }
 .img-entry-note {
   font-size: var(--air-text-body);
@@ -255,11 +243,12 @@ body:has(.img-site) {
 .img-dropzone__copy strong {
   display: block;
   font-size: 1.125rem;
+  line-height: 1.4;
   font-weight: 500;
 }
 .img-dropzone__copy span {
   display: block;
-  margin-top: 8px;
+  margin-top: 4px;
   color: var(--air-ink-secondary);
 }
 .img-dropzone__actions {
@@ -341,7 +330,7 @@ body:has(.img-site) {
     pointer-events: auto;
   }
   .img-hero {
-    padding-block: 40px 32px;
+    padding-block: 32px;
   }
   .img-section {
     padding-block: 32px;
@@ -359,9 +348,6 @@ body:has(.img-site) {
   .img-hero {
     padding-top: 24px;
   }
-  .img-lede {
-    margin-block: 16px 24px !important;
-  }
 }
 
 .img-landscape,
@@ -370,7 +356,7 @@ body:has(.img-site) {
 }
 .img-landscape {
   inline-size: min(100%, 30rem);
-  margin: 28px auto 0;
+  margin: var(--air-hero-gap) auto 0;
   color: var(--air-light-cloakimg);
 }
 .img-landscape svg {
@@ -497,11 +483,11 @@ body:has(.img-site) {
     outline: 1px solid ButtonText;
   }
 }
-@container (min-width: 56rem) {
+@container (min-width: 52rem) {
   .img-hero {
     display: grid;
     grid-template: "copy art" auto "entry art" auto / minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0 clamp(40px, 6vw, 96px);
+    gap: var(--air-hero-gap) var(--air-space-48);
     align-items: center;
   }
   .img-hero-copy {
@@ -516,5 +502,36 @@ body:has(.img-site) {
     grid-area: entry;
     width: 100%;
     margin: 0;
+  }
+}
+
+/* In short landscape put file actions beside the promise, just like PDF. */
+@media (max-height: 500px) and (orientation: landscape) {
+  @container (min-width: 33.5rem) {
+    .img-hero {
+      display: grid;
+      grid-template: "copy entry" auto "art art" auto / minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--air-space-16);
+      padding-block: var(--air-space-24) var(--air-space-32);
+    }
+    .img-hero-copy {
+      grid-area: copy;
+    }
+    .img-entry {
+      grid-area: entry;
+      margin: 0;
+    }
+    .img-entry .air-file-drop {
+      padding: var(--air-space-16);
+    }
+    .img-dropzone__actions {
+      grid-column: 1 / -1;
+      gap: var(--air-space-8);
+    }
+    .img-landscape {
+      grid-area: art;
+      max-inline-size: 12rem;
+      margin: auto;
+    }
   }
 }

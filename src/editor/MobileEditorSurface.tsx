@@ -21,6 +21,7 @@ export function MobileEditorSurface({
   const [moveOpen, setMoveOpen] = useState(false);
   const panelOpen = activeTool !== "move" || moveOpen;
   const presence = useAirPresence(panelOpen, "panel");
+  const dock = useAirPresence(true, "dock");
   const shownTool = useRef(activeTool);
   if (panelOpen) shownTool.current = activeTool;
   const displayTool = shownTool.current;
@@ -32,8 +33,8 @@ export function MobileEditorSurface({
   const scrollRef = useRef<HTMLDivElement>(null);
   const [feedback, setFeedback] = useState<HTMLDivElement | null>(null);
   useLayoutEffect(() => {
-    if (scrollRef.current) scrollRef.current.scrollTop = 0;
-  }, [activeTool]);
+    if (panelOpen && scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [activeTool, panelOpen]);
 
   // setActiveTool awaits the pending bake while the stage and panel remain
   // mounted. Cancel uses the provider's tool-entry checkpoint on every layout.
@@ -99,7 +100,10 @@ export function MobileEditorSurface({
           >
             <div>
               <div ref={setFeedback} className="editor-tool-feedback" />
-              <div key={displayTool} className="flex flex-col gap-4 px-4 pt-3 pb-4">
+              <div
+                key={displayTool}
+                className="air-editor-switch flex flex-col gap-4 px-4 pt-3 pb-4"
+              >
                 <ToolControls toolId={displayTool} />
               </div>
               <LayersList />
@@ -107,7 +111,7 @@ export function MobileEditorSurface({
           </div>
         </div>
       )}
-      <div className="editor-mobile-dock">
+      <div ref={dock.ref} className="editor-mobile-dock air-editor-dock">
         <CompactToolNav
           activeTool={activeTool}
           onSelect={handleSelectTool}

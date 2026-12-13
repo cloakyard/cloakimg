@@ -3,11 +3,11 @@ import { DEFAULT_TOOL_STATE } from "../toolState";
 import {
   buildSinglePagePdf,
   calculateSheetLayout,
-  cropPosition,
+  clampCrop,
+  cropZoom,
   cutGuideSegments,
   findPaperPreset,
   largestCenteredCrop,
-  moveCrop,
   zoomCrop,
 } from "./idPhotoLayout";
 
@@ -64,22 +64,21 @@ describe("ID photo sheet layout", () => {
     expect(zoomed.w).toBeCloseTo(400);
     expect(zoomed.h).toBeCloseTo(400);
 
-    const moved = moveCrop(zoomed, 1200, 800, 1, 1);
+    const moved = clampCrop({ ...zoomed, x: 1200, y: 800 }, 1200, 800);
     expect(moved.x).toBeCloseTo(800);
     expect(moved.y).toBeCloseTo(400);
-    expect(cropPosition(moved, 1200, 800)).toEqual({ x: 1, y: 1 });
+    expect(cropZoom(moved, 1200, 800, 1)).toBeCloseTo(0.75);
   });
 
   it("moves horizontal and vertical framing independently after zooming", () => {
     const initial = largestCenteredCrop(1200, 800, 35 / 45);
-    const zoomed = zoomCrop(initial, 1200, 800, 35 / 45, 0.5);
-    const centered = moveCrop(zoomed, 1200, 800, 0.5, 0.5);
+    const centered = zoomCrop(initial, 1200, 800, 35 / 45, 0.5);
 
-    const horizontal = moveCrop(centered, 1200, 800, 1, 0.5);
+    const horizontal = clampCrop({ ...centered, x: 1200 }, 1200, 800);
     expect(horizontal.x).toBeCloseTo(1200 - horizontal.w);
     expect(horizontal.y).toBeCloseTo(centered.y);
 
-    const vertical = moveCrop(centered, 1200, 800, 0.5, 1);
+    const vertical = clampCrop({ ...centered, y: 800 }, 1200, 800);
     expect(vertical.x).toBeCloseTo(centered.x);
     expect(vertical.y).toBeCloseTo(800 - vertical.h);
   });

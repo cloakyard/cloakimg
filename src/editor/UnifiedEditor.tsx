@@ -213,7 +213,7 @@ function EditorShell() {
     <main
       {...drop.handlers}
       data-file-hover={drop.over ? "Release to replace image" : undefined}
-      className="editor-shell relative h-full w-full overflow-hidden font-sans text-text"
+      className="editor-shell air-safe-frame relative h-full w-full overflow-hidden font-sans text-text"
     >
       <h1 className="sr-only">CloakIMG editor</h1>
       <KeyboardShortcuts />
@@ -234,6 +234,7 @@ function EditorShell() {
         {loading && <LoadingBanner />}
         {busyLabel && <BusyOverlay label={busyLabel} />}
 
+        <TopBar onShowFileProps={() => setFilePropsOpen(true)} />
         <div className={`flex min-h-0 flex-1 ${isMobile && mode === "batch" ? "flex-col" : ""}`}>
           {isTablet && mode === "single" ? (
             <CompactToolNav
@@ -254,7 +255,6 @@ function EditorShell() {
           )}
 
           <div className="editor-stage-column flex min-h-0 min-w-0 flex-1 flex-col">
-            <TopBar onShowFileProps={() => setFilePropsOpen(true)} />
             {mode === "batch" ? (
               <BatchCanvas isMobile={isMobile} />
             ) : isMobile ? (

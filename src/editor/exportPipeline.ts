@@ -7,7 +7,7 @@
 // that's out of scope for the in-browser implementation today.
 
 import type { Canvas as FabricCanvas } from "fabric";
-import { createCanvas, type EditorDoc, type Layer } from "./doc";
+import { createCanvas, type EditorDoc } from "./doc";
 import { encodeModernCanvas } from "./exportCodec";
 import { filterAndInjectExif, type KeepRules } from "./tools/exifFilter";
 import { TRANSIENT_CLOAK_KINDS } from "./tools/penPath";
@@ -97,7 +97,6 @@ export function resolveExportDimensions(
 
 export async function exportDoc(
   doc: EditorDoc,
-  layers: Layer[],
   settings: ExportSettings,
   metaRules?: KeepRules,
   fabricCanvas?: FabricCanvas | null,
@@ -105,7 +104,7 @@ export async function exportDoc(
   const format = settingsToFormat(settings);
   const { width: outW, height: outH } = resolveExportDimensions(doc.width, doc.height, settings);
 
-  const out = renderCompositeCanvas(doc, layers, outW, outH, fabricCanvas);
+  const out = renderCompositeCanvas(doc, outW, outH, fabricCanvas);
   let blob = await encodeCanvas(out, format, settings.quality);
   // JPEG-only: optionally splice the source's EXIF (filtered per the
   // metadata panel toggles) into the freshly-encoded bytes.
@@ -126,7 +125,6 @@ export async function exportDoc(
  *  omitted so output actions can run while a tool is still active. */
 export function renderCompositeCanvas(
   doc: EditorDoc,
-  layers: Layer[],
   outW = doc.width,
   outH = doc.height,
   fabricCanvas?: FabricCanvas | null,
@@ -137,11 +135,6 @@ export function renderCompositeCanvas(
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(doc.working, 0, 0, out.width, out.height);
 
-  // All non-destructive layers (text, watermark, watermarkImage, draw)
-  // are now Fabric objects (Phases F2-B-1 through F2-B-4). The
-  // `layers` array is retained as a typed slot for future reuse but
-  // contributes nothing to the export bake.
-  void layers;
   const sx = out.width / doc.width;
   const sy = out.height / doc.height;
 

@@ -7,7 +7,6 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   ACTIVE_FAMILY,
   type BgQuality,
-  getActiveTiers,
   getInferenceLongEdge,
   getTierById,
   getTierByIndex,
@@ -122,6 +121,6 @@ describe("bgModels — tiersForLayout (the mobile/desktop filter)", () => {
     const b = tiersForLayout("desktop");
     expect(a).not.toBe(b);
     a.length = 0;
-    expect(getActiveTiers().length).toBeGreaterThan(0);
+    expect(ACTIVE_FAMILY.tiers.length).toBeGreaterThan(0);
   });
 });
