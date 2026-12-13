@@ -9,7 +9,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 const out = process.env.AIR_EVIDENCE_DIR || "/tmp/cloakimg-air-controls";
 await mkdir(out, { recursive: true });
 const results = [];
-for (const engine of ["chrome", "webkit"]) {
+for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chrome", "webkit"]) {
   const b =
     engine === "webkit"
       ? await webkit.launch()
@@ -59,6 +59,42 @@ for (const engine of ["chrome", "webkit"]) {
         assert.equal(await shape.evaluate((e) => getComputedStyle(e, "::after").width), "16px");
         await p.screenshot({ path: `${out}/${engine}-${width}-${theme}-shapes.png` });
         await choose("Watermark");
+        const mode = p.getByRole("radiogroup", { name: "Mode" });
+        const text = mode.getByRole("radio", { name: "Text" });
+        await text.focus();
+        await p.keyboard.press("ArrowRight");
+        assert(await mode.getByRole("radio", { name: "Image" }).isChecked());
+        await p.keyboard.press("ArrowLeft");
+        assert(await text.isChecked());
+        const selected = mode.locator("label:has(input:checked)");
+        assert.equal(await selected.evaluate((el) => getComputedStyle(el).outlineOffset), "3px");
+        const size = p.getByRole("spinbutton", { name: "Size" });
+        const boxHeight = width === 390 ? 44 : 32;
+        assert.equal((await size.boundingBox()).height, boxHeight);
+        if (engine !== "webkit") {
+          await p.emulateMedia({ forcedColors: "active" });
+          await size.focus();
+          const marker = await selected.evaluate((el) => {
+            const paint = getComputedStyle(el, "::after");
+            return [
+              paint.width,
+              paint.height,
+              paint.bottom,
+              paint.backgroundColor !== getComputedStyle(el).backgroundColor,
+            ];
+          });
+          assert.deepEqual(marker, ["16px", "2px", "0px", true]);
+          const track = p.getByRole("slider", { name: "Size" }).locator(".img-slider-track");
+          assert(
+            await track.evaluate(
+              (el) =>
+                getComputedStyle(el).backgroundColor !==
+                getComputedStyle(el.closest(".editor-properties, .editor-mobile-surface"))
+                  .backgroundColor,
+            ),
+          );
+          await p.emulateMedia({ forcedColors: "none" });
+        }
         const pos = p.getByRole("button", { name: "Top left", exact: true });
         await pos.click();
         assert.equal(await pos.getAttribute("aria-pressed"), "true");

@@ -35,6 +35,7 @@ const ROW_TYPES: Record<string, { Icon: typeof I.Type; label: string }> = {
 };
 
 const FILTERABLE_KINDS = new Set(["cloak:watermarkImage", "cloak:image"]);
+const layerAction = "air-icon-button air-button--quiet";
 
 export function LayersList() {
   const { getFabricCanvas, commit } = useEditor();
@@ -182,7 +183,7 @@ export function LayersList() {
   const ordered = rows.slice().reverse();
 
   return (
-    <div className="shrink-0 border-t border-border-soft px-4 pt-2.5 pb-4">
+    <div className="shrink-0 border-t border-border-soft px-(--air-space-16) pt-2.5 pb-(--air-space-16)">
       <button
         type="button"
         onClick={() => setCollapsed((c) => !c)}
@@ -282,24 +283,24 @@ function LayerRow({
           <Ic size={16} aria-hidden="true" />
           <span>{row.label}</span>
         </button>
-        <div className="img-layer-actions">
+        <div className="img-layer-actions" role="group" aria-label={row.label}>
           <button
             type="button"
-            className="air-button air-button--quiet air-icon-button img-control--compact"
+            className={layerAction}
             aria-label={`Raise ${row.label}`}
             disabled={!canRaise}
             onClick={() => onReorder(row.id, 1)}
           >
-            <I.ChevronUp size={16} />
+            <I.ChevronUp size={16} aria-hidden="true" />
           </button>
           <button
             type="button"
-            className="air-button air-button--quiet air-icon-button img-control--compact"
+            className={layerAction}
             aria-label={`Lower ${row.label}`}
             disabled={!canLower}
             onClick={() => onReorder(row.id, -1)}
           >
-            <I.ChevronDown size={16} />
+            <I.ChevronDown size={16} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -309,11 +310,13 @@ function LayerRow({
             }}
             aria-label={row.visible ? "Hide layer" : "Show layer"}
             title={row.visible ? "Hide layer" : "Show layer"}
-            className={`flex h-6 w-6 cursor-pointer items-center justify-center air-radius-control border-none bg-transparent p-0 hover:bg-border-soft pointer-coarse:h-8 pointer-coarse:w-8 ${
-              row.visible ? "text-text" : "text-text-muted opacity-50"
-            }`}
+            className={layerAction}
           >
-            {row.visible ? <I.Eye size={13} /> : <I.EyeOff size={13} />}
+            {row.visible ? (
+              <I.Eye size={16} aria-hidden="true" />
+            ) : (
+              <I.EyeOff size={16} aria-hidden="true" />
+            )}
           </button>
           {filterable && (
             <button
@@ -325,13 +328,9 @@ function LayerRow({
               aria-label={filtersOpen ? "Close layer filters" : "Open layer filters"}
               aria-expanded={filtersOpen}
               title="Filters"
-              className={`flex h-6 w-6 cursor-pointer items-center justify-center air-radius-control border-none p-0 pointer-coarse:h-8 pointer-coarse:w-8 ${
-                filtersOpen
-                  ? "bg-surface-soft text-text"
-                  : "bg-transparent text-text-muted hover:bg-border-soft"
-              }`}
+              className={filtersOpen ? "air-icon-button" : layerAction}
             >
-              <I.Wand size={12} />
+              <I.Wand size={16} aria-hidden="true" />
             </button>
           )}
           <button
@@ -342,9 +341,9 @@ function LayerRow({
             }}
             aria-label="Delete layer"
             title="Delete layer"
-            className="flex h-6 w-6 cursor-pointer items-center justify-center air-radius-control border-none bg-transparent p-0 text-text-muted hover:bg-border-soft hover:text-text pointer-coarse:h-8 pointer-coarse:w-8"
+            className={layerAction}
           >
-            <I.X size={11} />
+            <I.X size={16} aria-hidden="true" />
           </button>
         </div>
       </div>

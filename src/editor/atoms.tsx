@@ -33,11 +33,8 @@ export function PropRow({ label, value, valueInput, children }: PropRowProps) {
   return (
     <PropRowLabelContext.Provider value={labelId}>
       <div className="img-prop-row">
-        <div className="mb-2 flex items-start justify-between gap-2">
-          <span
-            id={labelId}
-            className="text-[0.8125rem] font-medium tracking-normal text-text-muted"
-          >
+        <div className="img-prop-heading">
+          <span id={labelId} className="air-label">
             {label}
           </span>
           {valueInput
@@ -86,6 +83,7 @@ export function NumericReadout({
   const propRowLabelId = useContext(PropRowLabelContext);
   return (
     <NumberField
+      precisionControl
       value={fromNormalized(normalized)}
       min={min ?? Math.min(fromNormalized(0), fromNormalized(1))}
       max={max ?? Math.max(fromNormalized(0), fromNormalized(1))}
@@ -127,6 +125,7 @@ export function SliderField({
       valueInput={
         readOnlyValue ? undefined : (
           <NumberField
+            precisionControl
             label={label}
             value={value}
             min={inputMin ?? min}
@@ -352,13 +351,13 @@ export function Slider({
       // and Material both ask for ≥44 pt. The visible rail stays the
       // same; only the wrapper's height grows so the thumb is easier
       // to grab without changing the panel layout density.
-      className={`relative flex h-8 items-center touch-none rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:h-11 ${onChange ? "cursor-pointer" : "cursor-default opacity-50"}`}
+      className={`img-slider relative flex items-center touch-none air-radius-control ${onChange ? "cursor-pointer" : "cursor-default opacity-50"}`}
       title={defaultValue !== undefined ? "Double-click to reset" : undefined}
     >
-      <div className="relative h-0.75 w-full rounded-sm bg-border-soft pointer-coarse:h-1">
+      <div className="img-slider-track relative w-full rounded-sm">
         <div
           ref={fillRef}
-          className={`absolute top-0 left-0 h-full rounded-sm ${
+          className={`img-slider-fill absolute top-0 left-0 h-full rounded-sm ${
             accent ? "bg-accent" : "bg-border"
           }`}
           style={{ width: `${value * 100}%` }}
@@ -367,7 +366,7 @@ export function Slider({
       {defaultValue === 0.5 && <span aria-hidden="true" className="img-slider-zero" />}
       <div
         ref={thumbRef}
-        className="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 rounded-full border-[1.5px] border-accent bg-surface pointer-coarse:h-5.5 pointer-coarse:w-5.5 pointer-coarse:border-2"
+        className="img-slider-thumb pointer-events-none absolute size-[14px] -translate-x-1/2 rounded-full border-[1.5px] border-accent bg-surface pointer-coarse:size-[22px] pointer-coarse:border-2"
         style={{
           left: `${value * 100}%`,
           boxShadow: "none",
@@ -388,9 +387,14 @@ export function Segment({ options, active, onChange, style }: SegmentProps) {
   const propRowLabelId = useContext(PropRowLabelContext);
   const name = useId();
   return (
-    <div role="radiogroup" aria-labelledby={propRowLabelId} className="img-segments" style={style}>
+    <div
+      role="radiogroup"
+      aria-labelledby={propRowLabelId}
+      className="air-segments img-segments"
+      style={style}
+    >
       {options.map((option, index) => (
-        <label key={option}>
+        <label key={option} className="air-segment">
           <input
             type="radio"
             name={name}
@@ -398,7 +402,7 @@ export function Segment({ options, active, onChange, style }: SegmentProps) {
             disabled={!onChange}
             onChange={() => onChange?.(index)}
           />
-          <span>{option}</span>
+          {option}
         </label>
       ))}
     </div>

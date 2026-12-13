@@ -472,8 +472,22 @@ html {
 .img-prop-row {
   min-width: 0;
 }
-.img-prop-row > div:first-child {
+.img-prop-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.img-prop-heading > .air-label {
+  margin: 0;
+}
+.img-prop-row:has(> .img-slider) .img-prop-heading {
+  margin-bottom: 4px;
+}
+.img-prop-heading .img-number {
+  margin-inline-start: auto;
 }
 .img-number {
   display: grid;
@@ -488,6 +502,14 @@ html {
 .img-number__row > .air-field {
   min-height: var(--air-control);
   text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.img-slider {
+  height: var(--air-control-compact);
+}
+.img-slider-track {
+  height: 3px;
+  background: var(--air-line-control);
 }
 .img-dimension .img-number__row,
 .img-colour-rgb .img-number__row {
@@ -507,64 +529,11 @@ html {
   background: var(--air-line-control);
   pointer-events: none;
 }
-.img-segments {
-  display: flex;
-  flex-wrap: wrap;
-  padding: 4px;
-  gap: 4px;
-  min-width: 0;
-  background: var(--air-surface-soft);
-  border: 1px solid var(--air-line);
-  border-radius: var(--air-radius-control);
-}
-.img-segments label {
-  position: relative;
+/* Wrap whole options before splitting a label at large text sizes. */
+.img-segments .air-segment {
   flex: 1 0 auto;
-  min-width: 0;
-  display: flex;
-  cursor: pointer;
-}
-.img-segments input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  cursor: inherit;
-}
-.img-segments span {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 32px;
-  padding: 6px 12px;
-  border-radius: var(--air-radius-chip);
-  font-size: var(--air-text-label);
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-  pointer-events: none;
-}
-.img-segments input:checked + span {
-  background: var(--air-surface);
-  color: var(--air-ink);
-}
-.img-segments input:checked + span::before {
-  content: "";
-  position: absolute;
-  left: 3px;
-  width: 2px;
-  height: 16px;
-  background: var(--air-accent);
-}
-.img-segments input:focus-visible + span {
-  outline: 2px solid var(--air-accent);
-  outline-offset: -2px;
-}
-.img-segments input:disabled + span {
-  opacity: 0.5;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 /* Dialog geometry is independent of editor layout; one 640px sheet boundary. */
@@ -690,21 +659,8 @@ html {
   }
 }
 @media (max-width: 768px), (pointer: coarse) {
-  .select-control--compact .select-control__trigger,
-  .img-segments span {
+  .select-control--compact .select-control__trigger {
     min-height: 44px;
-  }
-}
-@media (forced-colors: active) {
-  .img-segments input {
-    opacity: 1;
-    position: static;
-    width: 18px;
-    height: 18px;
-    margin: 12px;
-  }
-  .img-segments input:checked + span::before {
-    background: Highlight;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -916,6 +872,27 @@ html {
   }
 }
 
+@media (forced-colors: active) {
+  .img-rail-marker,
+  .editor-tool-option__marker,
+  .editor-compact-tool[aria-pressed="true"]::after,
+  .editor-adjust-parameter[aria-pressed="true"]::after,
+  .img-slider-fill {
+    background: Highlight;
+  }
+  .img-slider-track,
+  .img-slider-zero {
+    background: CanvasText;
+  }
+  .img-slider-thumb {
+    background: Canvas;
+    border-color: Highlight;
+  }
+  .img-sky-track {
+    border: 1px solid CanvasText;
+  }
+}
+
 .img-dimension {
   display: flex;
   flex-direction: column;
@@ -1001,12 +978,10 @@ html {
 }
 .img-layer-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-}
-.img-layer-actions button {
-  flex: none;
 }
 
 .air-segments.img-shape-grid {

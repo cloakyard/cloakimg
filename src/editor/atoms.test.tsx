@@ -1,5 +1,6 @@
 // Shared precision and choice control behavior.
 import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vite-plus/test";
 import {
   NumericReadout,
@@ -19,6 +20,21 @@ describe("Segment", () => {
     expect(screen.getByRole("radio", { name: "B" })).toBeChecked();
     fireEvent.click(screen.getByRole("radio", { name: "C" }));
     expect(onChange).toHaveBeenCalledWith(2);
+  });
+  it("uses one labelled Tab stop and native arrow navigation", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <PropRow label="Mode">
+        <Segment options={["Text", "Image"]} active={0} onChange={onChange} />
+      </PropRow>,
+    );
+    expect(screen.getByRole("radiogroup", { name: "Mode" })).toHaveClass("air-segments");
+    await user.tab();
+    expect(screen.getByRole("radio", { name: "Text" })).toHaveFocus();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByRole("radio", { name: "Image" })).toHaveFocus();
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(1);
   });
   it("keeps empty and read-only groups non-interactive", () => {
     const view = render(<Segment options={[]} active={0} />);
@@ -130,6 +146,7 @@ describe("SliderField", () => {
       />,
     );
     const input = screen.getByRole("spinbutton", { name: "Fine rotation" });
+    expect(input).toHaveAccessibleDescription("°");
     fireEvent.change(input, { target: { value: "60" } });
     fireEvent.keyDown(input, { key: "Enter" });
     expect(input).toHaveValue(60);

@@ -30,7 +30,7 @@ const results = [],
   requests = [];
 const sizes = JSON.parse(
   process.env.AIR_PROFILES ||
-    "[[390,844,16],[1024,768,16],[1440,900,16],[390,844,32],[1024,768,32],[1440,900,32]]",
+    "[[390,844,16],[1024,768,16],[1440,900,16],[320,568,32],[390,844,32],[1024,768,32],[1440,900,32]]",
 );
 const themes = (process.env.AIR_THEMES || "light,dark").split(",");
 try {
@@ -317,11 +317,44 @@ try {
               await panel.getByRole("switch").click();
               await shot("fill");
               break;
-            case "Place image":
+            case "Place image": {
               await browse();
               await panel.getByRole("button", { name: "To front", exact: true }).waitFor();
               await shot("image-selected");
+              // Desktop layers sit outside the tool scroller. Check the row itself
+              // so a clipped first action cannot pass just because the page fits.
+              const actions = page.locator(".img-layer-actions");
+              const misaligned = await actions.evaluate((row) => {
+                const bounds = row.getBoundingClientRect();
+                const minimum = matchMedia("(pointer: coarse)").matches ? 44 : 40;
+                return [...row.querySelectorAll("button")].flatMap((button) => {
+                  const rect = button.getBoundingClientRect();
+                  return rect.left < bounds.left - 1 ||
+                    rect.right > bounds.right + 1 ||
+                    rect.width < minimum ||
+                    rect.height < minimum
+                    ? [button.getAttribute("aria-label")]
+                    : [];
+                });
+              });
+              assert.equal(await actions.getByRole("button").count(), 5);
+              assert.deepEqual(misaligned, [], "Layer action bounds");
+              await actions.getByRole("button", { name: "Hide layer" }).click();
+              await actions.getByRole("button", { name: "Show layer" }).click();
+              await actions.getByRole("button", { name: "Open layer filters" }).click();
+              await shot("layer-filters");
+              await actions.getByRole("button", { name: "Close layer filters" }).click();
+              await browse();
+              await actions.nth(1).waitFor();
+              const selected = page.locator(".img-layer-row.is-selected");
+              await selected.getByRole("button", { name: "Lower Image" }).click();
+              assert.ok(await selected.getByRole("button", { name: "Lower Image" }).isDisabled());
+              await selected.getByRole("button", { name: "Raise Image" }).click();
+              assert.ok(await selected.getByRole("button", { name: "Raise Image" }).isDisabled());
+              await selected.getByRole("button", { name: "Delete layer" }).click();
+              assert.equal(await actions.count(), 1);
               break;
+            }
             case "Color picker":
               await button("Re-extract palette");
               await shot("palette");
