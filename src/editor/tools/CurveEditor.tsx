@@ -81,7 +81,6 @@ export function CurveEditor({ curve, onChange, fit = false }: Props) {
     // historyVersion isn't read in the body, but it's the trigger:
     // the working canvas reference is stable across commits while
     // its bitmap mutates in place, so the dep is what flags "redraw".
-    void historyVersion;
     const working = doc?.working;
     if (!working) {
       setHist(null);

@@ -972,8 +972,7 @@ for (const viewport of viewports) {
     fullPage: false,
   });
 
-  const openEditor = await page.waitForSelector("button", { timeout: 10000 });
-  void openEditor;
+  await page.waitForSelector("button", { timeout: 10000 });
   await page.evaluate(() => {
     Array.from(document.querySelectorAll("button"))
       .find((button) => button.textContent?.trim().startsWith("Open editor"))

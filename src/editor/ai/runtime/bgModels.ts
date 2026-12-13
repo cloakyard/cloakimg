@@ -13,7 +13,7 @@
 // buffer ceiling lifts, briaai/RMBG-2.0 if the gating is removed) is
 // a single edit + a re-test.
 //
-// UI components import only the *capability* surface — `getActiveTiers`,
+// UI components import only the *capability* surface — `ACTIVE_FAMILY.tiers`,
 // `getTierById`, `tiersForLayout`. They never see "ISNet" or "fp16";
 // they read tier objects with `id`, `label`, `mb`, `strength`,
 // `tradeoff`, etc. The runtime imports `getTierById(quality)` to get
@@ -150,11 +150,6 @@ const ISNET: BgModelFamily = {
 export const ACTIVE_FAMILY: BgModelFamily = ISNET;
 
 // ————— Public selectors. UI imports these. —————
-
-/** All tiers for the active family in stable small → large order. */
-export function getActiveTiers(): readonly BgModelTier[] {
-  return ACTIVE_FAMILY.tiers;
-}
 
 /** Tiers visible at this layout. The mobile filter drops the
  *  `desktopAndTabletOnly` tier so phones don't see a download size

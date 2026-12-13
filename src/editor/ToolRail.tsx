@@ -24,7 +24,7 @@ export const ToolRail = memo(function ToolRail({ activeTool, onSelect, onOpenSea
             render={
               <button
                 type="button"
-                className="img-rail-search"
+                className="img-rail-search air-press"
                 onClick={onOpenSearch}
                 aria-label="Search tools"
                 aria-keyshortcuts="Meta+K Control+K"
@@ -50,7 +50,7 @@ export const ToolRail = memo(function ToolRail({ activeTool, onSelect, onOpenSea
                       <button
                         ref={isActive ? active : undefined}
                         type="button"
-                        className="img-rail-tool"
+                        className="img-rail-tool air-press"
                         onClick={() => onSelect(tool.id)}
                         aria-label={tool.name}
                         aria-pressed={isActive}

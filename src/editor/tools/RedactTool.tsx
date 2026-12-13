@@ -136,10 +136,6 @@ export function RedactTool() {
         if (detected && detected.length > 0) {
           paintFaceBoxes(ctx, t, detected, toolState.faceConfidence);
         }
-        // The faceVersion subscription is here so re-renders fire on
-        // detection completion / invalidation; the body doesn't need
-        // the literal value.
-        void faceVersion;
       }
       if (isBrush) {
         if (stamps.length === 0) return;

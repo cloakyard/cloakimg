@@ -38,11 +38,6 @@ export function SpotHealTool() {
   // hover the canvas. Auto-fades after the user stops adjusting.
   const [sliderPreview, setSliderPreview] = useState(false);
   useEffect(() => {
-    // Read the values so the lint sees this effect actually depends on
-    // them — the body uses them only as a re-trigger; the live values
-    // themselves get picked up by paintOverlay on the next render.
-    void toolState.brushSize;
-    void toolState.feather;
     setSliderPreview(true);
     const id = window.setTimeout(() => setSliderPreview(false), SLIDER_PREVIEW_MS);
     return () => window.clearTimeout(id);

@@ -449,7 +449,6 @@ export function EditorProvider({
   // the user can recover from the landing page even if the editor
   // never reached its first commit.
   useEffect(() => {
-    void historyVersion;
     if (!doc) return;
     const handle = window.setTimeout(() => {
       const fc = fabricCanvasRef.current;

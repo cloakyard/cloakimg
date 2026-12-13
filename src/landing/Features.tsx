@@ -168,7 +168,7 @@ export function Features() {
             Prepare a passport or visa photo, choose an authority size and arrange exact 300-DPI
             copies on photo or office paper. Download a PDF or print with cut guides.
           </p>
-          <a className="air-button air-button--quiet" href="#workbench">
+          <a className="air-button air-button--quiet" href="#workbench" data-air-arrow="right">
             Prepare an ID photo <I.ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>

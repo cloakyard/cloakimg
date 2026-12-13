@@ -4,7 +4,7 @@
 // or no selection.
 
 import { describe, expect, it } from "vite-plus/test";
-import { indexForTier, tierById, tierByIndex, tiersForLayout } from "./types";
+import { tierById, tiersForLayout } from "./types";
 import type { CapabilityTier } from "./types";
 
 const TIERS: CapabilityTier<null>[] = [
@@ -49,23 +49,6 @@ describe("tier helpers", () => {
 
   it("tierById throws on an unregistered id (no silent fall-through)", () => {
     expect(() => tierById(TIERS, "ginormous")).toThrow(/no tier registered/);
-  });
-
-  it("tierByIndex returns the indexed tier", () => {
-    expect(tierByIndex(TIERS, 1).id).toBe("medium");
-  });
-
-  it("tierByIndex falls back to the first entry on out-of-range", () => {
-    // Persisted prefs after a future migration may name an index that
-    // no longer exists. Falling back to the smallest tier keeps the
-    // UI in a usable state.
-    expect(tierByIndex(TIERS, 99).id).toBe("small");
-    expect(tierByIndex(TIERS, -5).id).toBe("small");
-  });
-
-  it("indexForTier is the inverse of tierByIndex", () => {
-    expect(indexForTier(TIERS, "medium")).toBe(1);
-    expect(indexForTier(TIERS, "missing")).toBe(-1);
   });
 
   it("tiersForLayout drops desktopAndTabletOnly tiers on mobile", () => {

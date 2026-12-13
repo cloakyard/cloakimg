@@ -131,11 +131,7 @@ describe("runtime — worker readiness handshake (cold path)", () => {
   });
 
   it("rejects every pending call when the worker self-errors before ready", async () => {
-    const { runAi, AiAbortError } = await import("./runtime").then(async (m) => {
-      const types = await import("./types");
-      return { ...m, AiAbortError: types.AiAbortError };
-    });
-    void AiAbortError;
+    const { runAi } = await import("./runtime");
     const promise = runAi(
       { kind: "segment", bitmap: withFakeBitmap(), model: "x", dtype: "fp16", device: "auto" },
       { transfer: [] },

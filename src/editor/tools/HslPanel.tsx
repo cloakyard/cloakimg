@@ -15,7 +15,6 @@ import { AiSectionHeader } from "../ai/ui/AiSectionHeader";
 import {
   bakeHsl,
   HSL_BAND_CENTERS,
-  HSL_BAND_COUNT,
   HSL_BAND_NAMES,
   hslIdentity,
   type HslParams,
@@ -235,8 +234,6 @@ function bandIsDirty(
     Math.abs((ts.hslLum[i] ?? 0.5) - 0.5) > 1e-3
   );
 }
-
-void HSL_BAND_COUNT;
 
 function fmtSigned(n: number, digits: number): string {
   const r = digits > 0 ? n.toFixed(digits) : Math.round(n).toString();

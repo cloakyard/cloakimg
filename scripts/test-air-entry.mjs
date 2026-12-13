@@ -63,7 +63,7 @@ async function geometry(state) {
     while (walker.nextNode()) {
       const node = walker.currentNode;
       if (!node.textContent.trim() || !node.parentElement.checkVisibility()) continue;
-      if (node.parentElement.closest(".img-skip")) continue;
+      if (node.parentElement.closest(".air-page-skip")) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const rect of range.getClientRects()) {

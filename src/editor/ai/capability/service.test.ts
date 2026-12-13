@@ -20,7 +20,8 @@
 // and respects the abort signal + onProgress callback.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { CapabilityAbortError, CapabilityConsentError, CapabilityService } from "./service";
+import { AiAbortError } from "../runtime/types";
+import { CapabilityConsentError, CapabilityService } from "./service";
 import type { CapabilityFamily, CapabilityState, CapabilityTier } from "./types";
 
 interface StubResult {
@@ -431,7 +432,7 @@ describe("CapabilityService — error paths", () => {
     const source = makeCanvas();
     await expect(
       service.run(source, TIER_SMALL, async () => {
-        throw new CapabilityAbortError();
+        throw new AiAbortError();
       }),
     ).rejects.toThrow(/aborted/);
     // Aborted intentionally does NOT flip state to "error" — the cancel
@@ -457,7 +458,7 @@ describe("CapabilityService — cancel + watchdog", () => {
     const runner = (args: { signal: AbortSignal }): Promise<StubResult> => {
       sig.current = args.signal;
       return new Promise<StubResult>((_, reject) => {
-        args.signal.addEventListener("abort", () => reject(new CapabilityAbortError()));
+        args.signal.addEventListener("abort", () => reject(new AiAbortError()));
       });
     };
 
@@ -479,7 +480,7 @@ describe("CapabilityService — cancel + watchdog", () => {
     const runner = (args: { signal: AbortSignal }): Promise<StubResult> => {
       sig.current = args.signal;
       return new Promise<StubResult>((_, reject) => {
-        args.signal.addEventListener("abort", () => reject(new CapabilityAbortError()));
+        args.signal.addEventListener("abort", () => reject(new AiAbortError()));
       });
     };
 

@@ -5,32 +5,23 @@
 @theme inline {
   --color-surface: var(--air-surface);
   --color-surface-soft: var(--air-surface-soft);
-  --color-surface-hover: var(--air-surface-hover);
-  --color-surface-glass: var(--air-surface);
-  --color-surface-card: var(--air-surface);
   --color-page-bg: var(--air-page);
   --color-border: var(--air-line);
   --color-border-soft: var(--air-line);
   --color-text: var(--air-ink);
   --color-text-muted: var(--air-ink-muted);
-  --color-dark-text-muted: var(--air-ink-muted);
   --color-canvas-bg: var(--air-surface-soft);
-  --color-checker-a: var(--air-checker-a);
-  --color-checker-b: var(--air-checker-b);
   --color-accent: var(--air-accent);
   --color-action: var(--air-action);
   --color-danger: var(--air-danger);
-  --color-warning: var(--air-warning);
   --color-success: var(--air-success);
   --font-sans: var(--air-font);
-  --font-serif: var(--air-font);
   --font-mono: var(--air-font-mono);
   --radius-sm: var(--air-radius-chip);
   --radius-md: var(--air-radius-control);
   --radius-lg: var(--air-radius-control);
   --radius-xl: var(--air-radius-menu);
   --radius-2xl: var(--air-radius-panel);
-  --radius-3xl: var(--air-radius-dialog);
 }
 *,
 *::before,
@@ -85,10 +76,6 @@ label[for] {
   outline: 2px solid var(--air-accent);
   outline-offset: 3px;
   transition: none;
-}
-.transition-colors {
-  transition-duration: var(--air-motion-hover);
-  transition-timing-function: var(--air-ease-out);
 }
 .t-eyebrow,
 .t-section-label {

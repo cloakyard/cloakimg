@@ -116,7 +116,7 @@ function ToolSearchBody({
 
   return (
     <>
-      <div className="cloak-dialog__header">
+      <div className="cloak-dialog__header editor-tool-heading">
         <div className="min-w-0">
           <h2 id="tool-search-title" className="cloak-dialog__title">
             Find a tool
@@ -228,7 +228,7 @@ function ToolSearchBody({
                       data-tool-index={index}
                       onPointerEnter={() => onActive(index)}
                       onClick={() => choose(tool.id)}
-                      className="editor-tool-option"
+                      className="editor-tool-option air-press"
                     >
                       <span aria-hidden="true" className={active ? "text-text" : "text-text-muted"}>
                         <Icon size={16} />
@@ -246,7 +246,7 @@ function ToolSearchBody({
         )}
       </div>
 
-      <div className="cloak-dialog__footer hidden items-center justify-between px-4 py-2.5 sm:flex">
+      <div className="cloak-dialog__footer editor-tool-hints">
         <span className="tabular-nums text-[0.8125rem] tracking-normal text-text-muted">
           ↑↓ Navigate
         </span>

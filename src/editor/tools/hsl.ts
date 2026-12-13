@@ -25,7 +25,7 @@ export const HSL_BAND_NAMES = [
  *  Red's 360° (= 0°) for hues 300..360. */
 export const HSL_BAND_CENTERS = [0, 30, 60, 120, 180, 210, 270, 300] as const;
 
-export const HSL_BAND_COUNT = HSL_BAND_NAMES.length;
+const HSL_BAND_COUNT = HSL_BAND_NAMES.length;
 
 export interface HslParams {
   /** Per-band hue offset in 0..1; 0.5 = no shift. ±0.5 → ±60° shift. */

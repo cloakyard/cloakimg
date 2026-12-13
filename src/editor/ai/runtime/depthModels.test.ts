@@ -3,16 +3,11 @@
 // modal depend on, mirroring the guarantees bgModels relies on.
 
 import { describe, expect, it } from "vite-plus/test";
-import {
-  ACTIVE_DEPTH_FAMILY,
-  getDepthInferenceLongEdge,
-  getDepthTierById,
-  getDepthTiers,
-} from "./depthModels";
+import { ACTIVE_DEPTH_FAMILY, getDepthInferenceLongEdge, bytesForDepthModel } from "./depthModels";
 
 describe("depth model registry", () => {
   it("exposes at least one tier, ordered small → large by bytes", () => {
-    const tiers = getDepthTiers();
+    const tiers = ACTIVE_DEPTH_FAMILY.tiers;
     expect(tiers.length).toBeGreaterThan(0);
     for (let i = 1; i < tiers.length; i++) {
       expect(tiers[i]!.bytes).toBeGreaterThan(tiers[i - 1]!.bytes);
@@ -20,7 +15,7 @@ describe("depth model registry", () => {
   });
 
   it("each tier's bytes match mb * 1024 * 1024", () => {
-    for (const t of getDepthTiers()) {
+    for (const t of ACTIVE_DEPTH_FAMILY.tiers) {
       expect(t.bytes).toBe(t.mb * 1024 * 1024);
     }
   });
@@ -32,27 +27,27 @@ describe("depth model registry", () => {
   });
 
   it("every tier carries an HF repo + dtype the worker can drive", () => {
-    for (const t of getDepthTiers()) {
+    for (const t of ACTIVE_DEPTH_FAMILY.tiers) {
       expect(t.repo).toMatch(/\S/);
       expect(t.dtype).toMatch(/\S/);
     }
   });
 
   it("tier ids are unique", () => {
-    const ids = getDepthTiers().map((t) => t.id);
+    const ids = ACTIVE_DEPTH_FAMILY.tiers.map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("exactly one tier is marked recommended", () => {
-    const recommended = getDepthTiers().filter((t) => t.recommended);
+    const recommended = ACTIVE_DEPTH_FAMILY.tiers.filter((t) => t.recommended);
     expect(recommended).toHaveLength(1);
   });
 
-  it("getDepthTierById resolves a known id and throws on an unknown one", () => {
-    const first = getDepthTiers()[0]!;
-    expect(getDepthTierById(first.id)).toBe(first);
-    // @ts-expect-error — exercising the runtime guard with a bad id.
-    expect(() => getDepthTierById("nope")).toThrow();
+  it("uses the registered size for download progress and zero for unknown models", () => {
+    for (const tier of ACTIVE_DEPTH_FAMILY.tiers) {
+      expect(bytesForDepthModel(tier.repo, tier.dtype)).toBe(tier.bytes);
+    }
+    expect(bytesForDepthModel("missing", "q8")).toBe(0);
   });
 
   it("inference long-edge is a positive number", () => {

@@ -481,7 +481,7 @@ export function IdPhotoPanel() {
     if (layout.copies === 0) {
       throw new Error("That photo is larger than the selected paper. Choose a larger paper size.");
     }
-    const source = renderCompositeCanvas(doc, layers, doc.width, doc.height, getFabricCanvas());
+    const source = renderCompositeCanvas(doc, doc.width, doc.height, getFabricCanvas());
     return renderIdPhotoSheet(source, crop, layout, toolState.idPhotoCutLines);
   }, [crop, doc, getFabricCanvas, layers, layout, toolState.idPhotoCutLines]);
 

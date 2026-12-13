@@ -19,7 +19,7 @@
 
 /** Stable tier id — `relightQuality`-style index contracts could key off
  *  this later. Today depth ships two tiers; "fast" is the default. */
-export type DepthQuality = "fast" | "better";
+type DepthQuality = "fast" | "better";
 
 export interface DepthModelTier {
   id: DepthQuality;
@@ -85,16 +85,6 @@ const DEPTH_ANYTHING_V2_SMALL: DepthModelFamily = {
 
 /** The family the editor ships today. */
 export const ACTIVE_DEPTH_FAMILY: DepthModelFamily = DEPTH_ANYTHING_V2_SMALL;
-
-export function getDepthTiers(): readonly DepthModelTier[] {
-  return ACTIVE_DEPTH_FAMILY.tiers;
-}
-
-export function getDepthTierById(id: DepthQuality): DepthModelTier {
-  const tier = ACTIVE_DEPTH_FAMILY.tiers.find((t) => t.id === id);
-  if (!tier) throw new Error(`depthModels: no tier registered for id "${id}"`);
-  return tier;
-}
 
 /** Expected download bytes for a (repo, dtype) pair — feeds the
  *  progress aggregator's denominator so a tiny config file completing

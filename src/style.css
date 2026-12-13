@@ -10,7 +10,6 @@
   min-height: 0;
   height: 0;
   container-type: size;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
   background: var(--air-surface-soft);
 }
 .editor-topbar {
@@ -19,14 +18,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  padding: 8px 16px;
+  padding: 4px 16px;
   background: var(--air-surface-soft);
-  min-height: 72px;
+  min-height: var(--air-editor-header);
   container-type: inline-size;
 }
-.editor-topbar[data-compact="true"] {
-  gap: 4px;
-  padding-inline: 12px;
+.editor-topbar[data-compact="false"] {
+  border-bottom: 1px solid var(--air-line);
+  background: var(--air-surface);
 }
 .editor-topbar > :not(.editor-topbar__file) {
   flex-shrink: 0;
@@ -39,11 +38,6 @@
   justify-content: flex-end;
   gap: 4px;
   margin-left: auto;
-  padding: 3px;
-  border: 1px solid var(--air-line);
-  border-radius: var(--air-radius-panel);
-  background: var(--air-surface);
-  box-shadow: var(--air-shadow-panel);
 }
 .editor-topbar[data-compact="true"] .logo-wordmark,
 .editor-topbar[data-compact="true"] .editor-topbar__dimensions {
@@ -52,13 +46,6 @@
 .editor-topbar[data-compact="true"] .editor-topbar__file {
   max-width: none;
   padding-inline: 4px;
-}
-.editor-topbar[data-compact="true"] .editor-topbar__actions {
-  gap: 4px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
 }
 .editor-topbar[data-compact="true"] .editor-topbar__export {
   min-width: 44px;
@@ -86,10 +73,10 @@
 .editor-zoom {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--air-line);
-  border-radius: var(--air-radius-control);
+  gap: 2px;
+}
+.editor-topbar[data-compact="true"] .editor-topbar__brand {
+  justify-content: center;
 }
 .editor-topbar__brand .logo-wordmark {
   display: none;
@@ -122,6 +109,35 @@
 .editor-tool-search-wrap {
   flex: none;
   padding: 16px 24px;
+}
+/* Reserve room for results when a phone is sideways or the keyboard is open. */
+@media (max-height: 500px) {
+  .cloak-dialog__header.editor-tool-heading {
+    align-items: center;
+    padding: 8px 16px;
+  }
+  .editor-tool-heading > :first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .editor-tool-heading .cloak-dialog__title {
+    margin: 0;
+    font-size: var(--air-text-body);
+  }
+  .editor-tool-search-wrap {
+    padding: 8px 16px;
+  }
+}
+.cloak-dialog__footer.editor-tool-hints {
+  display: none;
+}
+@media (width > 640px) and (height > 500px) and (pointer: fine) {
+  .cloak-dialog__footer.editor-tool-hints {
+    display: flex;
+    justify-content: space-between;
+  }
 }
 .editor-tool-option {
   display: grid;
@@ -197,14 +213,14 @@
   border-bottom: 1px solid var(--air-line);
 }
 .editor-mobile-title {
-  flex: 1 1 6rem;
+  flex: 1 1 0;
   min-width: 0;
   margin: 0;
-  font-size: var(--air-text-body);
-  font-weight: 500;
-  overflow-wrap: normal;
+  font: 500 var(--air-text-body)/1.25 var(--air-font);
+  overflow-wrap: anywhere;
 }
 .editor-mobile-dock {
+  container-type: inline-size;
   grid-row: 3;
   min-width: 0;
   position: relative;
@@ -212,10 +228,11 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 .editor-compact-nav {
-  display: flex;
-  gap: 4px;
-  padding: 4px 8px;
-  overflow-x: auto;
+  display: grid;
+  /* Let longer labels borrow room from shorter neighbours in landscape. */
+  grid-template-columns: repeat(6, minmax(max-content, 1fr));
+  min-height: 65px;
+  padding: 3px 6px;
   border-top: 1px solid var(--air-line);
   background: var(--air-surface);
 }
@@ -226,14 +243,13 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  gap: 4px;
+  gap: 3px;
   min-width: 44px;
   min-height: 56px;
-  padding: 8px 4px;
+  padding: 2px;
   border: 0;
   border-radius: var(--air-radius-control);
-  font-size: var(--air-text-meta);
-  line-height: 1.5;
+  font: 500 var(--air-text-meta)/1.25 var(--air-font);
   color: var(--air-ink-secondary);
   background: transparent;
   cursor: pointer;
@@ -253,7 +269,14 @@
   height: 2px;
   background: var(--air-accent);
 }
+/* Two rows keep the tool chooser visible at large text sizes. */
+@container (width < 16.5rem) {
+  .editor-mobile-dock .editor-compact-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 .editor-compact-nav--rail {
+  display: flex;
   width: max(64px, 4rem);
   flex: none;
   flex-direction: column;
@@ -354,7 +377,7 @@
   min-height: 64px;
 }
 .editor-properties[data-compact="true"] .editor-properties__heading {
-  flex-basis: 6rem;
+  flex-basis: 0;
   min-width: 0;
 }
 .editor-properties[data-compact="true"] .editor-properties__heading h2 {
@@ -872,11 +895,12 @@ html {
   cursor: pointer;
 }
 .img-rail-tool[aria-pressed="true"] {
+  background: var(--air-surface-soft);
   color: var(--air-ink);
 }
 .img-rail-marker {
   position: absolute;
-  left: -12px;
+  left: 0;
   width: 2px;
   height: 16px;
   background: var(--air-accent);
@@ -989,9 +1013,23 @@ html {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
 }
+.img-prop-row:has(> .img-position-grid) {
+  container-type: inline-size;
+}
 .air-segments.img-position-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.img-position-grid > button {
+  padding-inline: 4px;
+  white-space: normal;
+}
+/* When three columns cannot fit “Bottom”, keep the anchors in reading order. */
+@container (width < 10rem) {
+  .air-segments.img-position-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .img-colour-bands {
@@ -1085,17 +1123,13 @@ html {
   gap: 8px;
 }
 
-.img-position-grid > button {
-  padding-inline: 4px;
-  white-space: normal;
-}
 .img-action-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
 }
 
 /* A wide, short phone has room beside the photo, but not beneath it. */
-@media (min-width: 640px) and (max-height: 500px) {
+@media (min-width: 536px) and (max-height: 500px) {
   .editor-shell .editor-mobile-stage-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(288px, 42%);
@@ -1109,6 +1143,7 @@ html {
     grid-column: 1 / -1;
   }
   .editor-mobile-surface {
+    --editor-panel-offset: translateX(12px);
     grid-column: 2;
     grid-row: 1;
     height: auto;

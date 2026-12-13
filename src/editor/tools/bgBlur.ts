@@ -116,7 +116,7 @@ export function bakeBgBlur(
       blurred = bakeLensBlur(src, radius);
       break;
     case "tilt-shift":
-      blurred = bakeTiltShift(src, radius, mask, scope);
+      blurred = bakeTiltShift(src, radius, mask);
       break;
     default:
       blurred = bakeGaussian(src, radius);
@@ -300,7 +300,6 @@ function bakeTiltShift(
   src: HTMLCanvasElement,
   radius: number,
   mask: HTMLCanvasElement | null,
-  scope: MaskScope,
 ): HTMLCanvasElement {
   const out = acquireCanvas(src.width, src.height);
   const ctx = out.getContext("2d");
@@ -363,9 +362,6 @@ function bakeTiltShift(
     ctx.drawImage(sharp, 0, 0);
   }
   releaseCanvas(sharp);
-  // Tilt-shift inherently composes against the focus band — scope is
-  // recorded but doesn't change the output. Avoid an unused-var lint.
-  void scope;
   return out;
 }
 
