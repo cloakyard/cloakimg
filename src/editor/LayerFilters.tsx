@@ -129,13 +129,13 @@ export function LayerFilters({ image }: Props) {
         on={state.sepia}
         onChange={(on) => apply({ ...state, sepia: on })}
       />
-      <div className="flex gap-1.5">
-        <button type="button" className="air-button img-control--compact flex-1" onClick={reset}>
+      <div className="flex flex-wrap gap-1.5">
+        <button type="button" className="air-button img-control--compact flex-auto" onClick={reset}>
           Reset
         </button>
         <button
           type="button"
-          className="air-button air-button--primary img-control--compact flex-1"
+          className="air-button air-button--primary img-control--compact flex-auto"
           onClick={onCommit}
         >
           Commit
