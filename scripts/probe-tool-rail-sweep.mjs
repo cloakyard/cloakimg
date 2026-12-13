@@ -19,9 +19,10 @@ const ROOT = resolve(__dirname, "..");
 const chromePath =
   process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const baseUrl = process.env.BASE_URL || "http://localhost:5173";
-const TEST_JPG = resolve(ROOT, "test-fixtures/00554.jpg");
+const localPhoto = resolve(ROOT, "test-fixtures/00554.jpg");
+const fixture = existsSync(localPhoto) ? localPhoto : resolve(__dirname, "fixtures/orange.webp");
 
-if (!existsSync(chromePath) || !existsSync(TEST_JPG)) {
+if (!existsSync(chromePath) || !existsSync(fixture)) {
   console.error("Chrome or test fixture missing");
   process.exit(1);
 }
@@ -70,6 +71,11 @@ const page = await browser.newPage();
 const pageErrors = [];
 page.on("pageerror", (err) => pageErrors.push({ message: err.message, stack: err.stack }));
 const consoleErrors = [];
+const modelRequests = [];
+page.on("request", (request) => {
+  if (/huggingface|models\/.*\.(onnx|tflite)/.test(request.url()))
+    modelRequests.push(request.url());
+});
 page.on("console", (msg) => {
   if (msg.type() === "error") consoleErrors.push(msg.text());
 });
@@ -88,7 +94,7 @@ await page.waitForSelector('input[type="file"]', { timeout: 10000 });
 const fileInputs = await page.$$('input[type="file"]');
 const modalInput = fileInputs.at(-1);
 if (!modalInput) throw new Error("Modal file input missing");
-await modalInput.uploadFile(TEST_JPG);
+await modalInput.uploadFile(fixture);
 await page.waitForFunction(
   () =>
     Array.from(document.querySelectorAll("button")).some((b) =>
@@ -121,13 +127,41 @@ for (const label of TOOLS) {
     fails++;
     continue;
   }
-  await new Promise((r) => setTimeout(r, 250));
-  // Spot-check no React render crash blanked the page, the requested
-  // rail item became active, and a passive tool visit did not open a
-  // consent/confirmation dialog behind the user's back.
+  // Crop and frame may finish an asynchronous canvas operation before
+  // switching. Wait for the actual inspector, including its lazy controls.
+  await page.waitForFunction(
+    (name) => {
+      const selected = document.querySelector('.editor-toolrail [aria-pressed="true"]');
+      return (
+        selected?.getAttribute("aria-label")?.toLowerCase().startsWith(name.toLowerCase()) &&
+        !document.querySelector("[data-tool-panel-loading]") &&
+        document.querySelector(".editor-properties .air-scroll")
+      );
+    },
+    { timeout: 15000 },
+    label,
+  );
+  // A fresh profile requires first-use consent for depth and subject
+  // masking. Decline both and verify that no model was requested.
+  const prompt =
+    label === "Relight"
+      ? "cloak-capability-consent-title"
+      : label === "Portrait blur"
+        ? "cloak-mask-consent-title"
+        : null;
+  if (prompt) {
+    const dialog = `[role="dialog"][aria-labelledby="${prompt}"]`;
+    await page.locator(dialog + " button::-p-text(Not now)").click();
+    await page.waitForSelector(dialog, { hidden: true });
+  }
+  // Unexpected dialogs must still fail the sweep.
   const state = await page.evaluate((l) => {
     const norm = (s) => (s ?? "").toLowerCase();
     const isVisible = (element) => {
+      // The visible select trigger owns the touch target. Native form and
+      // autofill mirrors are outside both the accessibility tree and Tab order.
+      if (element.matches('.select-control :is(input, select)[aria-hidden="true"][tabindex="-1"]'))
+        return false;
       const rect = element.getBoundingClientRect();
       const style = getComputedStyle(element);
       return (
@@ -219,17 +253,17 @@ for (const label of TOOLS) {
           ),
         )
           .filter((control) => isVisible(control))
-          .filter((control) => {
-            const rect = control.getBoundingClientRect();
-            return rect.width < 43 || rect.height < 43;
-          })
           .map((control) => {
-            const rect = control.getBoundingClientRect();
+            // The clickable label includes the border around its transparent radio.
+            const target = control.closest("label.air-segment") ?? control;
+            const rect = target.getBoundingClientRect();
             return {
               name: accessibleName(control).slice(0, 48),
-              size: `${Math.round(rect.width)}×${Math.round(rect.height)}`,
+              width: Math.round(rect.width),
+              height: Math.round(rect.height),
             };
           })
+          .filter(({ width, height }) => width < 44 || height < 44)
       : [];
     return {
       active,
@@ -260,6 +294,10 @@ const filteredConsole = consoleErrors.filter(
   (t) => !/Download the React DevTools|favicon\.ico|Failed to load resource/i.test(t),
 );
 
+if (modelRequests.length) {
+  console.error("Unexpected model download", modelRequests);
+  fails++;
+}
 if (filteredErrors.length > 0) {
   console.error("\npageerrors:");
   for (const e of filteredErrors) console.error("  ", e.message);

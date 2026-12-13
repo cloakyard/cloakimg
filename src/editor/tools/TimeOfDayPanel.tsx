@@ -233,13 +233,13 @@ export function TimeOfDayPanel() {
               patchTool("timeOfDay", 1);
             }
           }}
-          className="relative flex h-9 w-full cursor-grab touch-none items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 pointer-coarse:h-11 active:cursor-grabbing"
+          className="relative flex h-9 w-full cursor-grab touch-none items-center rounded-full pointer-coarse:h-11 active:cursor-grabbing"
         >
           {/* Sky strip. Inner shadow + thin dark hairline keep the
               gradient from floating off the page in light mode. */}
           <div
             aria-hidden
-            className="h-6 w-full rounded-full pointer-coarse:h-8"
+            className="img-sky-track h-6 w-full rounded-full pointer-coarse:h-8"
             style={{
               background: SKY_GRADIENT,
               boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.08), inset 0 1px 2px rgba(0,0,0,0.1)",

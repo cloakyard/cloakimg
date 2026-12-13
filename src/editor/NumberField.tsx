@@ -6,6 +6,7 @@ interface Props {
   max: number;
   step?: number;
   unit?: string;
+  precisionControl?: boolean;
   label?: string;
   labelledBy?: string;
   disabled?: boolean;
@@ -17,6 +18,7 @@ export function NumberField({
   max,
   step = 1,
   unit = "",
+  precisionControl = false,
   label,
   labelledBy,
   disabled,
@@ -50,7 +52,9 @@ export function NumberField({
   };
   return (
     <span className="img-number">
-      <span className="air-field-group img-number__row">
+      <span
+        className={precisionControl ? "air-precision-value" : "air-field-group img-number__row"}
+      >
         <input
           ref={input}
           type="number"
@@ -113,7 +117,7 @@ export function NumberField({
           }}
         />
         {unit && (
-          <span id={`${errorId}-unit`} className="air-field-unit">
+          <span id={`${errorId}-unit`} className={precisionControl ? undefined : "air-field-unit"}>
             {unit}
           </span>
         )}
