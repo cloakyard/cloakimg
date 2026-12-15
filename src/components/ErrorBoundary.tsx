@@ -232,7 +232,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         aria-labelledby="cloak-eb-title"
         aria-describedby="cloak-eb-description"
         onKeyDown={(event) => this.handleRecoveryKey(event, primaryOnClick)}
-        className="cloak-modal-root"
+        className="air-modal-viewport cloak-modal-root"
         style={{ background: "var(--air-scrim)" }}
       >
         <div className="cloak-dialog flex-col">
@@ -305,7 +305,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         aria-labelledby="ci-error-title"
         aria-describedby="ci-error-description"
         onKeyDown={(event) => this.handleRecoveryKey(event, primaryOnClick)}
-        className="cloak-modal-root"
+        className="air-modal-viewport cloak-modal-root"
         style={{ background: "var(--air-scrim)" }}
       >
         <div className="cloak-dialog flex-col">

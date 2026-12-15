@@ -69,7 +69,7 @@ export function ModalFrame({
           className="cloak-modal-scrim air-motion-backdrop"
           data-air-motion={immediate ? "immediate" : undefined}
         />
-        <Dialog.Viewport className="cloak-modal-root">
+        <Dialog.Viewport className="air-modal-viewport cloak-modal-root">
           <Dialog.Popup
             ref={popup}
             onFocusCapture={(event) => {

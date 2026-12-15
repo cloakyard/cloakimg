@@ -1,6 +1,10 @@
 /* Tailwind adapters reference the portable Air contract directly. */
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "./styles/air.css";
+/* Only product markup generates utilities. The portable galleries and
+   browser fixtures have their own styles. */
+@source "./";
+@source "../*.html";
 @custom-variant dark (@media (prefers-color-scheme: dark));
 @theme inline {
   --color-surface: var(--air-surface);
@@ -20,8 +24,6 @@
   --radius-sm: var(--air-radius-chip);
   --radius-md: var(--air-radius-control);
   --radius-lg: var(--air-radius-control);
-  --radius-xl: var(--air-radius-menu);
-  --radius-2xl: var(--air-radius-panel);
 }
 *,
 *::before,

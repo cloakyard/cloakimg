@@ -4,6 +4,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const folder = resolve(process.env.PREVIEW_OUTPUT_DIR || resolve(root, "public"), "screenshots");
+mkdirSync(folder, { recursive: true });
 const browser = await puppeteer.launch({
   executablePath:
     process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -77,8 +79,6 @@ try {
           !!document.querySelector("canvas.upper-canvas"),
       );
       if (!valid || errors.length) throw new Error(`Capture failed: ${errors.join("; ")}`);
-      const folder = resolve(root, "public/screenshots");
-      mkdirSync(folder, { recursive: true });
       const path = resolve(folder, `${name}-${theme}.png`);
       await page.screenshot({ path });
       if (statSync(path).size < 20000) throw new Error(`Empty capture: ${path}`);

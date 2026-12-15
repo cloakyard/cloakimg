@@ -9,7 +9,8 @@ const out = process.env.AIR_EVIDENCE_DIR || "/tmp/cloakimg-editor-breakpoints";
 await mkdir(out, { recursive: true });
 const results = [],
   errors = [];
-for (const engine of ["chromium", "webkit"]) {
+const engines = process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chromium", "webkit"];
+for (const engine of engines) {
   const browser =
     engine === "webkit"
       ? await webkit.launch()
@@ -58,14 +59,22 @@ for (const engine of ["chromium", "webkit"]) {
             [639, 390],
             [640, 390],
             [641, 390],
+            [535, 390],
+            [536, 390],
+            [537, 390],
+            [844, 499],
             [844, 500],
             [844, 501],
             [844, 390],
+            [961, 390],
+            [1023, 390],
+            [1024, 390],
+            [1025, 390],
             [1280, 720],
           ]) {
             await page.setViewportSize({ width, height });
             const surface = page.locator(
-              width < 768 || (width <= 960 && height <= 500)
+              width < 768 || (width < 1024 && height < 500)
                 ? ".editor-mobile-surface"
                 : ".editor-properties",
             );
@@ -108,4 +117,4 @@ for (const engine of ["chromium", "webkit"]) {
 }
 await writeFile(out + "/results.json", JSON.stringify({ results, errors }, null, 2) + "\n");
 assert.deepEqual(errors, []);
-console.log(`${results.length} breakpoint transitions passed in both engines`);
+console.log(`${results.length} breakpoint transitions passed in ${engines.join(", ")}`);
