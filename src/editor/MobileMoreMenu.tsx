@@ -53,12 +53,10 @@ function MoreMenuBody({ fileName, hasDoc, canReset, onShowFileProps, onReset, on
   };
   return (
     <>
-      <div className="cloak-dialog__header">
-        <div id="mobile-more-title" className="t-headline text-base">
-          Actions
-        </div>
-        <ModalCloseButton onClose={onClose} iconSize={14} />
-      </div>
+      <header className="air-editor-menu-heading">
+        <h2 id="mobile-more-title">Actions</h2>
+        <ModalCloseButton onClose={onClose} />
+      </header>
 
       <div className="air-scroll air-editor-menu">
         <MenuItem

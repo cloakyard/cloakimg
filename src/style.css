@@ -277,7 +277,7 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
-@media (width < 536px), (height > 500px) {
+@media (width < 536px), (height >= 500px) {
   [data-air-short-viewport] .editor-mobile-stage-layout:has(.editor-mobile-surface) {
     grid-template-rows: minmax(0, 1fr) minmax(min(100%, max(60%, 132px)), 1fr);
   }
@@ -1176,7 +1176,7 @@ html {
 }
 
 /* A wide, short phone has room beside the photo, but not beneath it. */
-@media (min-width: 536px) and (max-height: 500px) {
+@media (min-width: 536px) and (max-height: 499px) {
   .editor-shell .editor-mobile-stage-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(min(60%, 320px), 1fr);
