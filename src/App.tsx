@@ -5,6 +5,7 @@
 // Fabric is fetched in the background as soon as the user starts to
 // interact, masking the load behind the StartModal.
 
+import { useAirVisibleViewport } from "../docs/air/visible-viewport.ts";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Spinner } from "./editor/atoms";
 import { Landing } from "./landing/Landing";
@@ -26,6 +27,7 @@ function preloadEditor() {
 }
 
 export function App() {
+  useAirVisibleViewport();
   const [choice, setChoice] = useState<StartChoice | null>(null);
 
   // A missed file drop must not navigate away from the current work. Text and

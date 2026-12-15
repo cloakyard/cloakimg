@@ -86,6 +86,15 @@ export function MobileEditorSurface({
         >
           <div className="editor-mobile-header air-editor-panel-heading">
             <h2 className="editor-mobile-title">{findTool(displayTool).name}</h2>
+            <button
+              type="button"
+              className="editor-mobile-tools air-button air-button--quiet img-control--compact"
+              aria-label="Open tools"
+              aria-haspopup="dialog"
+              onClick={onOpenSearch}
+            >
+              Tools
+            </button>
             <ToolActions
               key={`actions-${displayTool}`}
               toolId={displayTool}

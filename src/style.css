@@ -12,6 +12,11 @@
   container-type: size;
   background: var(--air-surface-soft);
 }
+[data-air-short-viewport] .editor-shell {
+  position: fixed;
+  inset: var(--air-visible-top) 0 auto;
+  height: var(--air-visible-height);
+}
 .editor-topbar {
   display: flex;
   flex: none;
@@ -139,6 +144,35 @@
     justify-content: space-between;
   }
 }
+/* Keep the search field, close action and results in the visible viewport.
+   The dialog title and live count still label the controls for assistive tech. */
+[data-air-short-viewport] .cloak-modal-root:has(.editor-tool-heading) {
+  padding-block: max(4px, env(safe-area-inset-top)) 0;
+}
+[data-air-short-viewport] .cloak-dialog__header.editor-tool-heading {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  border: 0;
+  padding: 0;
+}
+[data-air-short-viewport] .editor-tool-heading > :first-child,
+[data-air-short-viewport] .editor-tool-search-wrap > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-air-short-viewport] .editor-tool-search-wrap {
+  padding: 8px 60px 8px 12px;
+}
+[data-air-short-viewport] .editor-tool-group-title,
+[data-air-short-viewport] .editor-tool-option__group {
+  display: none;
+}
+[data-air-short-viewport] .editor-tool-option {
+  padding-block: 8px;
+}
 .editor-tool-option {
   display: grid;
   grid-template-columns: 18px minmax(0, 1fr);
@@ -219,6 +253,35 @@
   font: 500 var(--air-text-body)/1.25 var(--air-font);
   overflow-wrap: anywhere;
 }
+.editor-mobile-tools {
+  display: none;
+}
+/* With the keyboard up, retain the whole catalogue in the fixed header.
+   Do not unmount the dock, canvas or pending tool when editing text. */
+[data-air-short-viewport] .editor-mobile-surface + .editor-mobile-dock {
+  display: none;
+}
+[data-air-short-viewport] .editor-mobile-tools {
+  display: inline-flex;
+  margin-inline-end: auto;
+}
+[data-air-short-viewport] .editor-mobile-header {
+  min-height: 52px;
+  padding: 2px 12px;
+  flex-wrap: nowrap;
+}
+[data-air-short-viewport] .editor-mobile-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (width < 536px), (height > 500px) {
+  [data-air-short-viewport] .editor-mobile-stage-layout:has(.editor-mobile-surface) {
+    grid-template-rows: minmax(0, 1fr) minmax(min(100%, max(60%, 132px)), 1fr);
+  }
+}
 .editor-mobile-dock {
   container-type: inline-size;
   grid-row: 3;
@@ -273,6 +336,12 @@
 @container (width < 16.5rem) {
   .editor-mobile-dock .editor-compact-nav {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (height <= 360px) {
+    .editor-mobile-dock .editor-compact-tool {
+      flex-direction: row;
+      min-height: 44px;
+    }
   }
 }
 .editor-compact-nav--rail {
@@ -544,20 +613,14 @@ html {
   background: var(--air-scrim);
 }
 .cloak-modal-root {
-  position: fixed;
-  inset: 0;
   z-index: var(--air-z-dialog);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
   isolation: isolate;
 }
 .cloak-dialog {
   position: relative;
   display: flex;
   width: min(576px, 100%);
-  max-height: calc(100dvh - 48px);
+  max-height: 100%;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--air-line);
@@ -641,13 +704,8 @@ html {
   max-width: 100%;
 }
 @media (max-width: 640px) {
-  .cloak-modal-root {
-    align-items: flex-end;
-    padding: 16px 0 0;
-  }
   .cloak-dialog {
     width: 100%;
-    max-height: calc(100dvh - 16px);
     border-radius: var(--air-radius-dialog) var(--air-radius-dialog) 0 0;
     border-bottom: 0;
   }
@@ -656,6 +714,20 @@ html {
   }
   .cloak-dialog__footer > .air-button {
     flex: 1;
+  }
+}
+@media (max-height: 500px) {
+  .cloak-dialog__header,
+  .cloak-dialog__footer,
+  .cloak-dialog__body {
+    padding: 8px 16px;
+  }
+  .cloak-dialog__footer {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .cloak-dialog__title,
+  .cloak-dialog .t-headline {
+    font-size: 1.125rem;
   }
 }
 @media (max-width: 768px), (pointer: coarse) {
@@ -1107,7 +1179,7 @@ html {
 @media (min-width: 536px) and (max-height: 500px) {
   .editor-shell .editor-mobile-stage-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(288px, 42%);
+    grid-template-columns: minmax(0, 1fr) minmax(min(60%, 320px), 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
   }
   .editor-mobile-stage {
@@ -1124,6 +1196,12 @@ html {
     height: auto;
     border-top: 0;
     border-left: 1px solid var(--air-line);
+  }
+  @media (max-height: 360px) {
+    .editor-mobile-surface .editor-mobile-header {
+      padding-block: 2px;
+      min-height: 52px;
+    }
   }
   .editor-mobile-dock {
     grid-column: 1 / -1;
