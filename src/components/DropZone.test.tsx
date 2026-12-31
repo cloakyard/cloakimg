@@ -16,7 +16,7 @@
 // detection logic that ships in production.
 
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 // Mock decodeHeic only — keep isHeicFile real so the format-detection
 // branches below exercise the production logic.
@@ -38,7 +38,18 @@ vi.mock("../editor/heicDecoder", async () => {
 import { decodeHeic } from "../editor/heicDecoder";
 import { DropZone } from "./DropZone";
 
+// Vitest's object URL bridge cannot read jsdom 31.3's Blob storage.
+// Keep a distinct URL for each preview so cleanup can be checked directly.
+const createObjectURL = vi.fn(() => `blob:${crypto.randomUUID()}`);
+const revokeObjectURL = vi.fn();
+
+beforeEach(() => {
+  vi.spyOn(URL, "createObjectURL").mockImplementation(createObjectURL);
+  vi.spyOn(URL, "revokeObjectURL").mockImplementation(revokeObjectURL);
+});
+
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.clearAllMocks();
 });
 
@@ -63,8 +74,11 @@ describe("DropZone", () => {
     it("clearing the selected file revokes the preview (no <img> on next render)", () => {
       const file = makeFile("hero.jpg", "image/jpeg");
       const { rerender } = render(<DropZone onFiles={() => undefined} selectedFile={file} />);
-      expect(screen.getByRole("img")).toBeInTheDocument();
+      const preview = screen.getByRole("img").getAttribute("src");
+      expect(createObjectURL).toHaveBeenCalledWith(file);
+      expect(revokeObjectURL).not.toHaveBeenCalled();
       rerender(<DropZone onFiles={() => undefined} selectedFile={null} />);
+      expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith(preview);
       expect(screen.queryByRole("img")).toBeNull();
     });
 
